@@ -1,0 +1,36 @@
+
+# Ambiente virtual
+venv/
+.venv/
+
+# Cache do Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Dataset de treinamento
+dataset/
+
+# Resultados de treinamento
+runs/
+
+# Modelos
+*.pt
+*.task
+*.joblib
+
+# Musicas comerciais
+songs/*.mp3
+songs/*.mpeg
+
+# Arquivos temporarios
+*.log
+*.tmp
+
+# Configuracoes locais
+.vscode/
+.env
+
+# Sistema operacional
+Thumbs.db
+.DS_Store
