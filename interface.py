@@ -36,7 +36,7 @@ options = vision.HandLandmarkerOptions(
         model_asset_path=str(BASE_DIR / "models" / "hand_landmarker.task")
     ),
     running_mode=vision.RunningMode.VIDEO,
-    num_hands=1,
+    num_hands=4,
     min_hand_detection_confidence=0.5,
     min_hand_presence_confidence=0.5,
     min_tracking_confidence=0.5
@@ -89,6 +89,10 @@ camera_surface = None
 
 last_timestamp = -1
 last_camera_update = 0
+
+detected_hands = []
+control_hand_position = None
+control_hand_missing_since = None
 
 virtual_cursor = None
 virtual_pinching = False
@@ -539,7 +543,8 @@ def handle_navigation(action):
 
 
 def detect_hand(frame, display, show_points):
-    global last_timestamp
+    global last_timestamp, detected_hands
+    global control_hand_position, control_hand_missing_since
 
     rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
@@ -555,19 +560,73 @@ def detect_hand(frame, display, show_points):
 
     result = detector.detect_for_video(image, last_timestamp)
 
-    if not result.hand_landmarks:
-        return None
+    detected_hands = result.hand_landmarks
+    now = time.monotonic()
 
-    hand = result.hand_landmarks[0]
+    colors = [
+        (180, 100, 255),
+        (100, 255, 100),
+        (255, 180, 100),
+        (100, 220, 255)
+    ]
 
     if show_points:
-        for point in hand:
-            position = (
-                639 - int(point.x * 640),
-                int(point.y * 480)
-            )
+        for i, hand in enumerate(detected_hands):
+            color = colors[i % len(colors)]
 
-            cv2.circle(display, position, 4, (180, 100, 255), -1)
+            for point in hand:
+                position = (
+                    639 - int(point.x * 640),
+                    int(point.y * 480)
+                )
+
+                cv2.circle(display, position, 4, color, -1)
+
+    if not detected_hands:
+        if control_hand_missing_since is None:
+            control_hand_missing_since = now
+
+        if now - control_hand_missing_since >= 0.25:
+            control_hand_position = None
+
+        return None
+
+    def palm_position(hand):
+        points = (0, 5, 9, 13, 17)
+
+        return (
+            sum(hand[i].x for i in points) / 5,
+            sum(hand[i].y for i in points) / 5
+        )
+
+    if control_hand_position is None:
+        hand = detected_hands[0]
+
+    else:
+        hand = min(
+            detected_hands,
+            key=lambda h: math.dist(
+                palm_position(h),
+                control_hand_position
+            )
+        )
+
+        distance = math.dist(
+            palm_position(hand),
+            control_hand_position
+        )
+
+        if distance > 0.20:
+            if control_hand_missing_since is None:
+                control_hand_missing_since = now
+
+            if now - control_hand_missing_since >= 0.25:
+                control_hand_position = None
+
+            return None
+
+    control_hand_position = palm_position(hand)
+    control_hand_missing_since = None
 
     return hand
 
@@ -575,6 +634,8 @@ def detect_hand(frame, display, show_points):
 def update_camera(width, height):
     global camera_surface, last_camera_update
     global virtual_cursor, virtual_pinching
+    global detected_hands, control_hand_position
+    global control_hand_missing_since
 
     now = time.monotonic()
 
@@ -585,7 +646,11 @@ def update_camera(width, height):
 
     if not camera.isOpened():
         camera_surface = None
-        virtual_cursor = None
+        detected_hands = []
+        control_hand_position = None
+        control_hand_missing_since = None
+        reset_cursor()
+        navigation.reset()
         return
 
     in_performance = session.is_playing or session.is_paused
@@ -595,14 +660,23 @@ def update_camera(width, height):
         if in_performance else camera_visible
     )
 
+    if not vision_enabled:
+        detected_hands = []
+        control_hand_position = None
+        control_hand_missing_since = None
+
     if not vision_enabled and not preview_enabled and not in_performance:
-        virtual_cursor = None
+        reset_cursor()
+        navigation.reset()
         return
 
     success, frame = camera.read()
 
     if not success:
         camera_surface = None
+        detected_hands = []
+        control_hand_position = None
+        control_hand_missing_since = None
         reset_cursor()
         navigation.reset()
         return
@@ -677,6 +751,7 @@ def update_camera(width, height):
             (640, 480),
             "RGB"
         ).copy()
+
     else:
         camera_surface = None
 
@@ -881,7 +956,7 @@ def draw_library(width, height):
 
         rounded_rect(PURPLE_DARK, cover, 8)
 
-        text("\u266b", (cover.x + 15, cover.y + 6), font_logo, PURPLE_LIGHT)
+        text("♫", (cover.x + 15, cover.y + 6), font_logo, PURPLE_LIGHT)
 
         fitted_text(
             song["title"],
@@ -948,22 +1023,34 @@ def draw_gestures(width, height):
     text("Controle o Sonarix sem tocar no computador.", (x, 85), font_normal, GRAY)
 
     controls = [
-        ("Indicador e polegar em L", "Mover o cursor virtual"),
+        ("Indicador estendido", "Mover o cursor virtual"),
         ("Pinça", "Selecionar"),
-        ("Indicador com polegar recolhido: horizontal", "Navegar entre seções ou músicas"),
-        ("Indicador com polegar recolhido: vertical", "Rolar a lista ou avançar/voltar duas músicas"),
+        ("Polegar para cima", "Cima / Avançar duas músicas"),
+        ("Polegar para baixo", "Baixo / Voltar duas músicas"),
+        ("Shaka", "Direita / Próxima música"),
+        ("Chifres", "Esquerda / Música anterior"),
         ("V de voltar", "Retornar um nível na interface"),
-        ("Palma aberta seguida de punho", "Reproduzir, pausar ou retomar")
+        ("Palma aberta seguida de punho", "Reproduzir, pausar ou retomar"),
+        ("OK", "Alternar contorno do instrumento durante a pausa")
     ]
 
+    bottom = height - PLAYER_HEIGHT - 45
+    gap = 7
+    card_height = min(55, (bottom - 120 - gap * 8) // 9)
+
     for i, (name, description) in enumerate(controls):
-        rect = pygame.Rect(x, 130 + i * 63, available, 55)
+        rect = pygame.Rect(
+            x,
+            120 + i * (card_height + gap),
+            available,
+            card_height
+        )
 
         rounded_rect(PANEL, rect, 8)
 
         fitted_text(
             name,
-            (rect.x + 15, rect.y + 5),
+            (rect.x + 15, rect.y + 2),
             rect.width - 30,
             font_normal,
             PURPLE_LIGHT
@@ -971,15 +1058,15 @@ def draw_gestures(width, height):
 
         fitted_text(
             description,
-            (rect.x + 15, rect.y + 29),
+            (rect.x + 15, rect.bottom - 18),
             rect.width - 30,
             font_small,
             GRAY
         )
 
     fitted_text(
-        "Retire a mão para repetir uma direção. Durante a execução: só Play/Pause.",
-        (x, 520),
+        "Retire a mão para repetir um comando. Durante a execução: só Play/Pause.",
+        (x, bottom + 10),
         available,
         font_small,
         PURPLE_LIGHT
