@@ -70,7 +70,11 @@ font_subtitle = pygame.font.SysFont("Segoe UI", 21, bold=True)
 font_normal = pygame.font.SysFont("Segoe UI", 17)
 font_small = pygame.font.SysFont("Segoe UI", 14)
 
-sections = ["Início", "Biblioteca", "Modo livre", "Cooperativo", "Gestos", "Configurações"]
+sections = [
+    "Início", "Biblioteca", "Modo livre",
+    "Cooperativo", "Gestos", "Configurações"
+]
+
 songs = load_songs()
 
 current_section = 0
@@ -110,6 +114,7 @@ def fitted_text(content, position, max_width, font=font_normal, color=WHITE):
     if font.size(content)[0] > max_width:
         while content and font.size(content + "...")[0] > max_width:
             content = content[:-1]
+
         content += "..."
 
     return text(content, position, font, color)
@@ -130,7 +135,13 @@ def pointer_position():
 
 def button(rect, label, action, active=False, primary=False):
     hovered = rect.collidepoint(pointer_position())
-    color = PURPLE if primary else PURPLE_DARK if active else HOVER if hovered else PANEL
+
+    color = (
+        PURPLE if primary
+        else PURPLE_DARK if active
+        else HOVER if hovered
+        else PANEL
+    )
 
     rounded_rect(color, rect)
     centered_text(label, rect, color=PURPLE_LIGHT if active else WHITE)
@@ -168,7 +179,6 @@ def reset_controls():
     global keyboard_focus
 
     reset_cursor()
-    navigation.reset()
     keyboard_focus = None
     clickable.clear()
 
@@ -219,6 +229,7 @@ def resume_session():
     try:
         if session.config.mode != GameMode.FREE:
             path = str(session.config.song_path)
+
             if audio.current_song is None or str(audio.current_song) != path:
                 audio.play(path)
             elif audio.paused:
@@ -235,27 +246,42 @@ def resume_session():
 
 
 def change_session_song(direction):
-    if not session.is_paused or session.config.mode == GameMode.FREE:
+    if (
+        session.state not in (SessionState.SETUP, SessionState.PAUSED)
+        or session.config.mode == GameMode.FREE
+    ):
         return
 
     if not songs:
         notify("Nenhuma música disponível")
         return
 
-    current = next((i for i, song in enumerate(songs)
-                    if str(song["path"]) == str(session.config.song_path)), None)
+    current = next(
+        (
+            i for i, song in enumerate(songs)
+            if str(song["path"]) == str(session.config.song_path)
+        ),
+        None
+    )
+
     index = (current + direction) % len(songs) if current is not None else 0
     song = songs[index]
-    audio.stop()
+
+    if str(session.config.song_path) != str(song["path"]):
+        audio.stop()
+
     session.config.song_path = str(song["path"])
     session_setup.song_index = index
+
     notify(f'Música: {song["title"]}')
 
 
 def toggle_overlay():
     if session.is_paused:
         session.config.instrument_overlay = not session.config.instrument_overlay
+
         status = "ativado" if session.config.instrument_overlay else "desativado"
+
         notify(f"Instrumento visual {status}")
 
 
@@ -321,11 +347,18 @@ def next_song(direction):
 def refresh_library():
     global songs, selected_song, scroll_offset
 
-    current_path = str(songs[selected_song]["path"]) if selected_song is not None else None
+    current_path = (
+        str(songs[selected_song]["path"])
+        if selected_song is not None else None
+    )
+
     songs = load_songs()
 
     selected_song = next(
-        (i for i, song in enumerate(songs) if str(song["path"]) == current_path),
+        (
+            i for i, song in enumerate(songs)
+            if str(song["path"]) == current_path
+        ),
         None
     )
 
@@ -367,6 +400,7 @@ def handle_action(action):
             go_back()
         else:
             session_setup.handle_action(action, songs)
+
         return
 
     if session.is_paused:
@@ -381,6 +415,7 @@ def handle_action(action):
             actions[kind]()
         elif kind == "session_song":
             change_session_song(value)
+
         return
 
     if kind == "open_setup":
@@ -447,14 +482,24 @@ def handle_navigation(action):
     if session.is_playing:
         if action == "PLAY":
             pause_session()
+
         return
 
     if action == "TOGGLE_OVERLAY":
         toggle_overlay()
         return
 
-    if session.is_paused and session.config.mode != GameMode.FREE:
-        offsets = {"SWIPE_LEFT": -1, "SWIPE_RIGHT": 1, "SWIPE_UP": 2, "SWIPE_DOWN": -2}
+    if (
+        session.state in (SessionState.SETUP, SessionState.PAUSED)
+        and session.config.mode != GameMode.FREE
+    ):
+        offsets = {
+            "SWIPE_LEFT": -1,
+            "SWIPE_RIGHT": 1,
+            "SWIPE_UP": 2,
+            "SWIPE_DOWN": -2
+        }
+
         if action in offsets:
             change_session_song(offsets[action])
             return
@@ -468,6 +513,7 @@ def handle_navigation(action):
             toggle_play()
         else:
             toggle_session()
+
         return
 
     if session.state == SessionState.MENU:
@@ -476,6 +522,7 @@ def handle_navigation(action):
         if action in ("SWIPE_LEFT", "SWIPE_RIGHT"):
             index = available.index(current_section) if current_section in available else 0
             direction = -1 if action == "SWIPE_LEFT" else 1
+
             change_section(available[(index + direction) % len(available)])
 
         elif current_section == 1:
@@ -495,9 +542,17 @@ def detect_hand(frame, display, show_points):
     global last_timestamp
 
     rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-    image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
 
-    last_timestamp = max(time.monotonic_ns() // 1_000_000, last_timestamp + 1)
+    image = mp.Image(
+        image_format=mp.ImageFormat.SRGB,
+        data=rgb
+    )
+
+    last_timestamp = max(
+        time.monotonic_ns() // 1_000_000,
+        last_timestamp + 1
+    )
+
     result = detector.detect_for_video(image, last_timestamp)
 
     if not result.hand_landmarks:
@@ -507,7 +562,11 @@ def detect_hand(frame, display, show_points):
 
     if show_points:
         for point in hand:
-            position = (639 - int(point.x * 640), int(point.y * 480))
+            position = (
+                639 - int(point.x * 640),
+                int(point.y * 480)
+            )
+
             cv2.circle(display, position, 4, (180, 100, 255), -1)
 
     return hand
@@ -530,7 +589,11 @@ def update_camera(width, height):
         return
 
     in_performance = session.is_playing or session.is_paused
-    preview_enabled = session.config.camera_visible if in_performance else camera_visible
+
+    preview_enabled = (
+        session.config.camera_visible
+        if in_performance else camera_visible
+    )
 
     if not vision_enabled and not preview_enabled and not in_performance:
         virtual_cursor = None
@@ -551,7 +614,11 @@ def update_camera(width, height):
         session.state == SessionState.MENU and audio.is_playing()
     )
 
-    show_points = session.config.landmarks_visible if in_performance else landmarks_visible
+    show_points = (
+        session.config.landmarks_visible
+        if in_performance else landmarks_visible
+    )
+
     hand = detect_hand(frame, display, show_points) if vision_enabled else None
 
     if playing:
@@ -570,20 +637,30 @@ def update_camera(width, height):
         navigation.reset()
 
     elif hand is not None:
-        action = navigation.update(hand, allow_ok=session.is_paused)
+        action = navigation.update(
+            hand,
+            allow_ok=session.is_paused
+        )
 
         if action:
             handle_navigation(action)
             reset_cursor()
 
-        elif session.is_paused and navigation.ok_start is not None:
+        elif not navigation.cursor_allowed:
             reset_cursor()
 
         else:
             cursor = gesture.update(hand, width, height)
 
-            virtual_cursor = (cursor["x"], cursor["y"]) if cursor["active"] else None
-            virtual_pinching = cursor["pinching"] if cursor["active"] else False
+            virtual_cursor = (
+                (cursor["x"], cursor["y"])
+                if cursor["active"] else None
+            )
+
+            virtual_pinching = (
+                cursor["pinching"]
+                if cursor["active"] else False
+            )
 
             if cursor["click"]:
                 click_at((cursor["x"], cursor["y"]))
@@ -594,27 +671,51 @@ def update_camera(width, height):
 
     if preview_enabled:
         display = cv2.cvtColor(display, cv2.COLOR_BGR2RGB)
-        camera_surface = pygame.image.frombuffer(display.tobytes(), (640, 480), "RGB").copy()
+
+        camera_surface = pygame.image.frombuffer(
+            display.tobytes(),
+            (640, 480),
+            "RGB"
+        ).copy()
     else:
         camera_surface = None
 
 
 def draw_logo():
     for i, height in enumerate([14, 25, 38, 25, 14]):
-        rounded_rect(PURPLE, pygame.Rect(30 + i * 7, 38 + (38 - height) // 2, 4, height), 2)
+        rounded_rect(
+            PURPLE,
+            pygame.Rect(
+                30 + i * 7,
+                38 + (38 - height) // 2,
+                4,
+                height
+            ),
+            2
+        )
 
     text("SONARIX", (75, 36), font_logo)
     text("MUSIC IN MOTION", (31, 88), font_small, GRAY)
 
 
 def draw_sidebar(width, height):
-    pygame.draw.rect(screen, SIDEBAR, (0, 0, SIDEBAR_WIDTH, height - PLAYER_HEIGHT))
+    pygame.draw.rect(
+        screen,
+        SIDEBAR,
+        (0, 0, SIDEBAR_WIDTH, height - PLAYER_HEIGHT)
+    )
 
     draw_logo()
     text("MENU", (30, 139), font_small, GRAY)
 
     for i, section in enumerate(sections):
-        rect = pygame.Rect(15, 175 + i * 54, SIDEBAR_WIDTH - 30, 45)
+        rect = pygame.Rect(
+            15,
+            175 + i * 54,
+            SIDEBAR_WIDTH - 30,
+            45
+        )
+
         active = i == current_section
         hovered = rect.collidepoint(pointer_position())
 
@@ -622,12 +723,27 @@ def draw_sidebar(width, height):
             rounded_rect(PURPLE_DARK if active else HOVER, rect, 9)
 
         if active:
-            rounded_rect(PURPLE, pygame.Rect(rect.x, rect.y + 8, 4, rect.height - 16), 2)
+            rounded_rect(
+                PURPLE,
+                pygame.Rect(rect.x, rect.y + 8, 4, rect.height - 16),
+                2
+            )
 
-        text(section, (rect.x + 20, rect.y + 11), font_normal, PURPLE_LIGHT if active else GRAY)
+        text(
+            section,
+            (rect.x + 20, rect.y + 11),
+            font_normal,
+            PURPLE_LIGHT if active else GRAY
+        )
+
         clickable.append((rect, ("section", i)))
 
-    text("SONARIX 0.3", (30, height - PLAYER_HEIGHT - 35), font_small, GRAY)
+    text(
+        "SONARIX 0.3",
+        (30, height - PLAYER_HEIGHT - 35),
+        font_small,
+        GRAY
+    )
 
 
 def draw_home(width, height):
@@ -638,13 +754,22 @@ def draw_home(width, height):
     text("Bem-vindo ao Sonarix", (x, 35), font_title)
     text("Transforme seus movimentos em música.", (x, 85), font_normal, GRAY)
 
-    rounded_rect(PURPLE_DARK, pygame.Rect(x, 130, available, 180), 18)
+    rounded_rect(
+        PURPLE_DARK,
+        pygame.Rect(x, 130, available, 180),
+        18
+    )
 
     text("Sua música. Seus movimentos.", (x + 25, 153), font_subtitle, PURPLE_LIGHT)
     text("Toque instrumentos virtuais sem precisar", (x + 25, 195))
     text("de instrumentos físicos.", (x + 25, 222))
 
-    button(pygame.Rect(x + 25, 257, 180, 38), "Explorar biblioteca", ("section", 1), primary=True)
+    button(
+        pygame.Rect(x + 25, 257, 180, 38),
+        "Explorar biblioteca",
+        ("section", 1),
+        primary=True
+    )
 
     text("Escolha como tocar", (x, 340), font_subtitle)
 
@@ -658,13 +783,33 @@ def draw_home(width, height):
     card_width = (content_width - gap * 2) // 3
 
     for i, (title, description, mode) in enumerate(cards):
-        rect = pygame.Rect(x + i * (card_width + gap), 385, card_width, 145)
+        rect = pygame.Rect(
+            x + i * (card_width + gap),
+            385,
+            card_width,
+            145
+        )
+
         hovered = rect.collidepoint(pointer_position())
 
         rounded_rect(HOVER if hovered else PANEL, rect, 14)
+
         text(title, (rect.x + 15, rect.y + 18), font_subtitle, PURPLE_LIGHT)
-        fitted_text(description, (rect.x + 15, rect.y + 60), card_width - 30, font_small, GRAY)
-        text("Explorar", (rect.x + 15, rect.bottom - 35), font_normal, PURPLE_LIGHT)
+
+        fitted_text(
+            description,
+            (rect.x + 15, rect.y + 60),
+            card_width - 30,
+            font_small,
+            GRAY
+        )
+
+        text(
+            "Explorar",
+            (rect.x + 15, rect.bottom - 35),
+            font_normal,
+            PURPLE_LIGHT
+        )
 
         clickable.append((rect, ("open_setup", mode)))
 
@@ -678,52 +823,116 @@ def draw_library(width, height):
     text("Biblioteca musical", (x, 35), font_title)
     text(f"{len(songs)} músicas disponíveis", (x, 85), font_normal, GRAY)
 
-    button(pygame.Rect(width - 175, 45, 140, 38), "Atualizar", ("refresh", None))
+    button(
+        pygame.Rect(width - 175, 45, 140, 38),
+        "Atualizar",
+        ("refresh", None)
+    )
 
     row_height = 80
     list_top = 135
-    list_bottom = height - PLAYER_HEIGHT - 15 - (180 if camera_visible else 0)
 
-    max_scroll = max(0, len(songs) * row_height - (list_bottom - list_top))
+    list_bottom = (
+        height - PLAYER_HEIGHT - 15
+        - (180 if camera_visible else 0)
+    )
+
+    max_scroll = max(
+        0,
+        len(songs) * row_height - (list_bottom - list_top)
+    )
+
     scroll_offset = max(0, min(scroll_offset, max_scroll))
 
     old_clip = screen.get_clip()
-    screen.set_clip(pygame.Rect(x, list_top, available, max(0, list_bottom - list_top)))
+
+    screen.set_clip(
+        pygame.Rect(
+            x,
+            list_top,
+            available,
+            max(0, list_bottom - list_top)
+        )
+    )
 
     for i, song in enumerate(songs):
-        rect = pygame.Rect(x, list_top + i * row_height - scroll_offset, available, 68)
+        rect = pygame.Rect(
+            x,
+            list_top + i * row_height - scroll_offset,
+            available,
+            68
+        )
 
         if rect.bottom <= list_top or rect.top >= list_bottom:
             continue
 
         active = selected_song == i
         hovered = rect.collidepoint(pointer_position())
-        color = PURPLE_DARK if active else HOVER if hovered else PANEL
+
+        color = (
+            PURPLE_DARK if active
+            else HOVER if hovered
+            else PANEL
+        )
 
         rounded_rect(color, rect, 10)
 
         cover = pygame.Rect(rect.x + 10, rect.y + 9, 50, 50)
+
         rounded_rect(PURPLE_DARK, cover, 8)
+
         text("\u266b", (cover.x + 15, cover.y + 6), font_logo, PURPLE_LIGHT)
 
-        fitted_text(song["title"], (rect.x + 75, rect.y + 10), available - 210)
-        fitted_text(song["artist"], (rect.x + 75, rect.y + 37), available - 210, font_small, GRAY)
-        text(format_duration(song["duration"]), (rect.right - 105, rect.y + 23), font_small, GRAY)
+        fitted_text(
+            song["title"],
+            (rect.x + 75, rect.y + 10),
+            available - 210
+        )
+
+        fitted_text(
+            song["artist"],
+            (rect.x + 75, rect.y + 37),
+            available - 210,
+            font_small,
+            GRAY
+        )
+
+        text(
+            format_duration(song["duration"]),
+            (rect.right - 105, rect.y + 23),
+            font_small,
+            GRAY
+        )
 
         if active and audio.is_playing():
             for j in range(3):
-                bar_height = 8 + int(12 * abs(math.sin(time.monotonic() * 6 + j)))
-                bar = pygame.Rect(rect.right - 43 + j * 7, rect.centery - bar_height // 2, 4, bar_height)
+                bar_height = 8 + int(
+                    12 * abs(math.sin(time.monotonic() * 6 + j))
+                )
+
+                bar = pygame.Rect(
+                    rect.right - 43 + j * 7,
+                    rect.centery - bar_height // 2,
+                    4,
+                    bar_height
+                )
+
                 rounded_rect(PURPLE_LIGHT, bar, 2)
 
         else:
-            pygame.draw.polygon(screen, PURPLE_LIGHT, [
-                (rect.right - 40, rect.y + 23),
-                (rect.right - 40, rect.y + 45),
-                (rect.right - 23, rect.y + 34)
-            ])
+            pygame.draw.polygon(
+                screen,
+                PURPLE_LIGHT,
+                [
+                    (rect.right - 40, rect.y + 23),
+                    (rect.right - 40, rect.y + 45),
+                    (rect.right - 23, rect.y + 34)
+                ]
+            )
 
-        clickable.append((rect.clip(screen.get_clip()), ("song", i)))
+        clickable.append(
+            (rect.clip(screen.get_clip()), ("song", i))
+        )
 
     screen.set_clip(old_clip)
 
@@ -739,10 +948,10 @@ def draw_gestures(width, height):
     text("Controle o Sonarix sem tocar no computador.", (x, 85), font_normal, GRAY)
 
     controls = [
-        ("Indicador estendido", "Mover o cursor virtual"),
+        ("Indicador e polegar em L", "Mover o cursor virtual"),
         ("Pinça", "Selecionar"),
-        ("Flick horizontal", "Navegar entre seções"),
-        ("Flick vertical", "Rolar a lista ou navegar entre opções"),
+        ("Indicador com polegar recolhido: horizontal", "Navegar entre seções ou músicas"),
+        ("Indicador com polegar recolhido: vertical", "Rolar a lista ou avançar/voltar duas músicas"),
         ("V de voltar", "Retornar um nível na interface"),
         ("Palma aberta seguida de punho", "Reproduzir, pausar ou retomar")
     ]
@@ -751,12 +960,29 @@ def draw_gestures(width, height):
         rect = pygame.Rect(x, 130 + i * 63, available, 55)
 
         rounded_rect(PANEL, rect, 8)
-        fitted_text(name, (rect.x + 15, rect.y + 5), rect.width - 30, font_normal, PURPLE_LIGHT)
-        fitted_text(description, (rect.x + 15, rect.y + 29), rect.width - 30, font_small, GRAY)
+
+        fitted_text(
+            name,
+            (rect.x + 15, rect.y + 5),
+            rect.width - 30,
+            font_normal,
+            PURPLE_LIGHT
+        )
+
+        fitted_text(
+            description,
+            (rect.x + 15, rect.y + 29),
+            rect.width - 30,
+            font_small,
+            GRAY
+        )
 
     fitted_text(
-        "Durante a execução, apenas Play/Pause permanece ativo.",
-        (x, 520), available, font_small, PURPLE_LIGHT
+        "Retire a mão para repetir uma direção. Durante a execução: só Play/Pause.",
+        (x, 520),
+        available,
+        font_small,
+        PURPLE_LIGHT
     )
 
 
@@ -781,13 +1007,25 @@ def draw_settings(width, height):
         button(
             pygame.Rect(rect.right - 130, rect.y + 10, 110, 40),
             "Ativado" if enabled else "Desativado",
-            (action, None), active=enabled
+            (action, None),
+            active=enabled
         )
 
     text("Volume", (x, 375), font_subtitle)
-    button(pygame.Rect(x, 415, 50, 40), "-", ("volume", audio.volume - 0.1))
+
+    button(
+        pygame.Rect(x, 415, 50, 40),
+        "-",
+        ("volume", audio.volume - 0.1)
+    )
+
     text(f"{audio.volume:.0%}", (x + 70, 423))
-    button(pygame.Rect(x + 140, 415, 50, 40), "+", ("volume", audio.volume + 0.1))
+
+    button(
+        pygame.Rect(x + 140, 415, 50, 40),
+        "+",
+        ("volume", audio.volume + 0.1)
+    )
 
 
 def draw_camera(width, height):
@@ -795,20 +1033,44 @@ def draw_camera(width, height):
         return
 
     preview_width, preview_height = 200, 150
+
     x = width - preview_width - 20
     y = height - PLAYER_HEIGHT - preview_height - 42
 
-    container = pygame.Rect(x - 5, y - 28, preview_width + 10, preview_height + 33)
+    container = pygame.Rect(
+        x - 5,
+        y - 28,
+        preview_width + 10,
+        preview_height + 33
+    )
+
     rounded_rect(PANEL, container, 10)
 
     active = vision_enabled and camera.isOpened()
 
-    pygame.draw.circle(screen, GREEN if active else RED, (x + 8, y - 14), 4)
+    pygame.draw.circle(
+        screen,
+        GREEN if active else RED,
+        (x + 8, y - 14),
+        4
+    )
 
-    label = "Só Play/Pause" if active and audio.is_playing() else "Visão ativa" if active else "Visão desativada"
+    label = (
+        "Só Play/Pause"
+        if active and audio.is_playing()
+        else "Visão ativa" if active
+        else "Visão desativada"
+    )
+
     text(label, (x + 20, y - 23), font_small, GRAY)
 
-    close_rect = pygame.Rect(x + preview_width - 23, y - 26, 23, 23)
+    close_rect = pygame.Rect(
+        x + preview_width - 23,
+        y - 26,
+        23,
+        23
+    )
+
     text("×", (close_rect.x + 5, close_rect.y), font_normal, GRAY)
 
     clickable.extend([
@@ -817,11 +1079,20 @@ def draw_camera(width, height):
     ])
 
     if camera_surface is not None:
-        preview = pygame.transform.smoothscale(camera_surface, (preview_width, preview_height))
+        preview = pygame.transform.smoothscale(
+            camera_surface,
+            (preview_width, preview_height)
+        )
+
         screen.blit(preview, (x, y))
 
     else:
-        rounded_rect(BG, pygame.Rect(x, y, preview_width, preview_height), 5)
+        rounded_rect(
+            BG,
+            pygame.Rect(x, y, preview_width, preview_height),
+            5
+        )
+
         text("Câmera indisponível", (x + 15, y + 65), font_small, GRAY)
 
 
@@ -837,8 +1108,19 @@ def draw_player(width, height):
     if selected_song is not None:
         song = songs[selected_song]
 
-        fitted_text(song["title"], (25, y + 20), width // 3 - 50)
-        fitted_text(song["artist"], (25, y + 48), width // 3 - 50, font_small, GRAY)
+        fitted_text(
+            song["title"],
+            (25, y + 20),
+            width // 3 - 50
+        )
+
+        fitted_text(
+            song["artist"],
+            (25, y + 48),
+            width // 3 - 50,
+            font_small,
+            GRAY
+        )
 
         duration = song["duration"]
         position = min(duration, audio.get_position())
@@ -847,60 +1129,119 @@ def draw_player(width, height):
         text("Nenhuma música selecionada", (25, y + 25), font_normal, GRAY)
 
     center_x, center_y = width // 2, y + 28
-    play_rect = pygame.Rect(center_x - 22, center_y - 22, 44, 44)
+
+    play_rect = pygame.Rect(
+        center_x - 22,
+        center_y - 22,
+        44,
+        44
+    )
 
     color = PURPLE_LIGHT if play_rect.collidepoint(pointer_position()) else PURPLE
+
     pygame.draw.circle(screen, color, (center_x, center_y), 21)
 
     if playing:
         for offset in (-7, 3):
-            rounded_rect(WHITE, pygame.Rect(center_x + offset, center_y - 9, 5, 18), 1)
+            rounded_rect(
+                WHITE,
+                pygame.Rect(
+                    center_x + offset,
+                    center_y - 9,
+                    5,
+                    18
+                ),
+                1
+            )
 
     else:
-        pygame.draw.polygon(screen, WHITE, [
-            (center_x - 5, center_y - 9),
-            (center_x - 5, center_y + 9),
-            (center_x + 10, center_y)
-        ])
+        pygame.draw.polygon(
+            screen,
+            WHITE,
+            [
+                (center_x - 5, center_y - 9),
+                (center_x - 5, center_y + 9),
+                (center_x + 10, center_y)
+            ]
+        )
 
     clickable.append((play_rect, ("play", None)))
 
     for direction in (-1, 1):
         px = center_x + direction * 60
+
         rect = pygame.Rect(px - 20, center_y - 20, 40, 40)
 
-        pygame.draw.polygon(screen, GRAY, [
-            (px + direction * 7, center_y),
-            (px - direction * 5, center_y - 8),
-            (px - direction * 5, center_y + 8)
-        ])
-
-        pygame.draw.line(
-            screen, GRAY,
-            (px + direction * 10, center_y - 8),
-            (px + direction * 10, center_y + 8), 2
+        pygame.draw.polygon(
+            screen,
+            GRAY,
+            [
+                (px + direction * 7, center_y),
+                (px - direction * 5, center_y - 8),
+                (px - direction * 5, center_y + 8)
+            ]
         )
 
-        clickable.append((rect, ("previous" if direction == -1 else "next", None)))
+        pygame.draw.line(
+            screen,
+            GRAY,
+            (px + direction * 10, center_y - 8),
+            (px + direction * 10, center_y + 8),
+            2
+        )
+
+        clickable.append(
+            (rect, ("previous" if direction == -1 else "next", None))
+        )
 
     bar_width = min(400, width // 3)
     bar_x = center_x - bar_width // 2
     bar_y = y + 65
 
-    rounded_rect(DARK_GRAY, pygame.Rect(bar_x, bar_y, bar_width, 5), 2)
+    rounded_rect(
+        DARK_GRAY,
+        pygame.Rect(bar_x, bar_y, bar_width, 5),
+        2
+    )
 
     progress = position / duration if duration > 0 else 0
 
     if progress > 0:
-        rounded_rect(PURPLE, pygame.Rect(bar_x, bar_y, int(bar_width * progress), 5), 2)
+        rounded_rect(
+            PURPLE,
+            pygame.Rect(bar_x, bar_y, int(bar_width * progress), 5),
+            2
+        )
 
-    text(format_duration(position), (bar_x - 48, bar_y - 7), font_small, GRAY)
-    text(format_duration(duration) if duration else "--:--", (bar_x + bar_width + 10, bar_y - 7), font_small, GRAY)
+    text(
+        format_duration(position),
+        (bar_x - 48, bar_y - 7),
+        font_small,
+        GRAY
+    )
+
+    text(
+        format_duration(duration) if duration else "--:--",
+        (bar_x + bar_width + 10, bar_y - 7),
+        font_small,
+        GRAY
+    )
 
     text("Volume", (width - 180, y + 15), font_small, GRAY)
-    button(pygame.Rect(width - 180, y + 40, 35, 30), "-", ("volume", audio.volume - 0.1))
+
+    button(
+        pygame.Rect(width - 180, y + 40, 35, 30),
+        "-",
+        ("volume", audio.volume - 0.1)
+    )
+
     text(f"{audio.volume:.0%}", (width - 130, y + 44), font_small)
-    button(pygame.Rect(width - 75, y + 40, 35, 30), "+", ("volume", audio.volume + 0.1))
+
+    button(
+        pygame.Rect(width - 75, y + 40, 35, 30),
+        "+",
+        ("volume", audio.volume + 0.1)
+    )
 
 
 def draw_virtual_cursor():
@@ -915,10 +1256,17 @@ def draw_virtual_cursor():
 
 
 def draw_keyboard_focus():
-    if keyboard_focus is not None and keyboard_focus < len(clickable) and not session.is_playing:
+    if (
+        keyboard_focus is not None
+        and keyboard_focus < len(clickable)
+        and not session.is_playing
+    ):
         pygame.draw.rect(
-            screen, PURPLE_LIGHT, clickable[keyboard_focus][0],
-            width=2, border_radius=8
+            screen,
+            PURPLE_LIGHT,
+            clickable[keyboard_focus][0],
+            width=2,
+            border_radius=8
         )
 
 
@@ -932,11 +1280,13 @@ def handle_key(event):
             toggle_play()
         else:
             toggle_session()
+
         return
 
     if session.is_playing:
         if key == pygame.K_ESCAPE:
             pause_session()
+
         return
 
     if key == pygame.K_ESCAPE:
@@ -975,13 +1325,15 @@ def handle_key(event):
         if key == pygame.K_o:
             toggle_overlay()
             return
+
         if session.config.mode != GameMode.FREE and key in directions:
             handle_navigation(directions[key])
             return
 
     if session.state != SessionState.MENU:
         if key in directions:
-            move_focus(-1 if key in (pygame.K_LEFT, pygame.K_UP) else 1)
+            handle_navigation(directions[key])
+
         return
 
     if key in directions:
@@ -1010,7 +1362,8 @@ def handle_key(event):
 
 
 def handle_events():
-    global running, screen, virtual_cursor, keyboard_focus, scroll_offset
+    global running, screen, virtual_cursor
+    global keyboard_focus, scroll_offset
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -1021,12 +1374,14 @@ def handle_events():
                 (max(1000, event.w), max(680, event.h)),
                 pygame.RESIZABLE
             )
+
             gesture.reset()
 
         elif event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1 and not session.is_playing:
                 virtual_cursor = None
                 keyboard_focus = None
+
                 click_at(event.pos)
 
         elif event.type == pygame.MOUSEWHEEL:
@@ -1045,11 +1400,18 @@ def draw_interface(width, height):
         session_setup.draw(
             screen,
             pygame.Rect(30, 20, width - 60, height - 40),
-            songs, clickable, pointer_position()
+            songs,
+            clickable,
+            pointer_position()
         )
 
     elif session.is_playing or session.is_paused:
-        performance.draw(screen, camera_surface, clickable, pointer_position())
+        performance.draw(
+            screen,
+            camera_surface,
+            clickable,
+            pointer_position()
+        )
 
     else:
         draw_sidebar(width, height)
@@ -1070,13 +1432,20 @@ def draw_interface(width, height):
             text(
                 f"Gesto: {last_gesture}",
                 (SIDEBAR_WIDTH + 35, height - PLAYER_HEIGHT - 30),
-                font_small, PURPLE_LIGHT
+                font_small,
+                PURPLE_LIGHT
             )
 
     draw_keyboard_focus()
 
     if time.monotonic() < status_until:
-        fitted_text(status_message, (30, 5), width - 60, font_small, PURPLE_LIGHT)
+        fitted_text(
+            status_message,
+            (30, 5),
+            width - 60,
+            font_small,
+            PURPLE_LIGHT
+        )
 
     draw_virtual_cursor()
 

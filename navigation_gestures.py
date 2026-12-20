@@ -1,380 +1,151 @@
-
 import math
 import time
-import joblib
-import numpy as np
-
-from pathlib import Path
-from collections import deque
-from train_flicks import extract_features
-
-BASE_DIR = Path(__file__).resolve().parent
 
 
 class NavigationGestures:
+
     def __init__(self):
-        self.model = joblib.load(BASE_DIR / "models" / "flick_classifier.joblib")
-
-        self.sequence_length = 30
-        self.window_duration = 1.5
-        self.prediction_interval = 0.08
-        self.confidence_threshold = 0.65
-        self.neutral_threshold = 0.55
-        self.neutral_hold = 0.25
-
         self.hold_time = 0.7
-        self.open_hold = 0.25
-        self.cooldown = 0.35
-
+        self.absence_time = 0.15
         self.play_open_hold = 0.6
         self.play_fist_hold = 0.2
         self.play_transition_time = 0.4
-
-        self.ok_hold = 0.7
-        self.ok_threshold = 0.25
-        self.ok_release_threshold = 0.40
-
-        self.directions = {
-            "LEFT": "SWIPE_LEFT",
-            "RIGHT": "SWIPE_RIGHT",
-            "UP": "SWIPE_UP",
-            "DOWN": "SWIPE_DOWN"
-        }
-
+        self.stability_threshold = 0.05
+        self.thumb_open_threshold = 0.65
+        self.thumb_closed_threshold = 0.45
         self.reset()
 
     def reset(self):
-        self.buffer = deque()
-        self.last_prediction = 0
-        self.last_seen = None
-        self.last_action = float("-inf")
-
-        self.prediction = "OTHER"
-        self.confidence = 0.0
-        self.flick_state = "WAIT_NEUTRAL"
-        self.neutral_since = None
-        self.candidate = None
-        self.candidate_count = 0
-
+        self.direction_ready = True
+        self.absence_since = None
+        self.hand_mode = None
+        self.cursor_allowed = False
         self.back_start = None
         self.back_triggered = False
         self.ok_start = None
         self.ok_triggered = False
-
         self.clear_play()
         self.debug = "Aguardando gesto"
 
     def clear_play(self):
         self.open_since = None
+        self.open_position = None
         self.fist_armed = False
         self.transition_start = None
-        self.play_fist_since = None
-
-    def clear_flick(self):
-        self.buffer.clear()
-        self.flick_state = "WAIT_NEUTRAL"
-        self.neutral_since = None
-        self.candidate = None
-        self.candidate_count = 0
-        self.prediction = "OTHER"
-        self.confidence = 0.0
+        self.fist_since = None
 
     def distance(self, a, b):
-        return math.sqrt((a.x - b.x)**2 + (a.y - b.y)**2 + (a.z - b.z)**2)
-
-    def finger_extended(self, hand, tip, pip):
-        return self.distance(hand[tip], hand[0]) > self.distance(hand[pip], hand[0]) * 1.15
-
-    def finger_states(self, hand):
-        return tuple(self.finger_extended(hand, tip, tip - 2) for tip in (8, 12, 16, 20))
-
-    def fingers_separated(self, hand):
-        palm_size = max(self.distance(hand[0], hand[9]), 0.0001)
-        separation = math.hypot(hand[8].x - hand[12].x, hand[8].y - hand[12].y)
-        return separation / palm_size > 0.45
-
-    def finger_vector(self, hand):
-        x = ((hand[8].x - hand[5].x) + (hand[12].x - hand[9].x)) / 2
-        y = ((hand[8].y - hand[5].y) + (hand[12].y - hand[9].y)) / 2
-        z = ((hand[8].z - hand[5].z) + (hand[12].z - hand[9].z)) / 2
-
-        length = max(math.sqrt(x*x + y*y + z*z), 0.0001)
-        return -x / length, y / length, z / length
-
-    def emit(self, action, now):
-        if now - self.last_action < self.cooldown:
-            return None
-
-        self.last_action = now
-        return action
-
-    def normalize_hand(self, hand):
-        points = np.array([[p.x, p.y, p.z] for p in hand], dtype=np.float32)
-
-        points[:, 0] *= -1
-        points[:, 1] *= 480 / 640
-        points -= points[0].copy()
-
-        scale = np.linalg.norm(points[9])
-
-        if scale < 0.0001:
-            return None
-
-        points /= scale
-        return points.flatten()
-
-    def resample_buffer(self):
-        timestamps = np.asarray([sample[0] for sample in self.buffer], dtype=np.float64)
-        sequence = np.asarray([sample[1] for sample in self.buffer], dtype=np.float32)
-
-        new_times = np.linspace(
-            timestamps[-1] - self.window_duration,
-            timestamps[-1],
-            self.sequence_length
+        return math.sqrt(
+            (a.x - b.x) ** 2 +
+            (a.y - b.y) ** 2 +
+            (a.z - b.z) ** 2
         )
 
-        output = np.zeros((self.sequence_length, 63), dtype=np.float32)
+    def finger_states(self, hand):
+        return tuple(
+            self.distance(hand[t], hand[0])
+            > self.distance(hand[t - 2], hand[0]) * 1.15
+            for t in (8, 12, 16, 20)
+        )
 
-        for column in range(63):
-            output[:, column] = np.interp(new_times, timestamps, sequence[:, column])
+    def palm_position(self, hand):
+        points = (0, 5, 9, 13, 17)
 
-        return output
+        return (
+            1 - sum(hand[i].x for i in points) / 5,
+            sum(hand[i].y for i in points) / 5
+        )
 
-    def predict_gesture(self):
-        features = extract_features(self.resample_buffer()).reshape(1, -1)
-        probabilities = self.model.predict_proba(features)[0]
-        index = np.argmax(probabilities)
+    def thumb_spread(self, hand):
+        return (
+            self.distance(hand[4], hand[5])
+            / max(self.distance(hand[0], hand[9]), 0.0001)
+        )
 
-        self.prediction = str(self.model.classes_[index])
-        self.confidence = float(probabilities[index])
-
-    def update_flick(self, hand, now):
-        features = self.normalize_hand(hand)
-
-        if features is None:
+    def get_direction(self, hand, fingers):
+        if fingers != (True, False, False, False):
             return None
 
-        self.buffer.append((now, features))
-        cutoff = now - self.window_duration
+        dx = (hand[5].x - hand[8].x) * 640
+        dy = (hand[8].y - hand[5].y) * 480
 
-        while len(self.buffer) > 2 and self.buffer[1][0] <= cutoff:
-            self.buffer.popleft()
+        if abs(dx) >= abs(dy):
+            return "SWIPE_RIGHT" if dx > 0 else "SWIPE_LEFT"
 
-        duration = self.buffer[-1][0] - self.buffer[0][0]
-
-        if duration < self.window_duration or len(self.buffer) < 8:
-            return None
-
-        if now - self.last_prediction < self.prediction_interval:
-            return None
-
-        self.last_prediction = now
-        self.predict_gesture()
-
-        if self.prediction == "NEUTRAL" and self.confidence >= self.neutral_threshold:
-            if self.neutral_since is None:
-                self.neutral_since = now
-
-            if now - self.neutral_since >= self.neutral_hold:
-                self.flick_state = "READY"
-
-            self.candidate = None
-            self.candidate_count = 0
-
-        else:
-            self.neutral_since = None
-
-            if (
-                self.flick_state == "READY"
-                and self.prediction in self.directions
-                and self.confidence >= self.confidence_threshold
-            ):
-                if self.candidate == self.prediction:
-                    self.candidate_count += 1
-                else:
-                    self.candidate = self.prediction
-                    self.candidate_count = 1
-
-                if self.candidate_count >= 2:
-                    action = self.emit(self.directions[self.prediction], now)
-
-                    if action:
-                        self.flick_state = "LOCKED"
-                        self.candidate = None
-                        self.candidate_count = 0
-                        self.back_start = None
-                        self.open_since = None
-                        self.fist_armed = False
-                        self.transition_start = None
-                        return action
-
-            else:
-                self.candidate = None
-                self.candidate_count = 0
-
-        return None
+        return "SWIPE_DOWN" if dy > 0 else "SWIPE_UP"
 
     def is_ok(self, hand, fingers):
         _, middle, ring, pinky = fingers
 
-        palm_size = max(self.distance(hand[0], hand[9]), 0.0001)
-        pinch = self.distance(hand[4], hand[8]) / palm_size
+        scale = max(self.distance(hand[0], hand[9]), 0.0001)
+        threshold = 0.40 if self.ok_start is not None else 0.25
 
-        threshold = (
-            self.ok_release_threshold
-            if self.ok_start is not None or self.ok_triggered
-            else self.ok_threshold
+        return (
+            middle and ring and pinky
+            and self.distance(hand[4], hand[8]) / scale < threshold
         )
 
-        return middle and ring and pinky and pinch < threshold
+    def is_victory(self, hand, fingers):
+        if fingers != (True, True, False, False):
+            return False
 
-    def update_ok(self, now):
-        self.clear_flick()
+        scale = max(self.distance(hand[0], hand[9]), 0.0001)
+
+        separation = math.hypot(
+            hand[8].x - hand[12].x,
+            hand[8].y - hand[12].y
+        ) / scale
+
+        x, y, z = (
+            (
+                getattr(hand[8], a) - getattr(hand[5], a)
+                + getattr(hand[12], a) - getattr(hand[9], a)
+            ) / 2
+            for a in ("x", "y", "z")
+        )
+
+        length = max(math.sqrt(x*x + y*y + z*z), 0.0001)
+
+        return (
+            separation > 0.45
+            and y / length < -0.5
+            and abs(z / length) < 0.45
+        )
+
+    def update_absence(self, now):
+        self.cursor_allowed = False
         self.clear_play()
         self.back_start = None
-        self.back_triggered = False
-
-        if self.ok_start is None:
-            self.ok_start = now
-
-        elapsed = now - self.ok_start
-        progress = min(1.0, elapsed / self.ok_hold)
-
-        self.debug = f"OK | {progress:.0%}"
-
-        if elapsed >= self.ok_hold and not self.ok_triggered:
-            action = self.emit("TOGGLE_OVERLAY", now)
-
-            if action:
-                self.ok_triggered = True
-                self.debug = "Instrumento visual alternado"
-                return action
-
-        return None
-
-    def update(self, hand, enabled=True, allow_ok=False):
-        if not enabled:
-            self.reset()
-            self.debug = "Gestos bloqueados"
-            return None
-
-        now = time.monotonic()
-
-        if hand is None:
-            self.back_start = None
-            self.back_triggered = False
-            self.ok_start = None
-            self.clear_play()
-
-            if self.last_seen is None or now - self.last_seen > 0.35:
-                self.reset()
-
-            self.debug = "Nenhuma mão detectada"
-            return None
-
-        if self.last_seen is not None and now - self.last_seen > 0.35:
-            self.reset()
-
-        self.last_seen = now
-
-        fingers = self.finger_states(hand)
-        index, middle, ring, pinky = fingers
-        _, y, z = self.finger_vector(hand)
-        frontal = abs(z) < 0.45
-
-        if allow_ok and self.is_ok(hand, fingers):
-            return self.update_ok(now)
-
         self.ok_start = None
-        self.ok_triggered = False
 
-        victory = (
-            index and middle and not ring and not pinky
-            and frontal and self.fingers_separated(hand) and y < -0.5
+        if self.absence_since is None:
+            self.absence_since = now
+
+        if now - self.absence_since >= self.absence_time:
+            self.direction_ready = True
+            self.hand_mode = None
+            self.back_triggered = False
+            self.ok_triggered = False
+
+        self.debug = (
+            "Pronto para apontar"
+            if self.direction_ready
+            else "Aguardando rearme"
         )
 
-        open_palm = all(fingers) and frontal
-        fist = not any(fingers)
-
-        action = self.update_flick(hand, now)
-        self.debug = f"{self.prediction} {self.confidence:.0%} | {self.flick_state}"
-
-        if action:
-            return action
-
-        if victory:
-            self.fist_armed = False
-            self.open_since = None
+    def update_play(self, position, open_palm, fist, now):
+        if open_palm:
             self.transition_start = None
-
-            if self.back_start is None:
-                self.back_start = now
+            self.fist_since = None
 
             if (
-                now - self.back_start >= self.hold_time
-                and not self.back_triggered
-                and self.flick_state != "LOCKED"
-                and self.prediction not in self.directions
+                self.open_position is None
+                or math.dist(position, self.open_position)
+                > self.stability_threshold
             ):
-                action = self.emit("BACK", now)
-
-                if action:
-                    self.back_triggered = True
-                    self.clear_flick()
-                    return action
-
-        else:
-            self.back_start = None
-            self.back_triggered = False
-
-        if open_palm:
-            self.transition_start = None
-
-            if self.open_since is None:
+                self.open_position = position
                 self.open_since = now
-
-            if now - self.open_since >= self.open_hold:
-                self.fist_armed = True
-
-        else:
-            if fist and self.fist_armed:
-                self.clear_play()
-                action = self.emit("PLAY", now)
-
-                if action:
-                    self.clear_flick()
-                    return action
-
-            if self.open_since is not None:
-                if self.transition_start is None:
-                    self.transition_start = now
-
-                if now - self.transition_start > 0.35:
-                    self.clear_play()
-
-        return None
-
-    def update_play_only(self, hand):
-        if hand is None:
-            self.reset()
-            self.debug = "Aguardando mão"
-            return None
-
-        now = time.monotonic()
-        fingers = self.finger_states(hand)
-        _, _, z = self.finger_vector(hand)
-
-        open_palm = all(fingers) and abs(z) < 0.45
-        fist = not any(fingers)
-
-        self.debug = "Somente Play/Pause"
-
-        if open_palm:
-            self.transition_start = None
-            self.play_fist_since = None
-
-            if self.open_since is None:
-                self.open_since = now
+                self.fist_armed = False
 
             if now - self.open_since >= self.play_open_hold:
                 self.fist_armed = True
@@ -382,33 +153,177 @@ class NavigationGestures:
 
             return None
 
-        self.open_since = None
-
-        if not self.fist_armed:
-            self.transition_start = None
-            self.play_fist_since = None
+        if (
+            not self.fist_armed
+            or math.dist(position, self.open_position)
+            > self.stability_threshold * 2
+        ):
+            self.clear_play()
             return None
 
         if self.transition_start is None:
             self.transition_start = now
 
         if not fist:
-            self.play_fist_since = None
+            self.fist_since = None
 
             if now - self.transition_start > self.play_transition_time:
                 self.clear_play()
 
             return None
 
-        if self.play_fist_since is None:
+        if self.fist_since is None:
             if now - self.transition_start > self.play_transition_time:
                 self.clear_play()
                 return None
 
-            self.play_fist_since = now
+            self.fist_since = now
 
-        if now - self.play_fist_since >= self.play_fist_hold:
+        if now - self.fist_since >= self.play_fist_hold:
             self.clear_play()
-            return self.emit("PLAY", now)
+            self.cursor_allowed = False
+            self.direction_ready = False
+            self.hand_mode = "BLOCKED"
+            self.debug = "Play/Pause"
+
+            return "PLAY"
 
         return None
+
+    def update(self, hand, enabled=True, allow_ok=False):
+        if not enabled:
+            self.reset()
+            return None
+
+        now = time.monotonic()
+        self.cursor_allowed = False
+
+        if hand is None:
+            self.update_absence(now)
+            return None
+
+        self.absence_since = None
+
+        fingers = self.finger_states(hand)
+        position = self.palm_position(hand)
+        spread = self.thumb_spread(hand)
+
+        if allow_ok and self.is_ok(hand, fingers):
+            self.clear_play()
+            self.direction_ready = False
+            self.hand_mode = "BLOCKED"
+            self.back_start = None
+            self.back_triggered = False
+
+            if self.ok_start is None:
+                self.ok_start = now
+
+            elapsed = now - self.ok_start
+            self.debug = f"OK | {min(1, elapsed / self.hold_time):.0%}"
+
+            if elapsed >= self.hold_time and not self.ok_triggered:
+                self.ok_triggered = True
+                return "TOGGLE_OVERLAY"
+
+            return None
+
+        self.ok_start = None
+        self.ok_triggered = False
+
+        if self.is_victory(hand, fingers):
+            self.clear_play()
+            self.direction_ready = False
+            self.hand_mode = "BLOCKED"
+
+            if self.back_start is None:
+                self.back_start = now
+
+            elapsed = now - self.back_start
+            self.debug = f"Voltar | {min(1, elapsed / self.hold_time):.0%}"
+
+            if elapsed >= self.hold_time and not self.back_triggered:
+                self.back_triggered = True
+                return "BACK"
+
+            return None
+
+        self.back_start = None
+        self.back_triggered = False
+
+        direction = self.get_direction(hand, fingers)
+
+        if direction == "SWIPE_DOWN":
+            self.cursor_allowed = False
+            self.clear_play()
+
+            if self.direction_ready:
+                self.direction_ready = False
+                self.hand_mode = "DIRECTION"
+                self.debug = "Baixo"
+
+                return "SWIPE_DOWN"
+
+            self.hand_mode = "DIRECTION"
+            self.debug = "Retire a mao para apontar novamente"
+
+            return None
+
+        if (
+            direction == "SWIPE_UP"
+            and spread >= self.thumb_open_threshold
+            and self.hand_mode != "DIRECTION"
+        ):
+            self.hand_mode = "CURSOR"
+            self.direction_ready = False
+            self.clear_play()
+
+        if self.hand_mode == "CURSOR" and not any(fingers[1:]):
+            self.cursor_allowed = True
+            self.clear_play()
+            self.debug = "Cursor habilitado"
+
+            return None
+
+        if (
+            direction
+            and self.direction_ready
+            and spread <= self.thumb_closed_threshold
+        ):
+            self.direction_ready = False
+            self.hand_mode = "DIRECTION"
+            self.clear_play()
+            self.debug = direction
+
+            return direction
+
+        if all(fingers) and self.hand_mode == "CURSOR":
+            self.hand_mode = None
+
+        if self.hand_mode == "DIRECTION":
+            self.debug = "Retire a mao para apontar novamente"
+            return None
+
+        return self.update_play(
+            position,
+            all(fingers),
+            not any(fingers) and spread <= self.thumb_closed_threshold,
+            now
+        )
+
+    def update_play_only(self, hand):
+        self.cursor_allowed = False
+
+        if hand is None:
+            self.update_absence(time.monotonic())
+            return None
+
+        self.absence_since = None
+        fingers = self.finger_states(hand)
+
+        return self.update_play(
+            self.palm_position(hand),
+            all(fingers),
+            not any(fingers)
+            and self.thumb_spread(hand) <= self.thumb_closed_threshold,
+            time.monotonic()
+        )
