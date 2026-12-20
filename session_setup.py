@@ -40,13 +40,22 @@ class SessionSetup:
 
         self.song_index = -1
 
-    def text(self, screen, content, position, font=None, color=None):
+    def text(
+        self,
+        screen,
+        content,
+        position,
+        font=None,
+        color=None
+    ):
 
         font = font or self.normal_font
         color = color or self.white
 
         surface = font.render(
-            str(content), True, color
+            str(content),
+            True,
+            color
         )
 
         screen.blit(surface, position)
@@ -65,18 +74,23 @@ class SessionSetup:
     ):
 
         if not enabled:
+
             color = self.panel
 
         elif primary:
+
             color = self.purple
 
         elif active:
+
             color = self.purple_dark
 
         elif rect.collidepoint(pointer):
+
             color = self.hover
 
         else:
+
             color = self.panel
 
         pygame.draw.rect(
@@ -95,6 +109,21 @@ class SessionSetup:
                 width=2,
                 border_radius=10
             )
+
+        label = str(label)
+
+        if self.normal_font.size(label)[0] > rect.width - 20:
+
+            while (
+                label
+                and self.normal_font.size(
+                    label + "..."
+                )[0] > rect.width - 20
+            ):
+
+                label = label[:-1]
+
+            label += "..."
 
         surface = self.normal_font.render(
             label,
@@ -119,7 +148,11 @@ class SessionSetup:
 
         if kind == "setup_mode":
 
-            config.mode = value
+            config.set_mode(value)
+
+            if value == GameMode.FREE:
+
+                self.song_index = -1
 
         elif kind == "setup_participants":
 
@@ -136,6 +169,13 @@ class SessionSetup:
                 config.instrument = value
 
         elif kind == "setup_song":
+
+            if config.mode == GameMode.FREE:
+
+                self.song_index = -1
+                config.song_path = None
+
+                return True
 
             if not songs:
 
@@ -161,11 +201,15 @@ class SessionSetup:
 
         elif kind == "setup_camera":
 
-            config.camera_visible = not config.camera_visible
+            config.camera_visible = (
+                not config.camera_visible
+            )
 
         elif kind == "setup_landmarks":
 
-            config.landmarks_visible = not config.landmarks_visible
+            config.landmarks_visible = (
+                not config.landmarks_visible
+            )
 
         else:
 
@@ -173,7 +217,14 @@ class SessionSetup:
 
         return True
 
-    def draw(self, screen, area, songs, clickable, pointer):
+    def draw(
+        self,
+        screen,
+        area,
+        songs,
+        clickable,
+        pointer
+    ):
 
         config = self.manager.config
 
@@ -191,7 +242,12 @@ class SessionSetup:
 
         self.button(
             screen,
-            pygame.Rect(x + width - 100, y, 100, 38),
+            pygame.Rect(
+                x + width - 100,
+                y,
+                100,
+                38
+            ),
             "Voltar",
             ("setup_back", None),
             clickable,
@@ -332,55 +388,96 @@ class SessionSetup:
 
         y += 78
 
+        if config.mode != GameMode.FREE:
+
+            self.text(
+                screen,
+                "Selecione uma música",
+                (x, y),
+                self.subtitle_font
+            )
+
+            y += 30
+
+            if 0 <= self.song_index < len(songs):
+
+                song_name = songs[self.song_index]["title"]
+
+            elif not songs:
+
+                song_name = "Nenhuma música disponível"
+
+            else:
+
+                song_name = "Nenhuma música selecionada"
+
+            has_songs = bool(songs)
+
+            self.button(
+                screen,
+                pygame.Rect(
+                    x,
+                    y,
+                    45,
+                    42
+                ),
+                "<",
+                ("setup_song", -1),
+                clickable,
+                pointer,
+                enabled=has_songs
+            )
+
+            self.button(
+                screen,
+                pygame.Rect(
+                    x + 55,
+                    y,
+                    width - 110,
+                    42
+                ),
+                song_name,
+                ("setup_song", 1),
+                clickable,
+                pointer,
+                enabled=has_songs,
+                active=self.song_index >= 0
+            )
+
+            self.button(
+                screen,
+                pygame.Rect(
+                    x + width - 45,
+                    y,
+                    45,
+                    42
+                ),
+                ">",
+                ("setup_song", 1),
+                clickable,
+                pointer,
+                enabled=has_songs
+            )
+
+            y += 60
+
         self.text(
             screen,
-            "Acompanhamento musical",
+            "Preferências",
             (x, y),
             self.subtitle_font
         )
 
         y += 30
 
-        if 0 <= self.song_index < len(songs):
-
-            song_name = songs[self.song_index]["title"]
-
-        else:
-
-            song_name = "Sem acompanhamento"
-
         self.button(
             screen,
-            pygame.Rect(x, y, 45, 42),
-            "<",
-            ("setup_song", -1),
-            clickable,
-            pointer
-        )
-
-        self.button(
-            screen,
-            pygame.Rect(x + 55, y, width - 110, 42),
-            song_name,
-            ("setup_song", 1),
-            clickable,
-            pointer
-        )
-
-        self.button(
-            screen,
-            pygame.Rect(x + width - 45, y, 45, 42),
-            ">",
-            ("setup_song", 1),
-            clickable,
-            pointer
-        )
-
-        y += 52
-
-        self.button(
-            screen,
-            pygame.Rect(x, y, half, 38),
+            pygame.Rect(
+                x,
+                y,
+                half,
+                38
+            ),
             "Câmera: ligada"
             if config.camera_visible
             else "Câmera: desligada",
@@ -392,7 +489,12 @@ class SessionSetup:
 
         self.button(
             screen,
-            pygame.Rect(x + half + 12, y, half, 38),
+            pygame.Rect(
+                x + half + 12,
+                y,
+                half,
+                38
+            ),
             "Landmarks: ligados"
             if config.landmarks_visible
             else "Landmarks: desligados",
@@ -402,13 +504,18 @@ class SessionSetup:
             active=config.landmarks_visible
         )
 
-        y += 50
+        y += 55
 
         valid = config.is_valid()
 
         self.button(
             screen,
-            pygame.Rect(x, y, width, 48),
+            pygame.Rect(
+                x,
+                y,
+                width,
+                48
+            ),
             "Iniciar sessão"
             if valid
             else "Selecione uma música",

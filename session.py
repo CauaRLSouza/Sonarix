@@ -47,6 +47,13 @@ class SessionConfig:
 
     instrument_overlay: bool = False
 
+    def set_mode(self, mode):
+
+        self.mode = mode
+
+        if mode == GameMode.FREE:
+            self.song_path = None
+
     def get_instruments(self):
 
         if self.participants == Participants.COOPERATIVE:
@@ -70,14 +77,11 @@ class SessionConfig:
 
     def is_valid(self):
 
-        if self.mode in (
-            GameMode.GUIDED,
-            GameMode.ASSISTED
-        ):
+        if self.mode == GameMode.FREE:
 
-            return self.song_path is not None
+            return self.song_path is None
 
-        return True
+        return bool(self.song_path)
 
 
 class SessionManager:
