@@ -15,6 +15,8 @@ from navigation_gestures import NavigationGestures
 from session import GameMode, Participants, SessionState, SessionManager
 from session_setup import SessionSetup
 from performance import PerformanceScreen
+from player_tracking import PlayerTracker
+from chord_detector import ChordDetector
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -30,6 +32,8 @@ navigation = NavigationGestures()
 session = SessionManager()
 session_setup = SessionSetup(session)
 performance = PerformanceScreen(session)
+player_tracker = PlayerTracker(BASE_DIR)
+chord_detector = ChordDetector(BASE_DIR)
 
 options = vision.HandLandmarkerOptions(
     base_options=python.BaseOptions(
@@ -37,16 +41,16 @@ options = vision.HandLandmarkerOptions(
     ),
     running_mode=vision.RunningMode.VIDEO,
     num_hands=4,
-    min_hand_detection_confidence=0.5,
-    min_hand_presence_confidence=0.5,
+    min_hand_detection_confidence=0.4,
+    min_hand_presence_confidence=0.4,
     min_tracking_confidence=0.5
 )
 
 detector = vision.HandLandmarker.create_from_options(options)
 
 camera = cv2.VideoCapture(0)
-camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+camera.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
 
 BG = (16, 18, 24)
 SIDEBAR = (21, 23, 31)
@@ -301,6 +305,8 @@ def toggle_session():
 def finish_session():
     audio.stop()
     session.finish()
+    player_tracker.clear()
+    chord_detector.clear()
     reset_controls()
 
 
@@ -546,6 +552,8 @@ def detect_hand(frame, display, show_points):
     global last_timestamp, detected_hands
     global control_hand_position, control_hand_missing_since
 
+    height, width = frame.shape[:2]
+
     rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
     image = mp.Image(
@@ -563,6 +571,36 @@ def detect_hand(frame, display, show_points):
     detected_hands = result.hand_landmarks
     now = time.monotonic()
 
+    in_performance = session.is_playing or session.is_paused
+
+    if in_performance:
+        player_tracker.update(
+            image,
+            last_timestamp,
+            detected_hands,
+            width,
+            height,
+            session.config.participants == Participants.COOPERATIVE
+        )
+
+        if show_points:
+            player_tracker.draw(display)
+
+        if session.is_playing:
+            chord_detector.update(
+                frame,
+                player_tracker
+            )
+
+            chord_detector.draw(display)
+
+        else:
+            chord_detector.clear()
+
+    else:
+        player_tracker.clear()
+        chord_detector.clear()
+
     colors = [
         (180, 100, 255),
         (100, 255, 100),
@@ -572,15 +610,52 @@ def detect_hand(frame, display, show_points):
 
     if show_points:
         for i, hand in enumerate(detected_hands):
-            color = colors[i % len(colors)]
+            if in_performance:
+                player, side = player_tracker.assignments.get(
+                    i, (None, None)
+                )
+
+                color = player_tracker.hand_colors.get(
+                    (player, side),
+                    (160, 160, 160)
+                )
+
+            else:
+                color = colors[i % len(colors)]
 
             for point in hand:
                 position = (
-                    639 - int(point.x * 640),
-                    int(point.y * 480)
+                    width - 1 - int(point.x * width),
+                    int(point.y * height)
                 )
 
                 cv2.circle(display, position, 4, color, -1)
+
+        if in_performance:
+            diagnostic = (
+                f"Maos: {len(detected_hands)} | "
+                f"Associadas: {len(player_tracker.assignments)}"
+            )
+
+            cv2.putText(
+                display,
+                diagnostic,
+                (15, 30),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.65,
+                (0, 0, 0),
+                4
+            )
+
+            cv2.putText(
+                display,
+                diagnostic,
+                (15, 30),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.65,
+                (255, 255, 255),
+                2
+            )
 
     if not detected_hands:
         if control_hand_missing_since is None:
@@ -649,6 +724,8 @@ def update_camera(width, height):
         detected_hands = []
         control_hand_position = None
         control_hand_missing_since = None
+        player_tracker.clear()
+        chord_detector.clear()
         reset_cursor()
         navigation.reset()
         return
@@ -664,8 +741,11 @@ def update_camera(width, height):
         detected_hands = []
         control_hand_position = None
         control_hand_missing_since = None
+        player_tracker.clear()
+        chord_detector.clear()
 
     if not vision_enabled and not preview_enabled and not in_performance:
+        camera_surface = None
         reset_cursor()
         navigation.reset()
         return
@@ -677,11 +757,14 @@ def update_camera(width, height):
         detected_hands = []
         control_hand_position = None
         control_hand_missing_since = None
+        player_tracker.clear()
+        chord_detector.clear()
         reset_cursor()
         navigation.reset()
         return
 
-    frame = cv2.resize(frame, (640, 480))
+    frame_height, frame_width = frame.shape[:2]
+
     display = cv2.flip(frame, 1)
 
     playing = session.is_playing or (
@@ -748,7 +831,7 @@ def update_camera(width, height):
 
         camera_surface = pygame.image.frombuffer(
             display.tobytes(),
-            (640, 480),
+            (frame_width, frame_height),
             "RGB"
         ).copy()
 
@@ -1119,7 +1202,18 @@ def draw_camera(width, height):
     if not camera_visible:
         return
 
-    preview_width, preview_height = 200, 150
+    preview_width = 200
+
+    if camera_surface is not None:
+        source_width, source_height = camera_surface.get_size()
+
+        preview_height = max(
+            1,
+            int(preview_width * source_height / source_width)
+        )
+
+    else:
+        preview_height = 112
 
     x = width - preview_width - 20
     y = height - PLAYER_HEIGHT - preview_height - 42
@@ -1180,7 +1274,12 @@ def draw_camera(width, height):
             5
         )
 
-        text("Câmera indisponível", (x + 15, y + 65), font_small, GRAY)
+        text(
+            "Câmera indisponível",
+            (x + 15, y + preview_height // 2 - 8),
+            font_small,
+            GRAY
+        )
 
 
 def draw_player(width, height):
@@ -1555,6 +1654,7 @@ try:
 finally:
     camera.release()
     detector.close()
+    player_tracker.close()
     audio.close()
     pygame.quit()
 

@@ -1,4 +1,3 @@
-
 import math
 
 
@@ -75,9 +74,6 @@ class GestureController:
         )
 
         if pointing and not self.pinching:
-
-            # Mapear uma area reduzida da camera
-            # para toda a superficie da interface.
 
             x = (1 - hand[8].x - 0.15) / 0.70
             y = (hand[8].y - 0.15) / 0.70

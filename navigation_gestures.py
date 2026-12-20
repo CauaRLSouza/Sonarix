@@ -22,6 +22,7 @@ class NavigationGestures:
         self.back_triggered = False
         self.ok_start = None
         self.ok_triggered = False
+        self.last_direction = None
         self.clear_play()
         self.debug = "Aguardando gesto"
 
@@ -31,6 +32,9 @@ class NavigationGestures:
         self.fist_armed = False
         self.transition_start = None
         self.fist_since = None
+
+        if self.hand_mode == "PLAY_PENDING":
+            self.hand_mode = None
 
     def distance(self, a, b):
         return math.sqrt(
@@ -142,6 +146,7 @@ class NavigationGestures:
         if now - self.absence_since >= self.absence_time:
             self.direction_ready = True
             self.hand_mode = None
+            self.last_direction = None
             self.back_start = None
             self.back_triggered = False
             self.ok_start = None
@@ -235,14 +240,21 @@ class NavigationGestures:
 
         open_palm = all(fingers)
         fist = not any(fingers)
+        pointing = fingers == (True, False, False, False)
 
         if self.hand_mode == "PLAY_PENDING" or self.fist_armed:
-            return self.update_play(
+            action = self.update_play(
                 position,
                 open_palm,
                 fist,
                 now
             )
+
+            if action is not None:
+                return action
+
+            if self.hand_mode == "PLAY_PENDING" or self.fist_armed:
+                return None
 
         if allow_ok and self.is_ok(hand, fingers):
             self.clear_play()
@@ -299,33 +311,39 @@ class NavigationGestures:
 
         self.clear_play()
 
-        pointing = fingers == (True, False, False, False)
-
         if self.hand_mode == "CURSOR":
             if not any(fingers[1:]) and (pointing or pinch < 0.40):
                 self.cursor_allowed = True
                 self.debug = "Cursor habilitado"
+                return None
 
-            return None
+            self.hand_mode = None
 
-        if self.hand_mode == "DIRECTION":
-            self.debug = "Retire a mao para repetir"
+        if pointing:
+            self.hand_mode = "CURSOR"
+            self.cursor_allowed = True
+            self.direction_ready = True
+            self.last_direction = None
+            self.debug = "Cursor habilitado"
+
             return None
 
         direction = self.get_direction(hand, fingers, thumb)
 
-        if direction and self.direction_ready:
-            self.direction_ready = False
-            self.hand_mode = "DIRECTION"
-            self.debug = direction
+        if direction:
+            if self.direction_ready or direction != self.last_direction:
+                self.direction_ready = False
+                self.hand_mode = "DIRECTION"
+                self.last_direction = direction
+                self.debug = direction
 
-            return direction
+                return direction
 
-        if pointing and self.direction_ready:
-            self.hand_mode = "CURSOR"
-            self.direction_ready = False
-            self.cursor_allowed = True
-            self.debug = "Cursor habilitado"
+            self.debug = "Gesto ja executado"
+            return None
+
+        self.hand_mode = None
+        self.debug = "Aguardando gesto"
 
         return None
 
