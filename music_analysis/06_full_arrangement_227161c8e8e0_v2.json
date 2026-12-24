@@ -1,0 +1,349 @@
+{
+    "schema_version": 1,
+    "analyzer": {
+        "name": "ARIA",
+        "full_name": "Audio Recognition and Intelligent Analysis",
+        "version": "2.0"
+    },
+    "source": {
+        "filename": "06_full_arrangement.wav",
+        "sha256": "227161c8e8e09ec823fc20f7d19e04b7345bee8f5459ecbadf7ea96cf47072e1"
+    },
+    "duration": 40.0,
+    "bpm": 117.45,
+    "key": {
+        "name": "C# major",
+        "root": 1,
+        "mode": "major",
+        "score": 0.5161
+    },
+    "tuning": 0.01,
+    "time_signature": null,
+    "beats": [
+        0.0232,
+        0.5341,
+        1.0217,
+        1.5325,
+        2.0201,
+        2.531,
+        3.0186,
+        3.5294,
+        4.0171,
+        4.5279,
+        5.0155,
+        5.5263,
+        6.014,
+        6.5248,
+        7.0124,
+        7.5233,
+        8.0341,
+        8.5217,
+        9.0326,
+        9.5202,
+        10.031,
+        10.5186,
+        11.0295,
+        11.5171,
+        12.0279,
+        12.5156,
+        13.0264,
+        13.514,
+        14.0249,
+        14.5125,
+        15.0233,
+        15.5341,
+        16.0218,
+        16.5326,
+        17.0202,
+        17.5311,
+        18.0187,
+        18.5295,
+        19.0171,
+        19.528,
+        20.0156,
+        20.5264,
+        21.0141,
+        21.5249,
+        22.0357,
+        22.5234,
+        23.0342,
+        23.5218,
+        24.0327,
+        24.5203,
+        25.0311,
+        25.5187,
+        26.0296,
+        26.5172,
+        27.028,
+        27.5156,
+        28.0265,
+        28.5141,
+        29.0249,
+        29.5126,
+        30.0234,
+        30.5342,
+        31.0219,
+        31.5327,
+        32.0203,
+        32.5312,
+        33.0188,
+        33.5296,
+        34.0172,
+        34.5281,
+        35.0157,
+        35.5265,
+        36.0141,
+        36.525,
+        37.0358,
+        37.5234,
+        38.0343,
+        38.5219,
+        39.0327,
+        39.5204,
+        39.9848
+    ],
+    "chords": [
+        {
+            "start": 0.0,
+            "end": 2.0201,
+            "chord": "C",
+            "score": 0.7538,
+            "supported": true,
+            "duration": 2.0201
+        },
+        {
+            "start": 2.0201,
+            "end": 4.0171,
+            "chord": "G",
+            "score": 0.7282,
+            "supported": true,
+            "duration": 1.997
+        },
+        {
+            "start": 4.0171,
+            "end": 6.014,
+            "chord": "Am",
+            "score": 0.7431,
+            "supported": false,
+            "duration": 1.9969
+        },
+        {
+            "start": 6.014,
+            "end": 8.0341,
+            "chord": "F",
+            "score": 0.7397,
+            "supported": true,
+            "duration": 2.0201
+        },
+        {
+            "start": 8.0341,
+            "end": 10.031,
+            "chord": "Dm",
+            "score": 0.7484,
+            "supported": false,
+            "duration": 1.9969
+        },
+        {
+            "start": 10.031,
+            "end": 12.0279,
+            "chord": "Em",
+            "score": 0.7475,
+            "supported": false,
+            "duration": 1.9969
+        },
+        {
+            "start": 12.0279,
+            "end": 14.0249,
+            "chord": "F",
+            "score": 0.7347,
+            "supported": true,
+            "duration": 1.997
+        },
+        {
+            "start": 14.0249,
+            "end": 16.0218,
+            "chord": "G",
+            "score": 0.7304,
+            "supported": true,
+            "duration": 1.9969
+        },
+        {
+            "start": 16.0218,
+            "end": 20.0156,
+            "chord": "C",
+            "score": 0.7534,
+            "supported": true,
+            "duration": 3.9938
+        },
+        {
+            "start": 20.0156,
+            "end": 22.0357,
+            "chord": "D",
+            "score": 0.7381,
+            "supported": true,
+            "duration": 2.0201
+        },
+        {
+            "start": 22.0357,
+            "end": 24.0327,
+            "chord": "A",
+            "score": 0.7263,
+            "supported": true,
+            "duration": 1.997
+        },
+        {
+            "start": 24.0327,
+            "end": 26.0296,
+            "chord": "Bm",
+            "score": 0.7372,
+            "supported": false,
+            "duration": 1.9969
+        },
+        {
+            "start": 26.0296,
+            "end": 28.0265,
+            "chord": "G",
+            "score": 0.7342,
+            "supported": true,
+            "duration": 1.9969
+        },
+        {
+            "start": 28.0265,
+            "end": 30.0234,
+            "chord": "Em",
+            "score": 0.7541,
+            "supported": false,
+            "duration": 1.9969
+        },
+        {
+            "start": 30.0234,
+            "end": 32.0203,
+            "chord": "F#m",
+            "score": 0.7411,
+            "supported": false,
+            "duration": 1.9969
+        },
+        {
+            "start": 32.0203,
+            "end": 34.0172,
+            "chord": "G",
+            "score": 0.7338,
+            "supported": true,
+            "duration": 1.9969
+        },
+        {
+            "start": 34.0172,
+            "end": 36.0141,
+            "chord": "A",
+            "score": 0.7322,
+            "supported": true,
+            "duration": 1.9969
+        },
+        {
+            "start": 36.0141,
+            "end": 40.0,
+            "chord": "D",
+            "score": 0.7468,
+            "supported": true,
+            "duration": 3.9859
+        }
+    ],
+    "statistics": [
+        {
+            "chord": "G",
+            "occurrences": 4,
+            "duration": 7.9877,
+            "percentage": 19.97
+        },
+        {
+            "chord": "C",
+            "occurrences": 2,
+            "duration": 6.0139,
+            "percentage": 15.03
+        },
+        {
+            "chord": "D",
+            "occurrences": 2,
+            "duration": 6.006,
+            "percentage": 15.02
+        },
+        {
+            "chord": "F",
+            "occurrences": 2,
+            "duration": 4.0171,
+            "percentage": 10.04
+        },
+        {
+            "chord": "A",
+            "occurrences": 2,
+            "duration": 3.9939,
+            "percentage": 9.98
+        },
+        {
+            "chord": "Em",
+            "occurrences": 2,
+            "duration": 3.9938,
+            "percentage": 9.98
+        },
+        {
+            "chord": "Am",
+            "occurrences": 1,
+            "duration": 1.9969,
+            "percentage": 4.99
+        },
+        {
+            "chord": "Dm",
+            "occurrences": 1,
+            "duration": 1.9969,
+            "percentage": 4.99
+        },
+        {
+            "chord": "Bm",
+            "occurrences": 1,
+            "duration": 1.9969,
+            "percentage": 4.99
+        },
+        {
+            "chord": "F#m",
+            "occurrences": 1,
+            "duration": 1.9969,
+            "percentage": 4.99
+        }
+    ],
+    "compatibility": {
+        "percentage": 70.05,
+        "coverage": 100.0,
+        "supported_chords": [
+            "A",
+            "C",
+            "D",
+            "F",
+            "G"
+        ],
+        "unsupported_chords": [
+            "Am",
+            "Bm",
+            "Dm",
+            "Em",
+            "F#m"
+        ],
+        "supported_duration": 28.0186,
+        "unsupported_duration": 11.9814,
+        "unknown_duration": 0.0
+    },
+    "analysis_parameters": {
+        "harmonic_weight": 0.72,
+        "bass_weight": 0.28,
+        "key_weight": 0.04,
+        "transition_penalty": 0.3,
+        "emission_scale": 4.0,
+        "unknown_threshold": 0.6,
+        "chord_models": 24,
+        "decoder": "Viterbi"
+    },
+    "arrangement": {
+        "parts": [],
+        "strumming_patterns": []
+    },
+    "reviewed": false
+}

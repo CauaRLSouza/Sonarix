@@ -1,0 +1,252 @@
+{
+  "version": "1.0",
+  "source_report": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\reports\\v3.0\\development\\full\\01215812ff98351b_reuse_v3\\benchmark.json",
+  "category": "comp_performed",
+  "recordings": 120,
+  "segments": 3380,
+  "median_segment_seconds": 0.65015,
+  "short_segments_percentage": 20.443786982248522,
+  "matched_temporal": 677,
+  "mean_signed_error_ms": -35.44488950444636,
+  "mean_absolute_error_ms": 83.97521046312183,
+  "early": 402,
+  "late": 275,
+  "error_seconds_by_type": {
+    "no_chord_or_missing": 102.87520117681566,
+    "quality": 251.61511036643122,
+    "root": 726.6131161144913
+  },
+  "tempo_octave_candidates": {
+    "1.0": 73,
+    "2.0": 2,
+    "0.5": 1
+  },
+  "top_confusions": [
+    {
+      "expected": "F",
+      "predicted": "Fm",
+      "seconds": 54.735332684359335,
+      "type": "quality"
+    },
+    {
+      "expected": "F#",
+      "predicted": "F#m",
+      "seconds": 44.22520936391325,
+      "type": "quality"
+    },
+    {
+      "expected": "A",
+      "predicted": "Am",
+      "seconds": 35.326804239586174,
+      "type": "quality"
+    },
+    {
+      "expected": "B",
+      "predicted": "G#m",
+      "seconds": 27.562090431988448,
+      "type": "root"
+    },
+    {
+      "expected": "G#",
+      "predicted": "G#m",
+      "seconds": 24.363413436241615,
+      "type": "quality"
+    },
+    {
+      "expected": "E",
+      "predicted": "G#m",
+      "seconds": 21.891725397437355,
+      "type": "root"
+    },
+    {
+      "expected": "D#",
+      "predicted": "Gm",
+      "seconds": 20.24440396319279,
+      "type": "root"
+    },
+    {
+      "expected": "C",
+      "predicted": "G#",
+      "seconds": 18.972299913282274,
+      "type": "root"
+    },
+    {
+      "expected": "A",
+      "predicted": "F#m",
+      "seconds": 18.102152025057464,
+      "type": "root"
+    },
+    {
+      "expected": "D",
+      "predicted": "F#m",
+      "seconds": 16.38346972115703,
+      "type": "root"
+    },
+    {
+      "expected": "C",
+      "predicted": "Em",
+      "seconds": 16.020976856688623,
+      "type": "root"
+    },
+    {
+      "expected": "A",
+      "predicted": "N",
+      "seconds": 14.791759422930014,
+      "type": "no_chord_or_missing"
+    },
+    {
+      "expected": "A#",
+      "predicted": "Gm",
+      "seconds": 14.045722556713072,
+      "type": "root"
+    },
+    {
+      "expected": "Em",
+      "predicted": "E",
+      "seconds": 13.874895547781525,
+      "type": "quality"
+    },
+    {
+      "expected": "G#",
+      "predicted": "C#",
+      "seconds": 13.580400526717865,
+      "type": "root"
+    },
+    {
+      "expected": "G",
+      "predicted": "Gm",
+      "seconds": 13.439597118599869,
+      "type": "quality"
+    },
+    {
+      "expected": "G",
+      "predicted": "G#m",
+      "seconds": 12.522420921770767,
+      "type": "root"
+    },
+    {
+      "expected": "A#",
+      "predicted": "A#m",
+      "seconds": 11.964495207105797,
+      "type": "quality"
+    },
+    {
+      "expected": "Bm",
+      "predicted": "G#m",
+      "seconds": 11.599180825057294,
+      "type": "root"
+    },
+    {
+      "expected": "C",
+      "predicted": "G#m",
+      "seconds": 11.518652767911288,
+      "type": "root"
+    }
+  ],
+  "score_bins": [
+    {
+      "score_min": 0.4,
+      "score_max": 0.5,
+      "seconds": 51.60565213987769,
+      "accuracy": 4.410710535464751
+    },
+    {
+      "score_min": 0.5,
+      "score_max": 0.6,
+      "seconds": 1591.8860549652532,
+      "accuracy": 42.75082054999045
+    },
+    {
+      "score_min": 0.6,
+      "score_max": 0.7,
+      "seconds": 1172.57208268877,
+      "accuracy": 89.77999229612462
+    },
+    {
+      "score_min": 0.9,
+      "score_max": 1.0,
+      "seconds": 0.5952900226757372,
+      "accuracy": 0.0
+    }
+  ],
+  "groups": [
+    {
+      "dimension": "player",
+      "group": "00",
+      "evaluated_chord_seconds": 795.1320252665781,
+      "accuracy": 64.34247130447464
+    },
+    {
+      "dimension": "player",
+      "group": "01",
+      "evaluated_chord_seconds": 820.723255503252,
+      "accuracy": 58.31724930986495
+    },
+    {
+      "dimension": "player",
+      "group": "02",
+      "evaluated_chord_seconds": 502.84751788790743,
+      "accuracy": 73.71812848690205
+    },
+    {
+      "dimension": "player",
+      "group": "03",
+      "evaluated_chord_seconds": 697.9562811588326,
+      "accuracy": 53.67600531673766
+    },
+    {
+      "dimension": "style",
+      "group": "Bossa Nova",
+      "evaluated_chord_seconds": 535.5708376921359,
+      "accuracy": 56.48724038089759
+    },
+    {
+      "dimension": "style",
+      "group": "Funk",
+      "evaluated_chord_seconds": 495.51746665893705,
+      "accuracy": 34.94289450520452
+    },
+    {
+      "dimension": "style",
+      "group": "Jazz",
+      "evaluated_chord_seconds": 425.84648502837825,
+      "accuracy": 50.12006741336548
+    },
+    {
+      "dimension": "style",
+      "group": "Rock",
+      "evaluated_chord_seconds": 537.4659650623131,
+      "accuracy": 73.60682844199732
+    },
+    {
+      "dimension": "style",
+      "group": "Singer-Songwriter",
+      "evaluated_chord_seconds": 822.2583253748057,
+      "accuracy": 79.15178280795345
+    },
+    {
+      "dimension": "tempo",
+      "group": "120_to_149",
+      "evaluated_chord_seconds": 609.4489968953542,
+      "accuracy": 66.20375771452238
+    },
+    {
+      "dimension": "tempo",
+      "group": "150_plus",
+      "evaluated_chord_seconds": 349.89563998655325,
+      "accuracy": 46.52924707233322
+    },
+    {
+      "dimension": "tempo",
+      "group": "90_to_119",
+      "evaluated_chord_seconds": 1287.6621106611472,
+      "accuracy": 57.114086767610054
+    },
+    {
+      "dimension": "tempo",
+      "group": "under_90",
+      "evaluated_chord_seconds": 569.6523322735154,
+      "accuracy": 76.15825097175745
+    }
+  ]
+}

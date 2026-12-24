@@ -1,0 +1,110 @@
+{
+    "schema_version": 2,
+    "editor_version": "1.1",
+    "name": "Nosso Santo Bateu - Matheus e Kauan",
+    "audio": "Nosso Santo Bateu - Matheus e Kauan.mp3",
+    "audio_path": "C:\\Users\\cauan\\Documents\\Sonarix\\songs\\Nosso Santo Bateu - Matheus e Kauan.mp3",
+    "audio_relative_path": null,
+    "sha256": "f819f8ca2fcb5eb9c0a5808905ba8c05c46e86401d9d47c0c3692af05ffcc467",
+    "sample_rate": 22050,
+    "duration": 187.261,
+    "bpm": null,
+    "time_signature": null,
+    "beats": [],
+    "reference_type": "manual",
+    "complete": false,
+    "reviewed": false,
+    "reviewed_duration": 15.0,
+    "reviewed_percentage": 8.0102,
+    "markers": [
+        {
+            "start": 0.0,
+            "chord": "N"
+        },
+        {
+            "start": 2.0,
+            "chord": "C"
+        },
+        {
+            "start": 5.0,
+            "chord": "F"
+        },
+        {
+            "start": 8.0,
+            "chord": "G"
+        },
+        {
+            "start": 12.0,
+            "chord": "Em"
+        },
+        {
+            "start": 15.0,
+            "chord": "U"
+        }
+    ],
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 2.0,
+            "chord": "N",
+            "reviewed": true
+        },
+        {
+            "start": 2.0,
+            "end": 5.0,
+            "chord": "C",
+            "reviewed": true
+        },
+        {
+            "start": 5.0,
+            "end": 8.0,
+            "chord": "F",
+            "reviewed": true
+        },
+        {
+            "start": 8.0,
+            "end": 12.0,
+            "chord": "G",
+            "reviewed": true
+        },
+        {
+            "start": 12.0,
+            "end": 15.0,
+            "chord": "Em",
+            "reviewed": true
+        },
+        {
+            "start": 15.0,
+            "end": 187.261,
+            "chord": "U",
+            "reviewed": false
+        }
+    ],
+    "chords": [
+        {
+            "start": 0.0,
+            "end": 2.0,
+            "chord": "N"
+        },
+        {
+            "start": 2.0,
+            "end": 5.0,
+            "chord": "C"
+        },
+        {
+            "start": 5.0,
+            "end": 8.0,
+            "chord": "F"
+        },
+        {
+            "start": 8.0,
+            "end": 12.0,
+            "chord": "G"
+        },
+        {
+            "start": 12.0,
+            "end": 15.0,
+            "chord": "Em"
+        }
+    ]
+}

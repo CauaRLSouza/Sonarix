@@ -1,0 +1,615 @@
+{
+    "schema_version": 2,
+    "converter_version": "1.0",
+    "name": "00_Jazz2-110-Bb_solo",
+    "audio": "00_Jazz2-110-Bb_solo_mic.wav",
+    "audio_path": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\audio_mono-mic\\00_Jazz2-110-Bb_solo_mic.wav",
+    "audio_relative_path": "../../audio_mono-mic/00_Jazz2-110-Bb_solo_mic.wav",
+    "sha256": "77884729ebc69b5441508254d16292f4f46c78d38d4f3840945a6fa696536d8e",
+    "sample_rate": 44100,
+    "duration": 34.90319727891156,
+    "annotation_duration": 34.90319999999997,
+    "bpm": 110.0,
+    "time_signature": "4/4",
+    "beats": [
+        0.0,
+        0.5454545454545454,
+        1.0909090909090908,
+        1.6363636363636362,
+        2.1818181818181817,
+        2.727272727272727,
+        3.2727272727272725,
+        3.818181818181818,
+        4.363636363636363,
+        4.909090909090908,
+        5.454545454545454,
+        6.0,
+        6.545454545454545,
+        7.09090909090909,
+        7.636363636363636,
+        8.181818181818182,
+        8.727272727272727,
+        9.272727272727272,
+        9.818181818181817,
+        10.363636363636363,
+        10.909090909090908,
+        11.454545454545453,
+        12.0,
+        12.545454545454545,
+        13.09090909090909,
+        13.636363636363635,
+        14.18181818181818,
+        14.727272727272727,
+        15.272727272727272,
+        15.818181818181817,
+        16.363636363636363,
+        16.909090909090907,
+        17.454545454545453,
+        18.0,
+        18.545454545454543,
+        19.09090909090909,
+        19.636363636363633,
+        20.18181818181818,
+        20.727272727272727,
+        21.27272727272727,
+        21.818181818181817,
+        22.363636363636363,
+        22.909090909090907,
+        23.454545454545453,
+        24.0,
+        24.545454545454543,
+        25.09090909090909,
+        25.636363636363633,
+        26.18181818181818,
+        26.727272727272727,
+        27.27272727272727,
+        27.818181818181817,
+        28.36363636363636,
+        28.909090909090907,
+        29.454545454545453,
+        29.999999999999996,
+        30.545454545454543,
+        31.09090909090909,
+        31.636363636363633,
+        32.18181818181818,
+        32.72727272727273,
+        33.27272727272727,
+        33.81818181818181,
+        34.36363636363636
+    ],
+    "key": "Bb:minor",
+    "reference_type": "dataset",
+    "reference_kind": "planned",
+    "dataset": "GuitarSet",
+    "annotation_file": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\annotation\\00_Jazz2-110-Bb_solo.jams",
+    "annotation_metadata": {
+        "curator": {
+            "name": "",
+            "email": ""
+        },
+        "annotator": {},
+        "version": "",
+        "corpus": "",
+        "annotation_tools": "",
+        "annotation_rules": "",
+        "validation": "",
+        "data_source": ""
+    },
+    "dataset_metadata": {
+        "player": "00",
+        "style": "Jazz",
+        "performance": "solo",
+        "musical_id": "Jazz2-110-Bb",
+        "bpm": 110.0,
+        "beats": [
+            0.0,
+            0.5454545454545454,
+            1.0909090909090908,
+            1.6363636363636362,
+            2.1818181818181817,
+            2.727272727272727,
+            3.2727272727272725,
+            3.818181818181818,
+            4.363636363636363,
+            4.909090909090908,
+            5.454545454545454,
+            6.0,
+            6.545454545454545,
+            7.09090909090909,
+            7.636363636363636,
+            8.181818181818182,
+            8.727272727272727,
+            9.272727272727272,
+            9.818181818181817,
+            10.363636363636363,
+            10.909090909090908,
+            11.454545454545453,
+            12.0,
+            12.545454545454545,
+            13.09090909090909,
+            13.636363636363635,
+            14.18181818181818,
+            14.727272727272727,
+            15.272727272727272,
+            15.818181818181817,
+            16.363636363636363,
+            16.909090909090907,
+            17.454545454545453,
+            18.0,
+            18.545454545454543,
+            19.09090909090909,
+            19.636363636363633,
+            20.18181818181818,
+            20.727272727272727,
+            21.27272727272727,
+            21.818181818181817,
+            22.363636363636363,
+            22.909090909090907,
+            23.454545454545453,
+            24.0,
+            24.545454545454543,
+            25.09090909090909,
+            25.636363636363633,
+            26.18181818181818,
+            26.727272727272727,
+            27.27272727272727,
+            27.818181818181817,
+            28.36363636363636,
+            28.909090909090907,
+            29.454545454545453,
+            29.999999999999996,
+            30.545454545454543,
+            31.09090909090909,
+            31.636363636363633,
+            32.18181818181818,
+            32.72727272727273,
+            33.27272727272727,
+            33.81818181818181,
+            34.36363636363636
+        ],
+        "time_signature": "4/4",
+        "key": "Bb:minor"
+    },
+    "complete": false,
+    "reviewed": false,
+    "reviewed_duration": 30.539560915275203,
+    "reviewed_percentage": 87.49788929430584,
+    "unsupported_duration": 4.3636363636363615,
+    "gap_duration": 0.0,
+    "markers": [
+        {
+            "start": 0.0,
+            "chord": "D#m"
+        },
+        {
+            "start": 2.1818181818181817,
+            "chord": "G#"
+        },
+        {
+            "start": 4.363636363636363,
+            "chord": "C#"
+        },
+        {
+            "start": 6.545454545454545,
+            "chord": "F#"
+        },
+        {
+            "start": 8.727272727272727,
+            "chord": "U"
+        },
+        {
+            "start": 10.909090909090908,
+            "chord": "F"
+        },
+        {
+            "start": 13.09090909090909,
+            "chord": "A#m"
+        },
+        {
+            "start": 17.454545454545453,
+            "chord": "D#m"
+        },
+        {
+            "start": 19.636363636363633,
+            "chord": "G#"
+        },
+        {
+            "start": 21.818181818181817,
+            "chord": "C#"
+        },
+        {
+            "start": 24.0,
+            "chord": "F#"
+        },
+        {
+            "start": 26.18181818181818,
+            "chord": "U"
+        },
+        {
+            "start": 28.36363636363636,
+            "chord": "F"
+        },
+        {
+            "start": 30.545454545454543,
+            "chord": "A#m"
+        }
+    ],
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 2.1818181818181817,
+            "chord": "D#m",
+            "reviewed": true
+        },
+        {
+            "start": 2.1818181818181817,
+            "end": 4.363636363636363,
+            "chord": "G#",
+            "reviewed": true
+        },
+        {
+            "start": 4.363636363636363,
+            "end": 6.545454545454545,
+            "chord": "C#",
+            "reviewed": true
+        },
+        {
+            "start": 6.545454545454545,
+            "end": 8.727272727272727,
+            "chord": "F#",
+            "reviewed": true
+        },
+        {
+            "start": 8.727272727272727,
+            "end": 10.909090909090908,
+            "chord": "U",
+            "reviewed": false
+        },
+        {
+            "start": 10.909090909090908,
+            "end": 13.09090909090909,
+            "chord": "F",
+            "reviewed": true
+        },
+        {
+            "start": 13.09090909090909,
+            "end": 17.454545454545453,
+            "chord": "A#m",
+            "reviewed": true
+        },
+        {
+            "start": 17.454545454545453,
+            "end": 19.636363636363633,
+            "chord": "D#m",
+            "reviewed": true
+        },
+        {
+            "start": 19.636363636363633,
+            "end": 21.818181818181817,
+            "chord": "G#",
+            "reviewed": true
+        },
+        {
+            "start": 21.818181818181817,
+            "end": 24.0,
+            "chord": "C#",
+            "reviewed": true
+        },
+        {
+            "start": 24.0,
+            "end": 26.18181818181818,
+            "chord": "F#",
+            "reviewed": true
+        },
+        {
+            "start": 26.18181818181818,
+            "end": 28.36363636363636,
+            "chord": "U",
+            "reviewed": false
+        },
+        {
+            "start": 28.36363636363636,
+            "end": 30.545454545454543,
+            "chord": "F",
+            "reviewed": true
+        },
+        {
+            "start": 30.545454545454543,
+            "end": 34.90319727891156,
+            "chord": "A#m",
+            "reviewed": true
+        }
+    ],
+    "chords": [
+        {
+            "start": 0.0,
+            "end": 2.1818181818181817,
+            "chord": "D#m"
+        },
+        {
+            "start": 2.1818181818181817,
+            "end": 4.363636363636363,
+            "chord": "G#"
+        },
+        {
+            "start": 4.363636363636363,
+            "end": 6.545454545454545,
+            "chord": "C#"
+        },
+        {
+            "start": 6.545454545454545,
+            "end": 8.727272727272727,
+            "chord": "F#"
+        },
+        {
+            "start": 10.909090909090908,
+            "end": 13.09090909090909,
+            "chord": "F"
+        },
+        {
+            "start": 13.09090909090909,
+            "end": 17.454545454545453,
+            "chord": "A#m"
+        },
+        {
+            "start": 17.454545454545453,
+            "end": 19.636363636363633,
+            "chord": "D#m"
+        },
+        {
+            "start": 19.636363636363633,
+            "end": 21.818181818181817,
+            "chord": "G#"
+        },
+        {
+            "start": 21.818181818181817,
+            "end": 24.0,
+            "chord": "C#"
+        },
+        {
+            "start": 24.0,
+            "end": 26.18181818181818,
+            "chord": "F#"
+        },
+        {
+            "start": 28.36363636363636,
+            "end": 30.545454545454543,
+            "chord": "F"
+        },
+        {
+            "start": 30.545454545454543,
+            "end": 34.90319727891156,
+            "chord": "A#m"
+        }
+    ],
+    "original_segments": [
+        {
+            "start": 0.0,
+            "end": 2.1818181818181817,
+            "original_chord": "D#:min",
+            "chord": "D#m",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 2.1818181818181817,
+            "end": 4.363636363636363,
+            "original_chord": "G#:7",
+            "chord": "G#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 4.363636363636363,
+            "end": 6.545454545454545,
+            "original_chord": "C#:maj",
+            "chord": "C#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 6.545454545454545,
+            "end": 8.727272727272727,
+            "original_chord": "F#:maj",
+            "chord": "F#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 8.727272727272727,
+            "end": 10.909090909090908,
+            "original_chord": "C:hdim7",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 10.909090909090908,
+            "end": 13.09090909090909,
+            "original_chord": "F:7",
+            "chord": "F",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 13.09090909090909,
+            "end": 17.454545454545453,
+            "original_chord": "A#:min",
+            "chord": "A#m",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 17.454545454545453,
+            "end": 19.636363636363633,
+            "original_chord": "D#:min",
+            "chord": "D#m",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 19.636363636363633,
+            "end": 21.818181818181817,
+            "original_chord": "G#:7",
+            "chord": "G#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 21.818181818181817,
+            "end": 24.0,
+            "original_chord": "C#:maj",
+            "chord": "C#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 24.0,
+            "end": 26.18181818181818,
+            "original_chord": "F#:maj",
+            "chord": "F#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 26.18181818181818,
+            "end": 28.36363636363636,
+            "original_chord": "C:hdim7",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 28.36363636363636,
+            "end": 30.545454545454543,
+            "original_chord": "F:7",
+            "chord": "F",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 30.545454545454543,
+            "end": 34.90319727891156,
+            "original_chord": "A#:min",
+            "chord": "A#m",
+            "reviewed": true,
+            "confidence": null
+        }
+    ],
+    "detailed_segments": [
+        {
+            "start": 0.0,
+            "end": 2.1818181818181817,
+            "original_chord": "D#:min",
+            "chord": "D#m",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 2.1818181818181817,
+            "end": 4.363636363636363,
+            "original_chord": "G#:7",
+            "chord": "G#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 4.363636363636363,
+            "end": 6.545454545454545,
+            "original_chord": "C#:maj",
+            "chord": "C#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 6.545454545454545,
+            "end": 8.727272727272727,
+            "original_chord": "F#:maj",
+            "chord": "F#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 8.727272727272727,
+            "end": 10.909090909090908,
+            "original_chord": "C:hdim7",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 10.909090909090908,
+            "end": 13.09090909090909,
+            "original_chord": "F:7",
+            "chord": "F",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 13.09090909090909,
+            "end": 17.454545454545453,
+            "original_chord": "A#:min",
+            "chord": "A#m",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 17.454545454545453,
+            "end": 19.636363636363633,
+            "original_chord": "D#:min",
+            "chord": "D#m",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 19.636363636363633,
+            "end": 21.818181818181817,
+            "original_chord": "G#:7",
+            "chord": "G#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 21.818181818181817,
+            "end": 24.0,
+            "original_chord": "C#:maj",
+            "chord": "C#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 24.0,
+            "end": 26.18181818181818,
+            "original_chord": "F#:maj",
+            "chord": "F#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 26.18181818181818,
+            "end": 28.36363636363636,
+            "original_chord": "C:hdim7",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 28.36363636363636,
+            "end": 30.545454545454543,
+            "original_chord": "F:7",
+            "chord": "F",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 30.545454545454543,
+            "end": 34.90319727891156,
+            "original_chord": "A#:min",
+            "chord": "A#m",
+            "reviewed": true,
+            "confidence": null
+        }
+    ]
+}

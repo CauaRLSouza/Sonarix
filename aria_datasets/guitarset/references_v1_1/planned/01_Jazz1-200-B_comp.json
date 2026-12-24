@@ -1,0 +1,343 @@
+{
+    "schema_version": 2,
+    "converter_version": "1.1",
+    "name": "01_Jazz1-200-B_comp",
+    "audio": "01_Jazz1-200-B_comp_mic.wav",
+    "audio_path": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\audio_mono-mic\\01_Jazz1-200-B_comp_mic.wav",
+    "audio_relative_path": "../../audio_mono-mic/01_Jazz1-200-B_comp_mic.wav",
+    "sha256": "19a0eeb68e488b3cfe320bdba37d166079baaa2e1790f91d7e7864ca64648514",
+    "sample_rate": 44100,
+    "duration": 14.4,
+    "annotation_duration": 14.399999999999977,
+    "bpm": 200.0,
+    "time_signature": "4/4",
+    "beats": [
+        0.0,
+        0.3,
+        0.6,
+        0.8999999999999999,
+        1.2,
+        1.5,
+        1.7999999999999998,
+        2.1,
+        2.4,
+        2.6999999999999997,
+        3.0,
+        3.3,
+        3.5999999999999996,
+        3.9,
+        4.2,
+        4.5,
+        4.8,
+        5.1,
+        5.3999999999999995,
+        5.7,
+        6.0,
+        6.3,
+        6.6,
+        6.8999999999999995,
+        7.199999999999999,
+        7.5,
+        7.8,
+        8.1,
+        8.4,
+        8.7,
+        9.0,
+        9.299999999999999,
+        9.6,
+        9.9,
+        10.2,
+        10.5,
+        10.799999999999999,
+        11.1,
+        11.4,
+        11.7,
+        12.0,
+        12.299999999999999,
+        12.6,
+        12.9,
+        13.2,
+        13.5,
+        13.799999999999999,
+        14.1
+    ],
+    "key": "B:major",
+    "reference_type": "dataset",
+    "reference_kind": "planned",
+    "dataset": "GuitarSet",
+    "annotation_file": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\annotation\\01_Jazz1-200-B_comp.jams",
+    "annotation_metadata": {
+        "curator": {
+            "name": "",
+            "email": ""
+        },
+        "annotator": {},
+        "version": "",
+        "corpus": "",
+        "annotation_tools": "",
+        "annotation_rules": "",
+        "validation": "",
+        "data_source": ""
+    },
+    "dataset_metadata": {
+        "player": "01",
+        "style": "Jazz",
+        "performance": "comp",
+        "musical_id": "Jazz1-200-B",
+        "bpm": 200.0,
+        "beats": [
+            0.0,
+            0.3,
+            0.6,
+            0.8999999999999999,
+            1.2,
+            1.5,
+            1.7999999999999998,
+            2.1,
+            2.4,
+            2.6999999999999997,
+            3.0,
+            3.3,
+            3.5999999999999996,
+            3.9,
+            4.2,
+            4.5,
+            4.8,
+            5.1,
+            5.3999999999999995,
+            5.7,
+            6.0,
+            6.3,
+            6.6,
+            6.8999999999999995,
+            7.199999999999999,
+            7.5,
+            7.8,
+            8.1,
+            8.4,
+            8.7,
+            9.0,
+            9.299999999999999,
+            9.6,
+            9.9,
+            10.2,
+            10.5,
+            10.799999999999999,
+            11.1,
+            11.4,
+            11.7,
+            12.0,
+            12.299999999999999,
+            12.6,
+            12.9,
+            13.2,
+            13.5,
+            13.799999999999999,
+            14.1
+        ],
+        "time_signature": "4/4",
+        "key": "B:major"
+    },
+    "complete": true,
+    "reviewed": false,
+    "reviewed_duration": 14.4,
+    "reviewed_percentage": 100.0,
+    "unsupported_duration": 0.0,
+    "gap_duration": 0.0,
+    "markers": [
+        {
+            "start": 0.0,
+            "chord": "B"
+        },
+        {
+            "start": 4.8,
+            "chord": "E"
+        },
+        {
+            "start": 7.199999999999999,
+            "chord": "B"
+        },
+        {
+            "start": 9.6,
+            "chord": "F#"
+        },
+        {
+            "start": 10.799999999999999,
+            "chord": "E"
+        },
+        {
+            "start": 12.0,
+            "chord": "B"
+        }
+    ],
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 4.8,
+            "chord": "B",
+            "reviewed": true
+        },
+        {
+            "start": 4.8,
+            "end": 7.199999999999999,
+            "chord": "E",
+            "reviewed": true
+        },
+        {
+            "start": 7.199999999999999,
+            "end": 9.6,
+            "chord": "B",
+            "reviewed": true
+        },
+        {
+            "start": 9.6,
+            "end": 10.799999999999999,
+            "chord": "F#",
+            "reviewed": true
+        },
+        {
+            "start": 10.799999999999999,
+            "end": 12.0,
+            "chord": "E",
+            "reviewed": true
+        },
+        {
+            "start": 12.0,
+            "end": 14.4,
+            "chord": "B",
+            "reviewed": true
+        }
+    ],
+    "chords": [
+        {
+            "start": 0.0,
+            "end": 4.8,
+            "chord": "B"
+        },
+        {
+            "start": 4.8,
+            "end": 7.199999999999999,
+            "chord": "E"
+        },
+        {
+            "start": 7.199999999999999,
+            "end": 9.6,
+            "chord": "B"
+        },
+        {
+            "start": 9.6,
+            "end": 10.799999999999999,
+            "chord": "F#"
+        },
+        {
+            "start": 10.799999999999999,
+            "end": 12.0,
+            "chord": "E"
+        },
+        {
+            "start": 12.0,
+            "end": 14.4,
+            "chord": "B"
+        }
+    ],
+    "original_segments": [
+        {
+            "start": 0.0,
+            "end": 4.8,
+            "original_chord": "B:maj",
+            "chord": "B",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 4.8,
+            "end": 7.199999999999999,
+            "original_chord": "E:maj",
+            "chord": "E",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 7.199999999999999,
+            "end": 9.6,
+            "original_chord": "B:maj",
+            "chord": "B",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 9.6,
+            "end": 10.799999999999999,
+            "original_chord": "F#:maj",
+            "chord": "F#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 10.799999999999999,
+            "end": 12.0,
+            "original_chord": "E:maj",
+            "chord": "E",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 12.0,
+            "end": 14.399999999999977,
+            "original_chord": "B:maj",
+            "chord": "B",
+            "reviewed": true,
+            "confidence": null
+        }
+    ],
+    "detailed_segments": [
+        {
+            "start": 0.0,
+            "end": 4.8,
+            "original_chord": "B:maj",
+            "chord": "B",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 4.8,
+            "end": 7.199999999999999,
+            "original_chord": "E:maj",
+            "chord": "E",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 7.199999999999999,
+            "end": 9.6,
+            "original_chord": "B:maj",
+            "chord": "B",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 9.6,
+            "end": 10.799999999999999,
+            "original_chord": "F#:maj",
+            "chord": "F#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 10.799999999999999,
+            "end": 12.0,
+            "original_chord": "E:maj",
+            "chord": "E",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 12.0,
+            "end": 14.4,
+            "original_chord": "B:maj",
+            "chord": "B",
+            "reviewed": true,
+            "confidence": null
+        }
+    ]
+}

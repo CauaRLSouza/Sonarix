@@ -1,0 +1,281 @@
+{
+  "signature": "930864c13cab7ab1",
+  "recordings": [
+    "00_BN1-129-Eb_comp",
+    "00_Funk1-114-Ab_comp",
+    "00_Jazz1-130-D_comp",
+    "00_Rock1-130-A_comp",
+    "00_SS1-100-C#_comp",
+    "01_BN1-129-Eb_comp",
+    "01_Funk1-114-Ab_comp",
+    "01_Jazz1-130-D_comp",
+    "01_Rock1-130-A_comp",
+    "01_SS1-100-C#_comp",
+    "02_BN1-129-Eb_comp",
+    "02_Funk1-114-Ab_comp",
+    "02_Jazz1-130-D_comp",
+    "02_Rock1-130-A_comp",
+    "02_SS1-100-C#_comp",
+    "03_BN1-129-Eb_comp",
+    "03_Funk1-114-Ab_comp",
+    "03_Jazz1-130-D_comp",
+    "03_Rock1-130-A_comp",
+    "03_SS1-100-C#_comp"
+  ],
+  "elapsed_seconds": 51.58322669999325,
+  "results": [
+    {
+      "experiment": "A00",
+      "parameters": {},
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 73.4741938292059,
+      "root_accuracy": 82.1858127120229,
+      "extended_root_accuracy": 76.43286398536178,
+      "transition_f1": 14.173228346456693,
+      "temporal_f1": 40.15748031496063,
+      "delta_chord_accuracy": 0.0,
+      "delta_root_accuracy": 0.0,
+      "delta_extended_root_accuracy": 0.0,
+      "delta_transition_f1": 0.0,
+      "delta_temporal_f1": 0.0
+    },
+    {
+      "experiment": "A01a",
+      "parameters": {
+        "bass_weight": 0.0,
+        "harmonic_weight": 1.0
+      },
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 70.00820616246953,
+      "root_accuracy": 77.86093446152904,
+      "extended_root_accuracy": 73.7931912280946,
+      "transition_f1": 16.030534351145036,
+      "temporal_f1": 35.11450381679389,
+      "delta_chord_accuracy": -3.4659876667363676,
+      "delta_root_accuracy": -4.324878250493853,
+      "delta_extended_root_accuracy": -2.639672757267178,
+      "delta_transition_f1": 1.8573060046883434,
+      "delta_temporal_f1": -5.0429764981667375
+    },
+    {
+      "experiment": "A01b",
+      "parameters": {
+        "bass_weight": 0.35,
+        "harmonic_weight": 0.65
+      },
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 71.24793723095021,
+      "root_accuracy": 80.35366668424078,
+      "extended_root_accuracy": 75.34526491824622,
+      "transition_f1": 12.274368231046932,
+      "temporal_f1": 33.2129963898917,
+      "delta_chord_accuracy": -2.226256598255688,
+      "delta_root_accuracy": -1.832146027782116,
+      "delta_extended_root_accuracy": -1.087599067115562,
+      "delta_transition_f1": -1.8988601154097609,
+      "delta_temporal_f1": -6.94448392506893
+    },
+    {
+      "experiment": "A01c",
+      "parameters": {
+        "bass_weight": 0.5,
+        "harmonic_weight": 0.5
+      },
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 66.26787879065395,
+      "root_accuracy": 76.30426944677865,
+      "extended_root_accuracy": 71.19659899636353,
+      "transition_f1": 9.287925696594428,
+      "temporal_f1": 26.625386996904027,
+      "delta_chord_accuracy": -7.206315038551949,
+      "delta_root_accuracy": -5.881543265244247,
+      "delta_extended_root_accuracy": -5.2362649889982436,
+      "delta_transition_f1": -4.885302649862265,
+      "delta_temporal_f1": -13.532093318056603
+    },
+    {
+      "experiment": "A02a",
+      "parameters": {
+        "root_preference": 0.0
+      },
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 69.65201104028262,
+      "root_accuracy": 79.77182160403967,
+      "extended_root_accuracy": 75.52646040491773,
+      "transition_f1": 14.117647058823529,
+      "temporal_f1": 37.64705882352941,
+      "delta_chord_accuracy": -3.8221827889232856,
+      "delta_root_accuracy": -2.4139911079832217,
+      "delta_extended_root_accuracy": -0.9064035804440493,
+      "delta_transition_f1": -0.05558128763316361,
+      "delta_temporal_f1": -2.5104214914312166
+    },
+    {
+      "experiment": "A02b",
+      "parameters": {
+        "root_preference": 0.5
+      },
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 68.6005045723904,
+      "root_accuracy": 77.682507156429,
+      "extended_root_accuracy": 72.17983617244286,
+      "transition_f1": 12.162162162162163,
+      "temporal_f1": 33.78378378378378,
+      "delta_chord_accuracy": -4.873689256815496,
+      "delta_root_accuracy": -4.503305555593897,
+      "delta_extended_root_accuracy": -4.253027812918916,
+      "delta_transition_f1": -2.0110661842945294,
+      "delta_temporal_f1": -6.373696531176847
+    },
+    {
+      "experiment": "A02c",
+      "parameters": {
+        "root_preference": 0.85
+      },
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 63.54206997896215,
+      "root_accuracy": 72.24561918429359,
+      "extended_root_accuracy": 67.04611433646801,
+      "transition_f1": 7.4074074074074066,
+      "temporal_f1": 27.350427350427353,
+      "delta_chord_accuracy": -9.932123850243755,
+      "delta_root_accuracy": -9.940193527729306,
+      "delta_extended_root_accuracy": -9.386749648893769,
+      "delta_transition_f1": -6.765820939049286,
+      "delta_temporal_f1": -12.807052964533277
+    },
+    {
+      "experiment": "A06a",
+      "parameters": {
+        "key_weight": 0.0
+      },
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 70.42183144078895,
+      "root_accuracy": 81.52369733681304,
+      "extended_root_accuracy": 76.04520698310601,
+      "transition_f1": 13.793103448275861,
+      "temporal_f1": 39.84674329501915,
+      "delta_chord_accuracy": -3.0523623884169524,
+      "delta_root_accuracy": -0.6621153752098508,
+      "delta_extended_root_accuracy": -0.3876570022557644,
+      "delta_transition_f1": -0.3801248981808314,
+      "delta_temporal_f1": -0.3107370199414774
+    },
+    {
+      "experiment": "A06b",
+      "parameters": {
+        "key_weight": 0.06
+      },
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 76.8905303765701,
+      "root_accuracy": 83.26558475415175,
+      "extended_root_accuracy": 77.43485614784046,
+      "transition_f1": 20.51282051282051,
+      "temporal_f1": 39.31623931623932,
+      "delta_chord_accuracy": 3.416336547364196,
+      "delta_root_accuracy": 1.0797720421288517,
+      "delta_extended_root_accuracy": 1.001992162478686,
+      "delta_transition_f1": 6.339592166363818,
+      "delta_temporal_f1": -0.841240998721311
+    },
+    {
+      "experiment": "A07a",
+      "parameters": {
+        "transition_penalty": 0.0
+      },
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 56.144706095259835,
+      "root_accuracy": 70.10998504255305,
+      "extended_root_accuracy": 66.01299964030841,
+      "transition_f1": 1.1670313639679066,
+      "temporal_f1": 9.190371991247265,
+      "delta_chord_accuracy": -17.329487733946067,
+      "delta_root_accuracy": -12.075827669469845,
+      "delta_extended_root_accuracy": -10.41986434505337,
+      "delta_transition_f1": -13.006196982488786,
+      "delta_temporal_f1": -30.967108323713365
+    },
+    {
+      "experiment": "A07b",
+      "parameters": {
+        "transition_penalty": 1.3
+      },
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 74.0782452957491,
+      "root_accuracy": 82.67489467845974,
+      "extended_root_accuracy": 77.36657191867009,
+      "transition_f1": 12.345679012345679,
+      "temporal_f1": 40.32921810699588,
+      "delta_chord_accuracy": 0.6040514665431971,
+      "delta_root_accuracy": 0.4890819664368422,
+      "delta_extended_root_accuracy": 0.9337079333083125,
+      "delta_transition_f1": -1.8275493341110138,
+      "delta_temporal_f1": 0.17173779203525186
+    },
+    {
+      "experiment": "A07c",
+      "parameters": {
+        "transition_penalty": 2.6
+      },
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 73.55117988508093,
+      "root_accuracy": 82.34284715283121,
+      "extended_root_accuracy": 77.14194648456318,
+      "transition_f1": 0.0,
+      "temporal_f1": 35.714285714285715,
+      "delta_chord_accuracy": 0.07698605587502527,
+      "delta_root_accuracy": 0.1570344408083173,
+      "delta_extended_root_accuracy": 0.7090824992014007,
+      "delta_transition_f1": -14.173228346456693,
+      "delta_temporal_f1": -4.443194600674914
+    },
+    {
+      "experiment": "A08a",
+      "parameters": {
+        "analysis_interval": 0.05
+      },
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 68.2519571412488,
+      "root_accuracy": 77.71993019151608,
+      "extended_root_accuracy": 72.87020025872039,
+      "transition_f1": 7.339449541284404,
+      "temporal_f1": 25.229357798165136,
+      "delta_chord_accuracy": -5.222236687957107,
+      "delta_root_accuracy": -4.46588252050681,
+      "delta_extended_root_accuracy": -3.5626637266413894,
+      "delta_transition_f1": -6.8337788051722885,
+      "delta_temporal_f1": -14.928122516795494
+    },
+    {
+      "experiment": "A08b",
+      "parameters": {
+        "analysis_interval": 0.2
+      },
+      "recordings": 20,
+      "coverage": 85.66903613983146,
+      "chord_accuracy": 76.66571685283462,
+      "root_accuracy": 84.4282662158799,
+      "extended_root_accuracy": 78.88830162715915,
+      "transition_f1": 30.67484662576687,
+      "temporal_f1": 56.44171779141104,
+      "delta_chord_accuracy": 3.1915230236287186,
+      "delta_root_accuracy": 2.242453503857007,
+      "delta_extended_root_accuracy": 2.4554376417973742,
+      "delta_transition_f1": 16.50161827931018,
+      "delta_temporal_f1": 16.284237476450407
+    }
+  ]
+}

@@ -1,0 +1,3269 @@
+{
+    "schema_version": 1,
+    "analyzer": {
+        "name": "ARIA",
+        "full_name": "Audio Recognition and Intelligent Analysis",
+        "version": "1.0"
+    },
+    "source": {
+        "filename": "Nosso Santo Bateu - Matheus e Kauan.mp3",
+        "sha256": "f819f8ca2fcb5eb9c0a5808905ba8c05c46e86401d9d47c0c3692af05ffcc467"
+    },
+    "duration": 187.261,
+    "bpm": 143.55,
+    "key": {
+        "name": "C major",
+        "score": 0.8718
+    },
+    "time_signature": null,
+    "beats": [
+        0.1625,
+        0.6269,
+        1.0681,
+        1.4861,
+        1.904,
+        2.322,
+        2.74,
+        3.1579,
+        3.5759,
+        3.9938,
+        4.4118,
+        4.8298,
+        5.2477,
+        5.6657,
+        6.1068,
+        6.5712,
+        6.9428,
+        7.3375,
+        7.7555,
+        8.1502,
+        8.5914,
+        9.0093,
+        9.4505,
+        9.8685,
+        10.2864,
+        10.7044,
+        11.1224,
+        11.5403,
+        11.9583,
+        12.3762,
+        12.7942,
+        13.2122,
+        13.6533,
+        14.0713,
+        14.466,
+        14.884,
+        15.302,
+        15.7199,
+        16.1379,
+        16.579,
+        16.997,
+        17.3917,
+        17.8329,
+        18.2509,
+        18.6688,
+        19.0636,
+        19.4583,
+        19.8763,
+        20.3175,
+        20.7354,
+        21.1302,
+        21.5017,
+        21.8964,
+        22.2912,
+        22.6627,
+        23.1039,
+        23.5218,
+        23.9398,
+        24.3577,
+        24.7757,
+        25.1937,
+        25.6116,
+        26.076,
+        26.5636,
+        27.028,
+        27.4692,
+        27.8872,
+        28.3051,
+        28.7231,
+        29.1875,
+        29.6054,
+        30.0466,
+        30.4646,
+        30.8825,
+        31.3005,
+        31.7185,
+        32.1364,
+        32.5544,
+        32.9956,
+        33.4135,
+        33.8315,
+        34.2727,
+        34.7138,
+        35.1782,
+        35.6194,
+        36.0606,
+        36.5482,
+        36.9894,
+        37.4538,
+        37.895,
+        38.3361,
+        38.7541,
+        39.1953,
+        39.6132,
+        40.0312,
+        40.4492,
+        40.8671,
+        41.2851,
+        41.7263,
+        42.1907,
+        42.6783,
+        43.0962,
+        43.5142,
+        43.9089,
+        44.3037,
+        44.6984,
+        45.0932,
+        45.5343,
+        45.9755,
+        46.4167,
+        46.8114,
+        47.2062,
+        47.6009,
+        47.9956,
+        48.4368,
+        48.8548,
+        49.2727,
+        49.6907,
+        50.1087,
+        50.5034,
+        50.8749,
+        51.2929,
+        51.7341,
+        52.1752,
+        52.6396,
+        53.0576,
+        53.4756,
+        53.8935,
+        54.3347,
+        54.7759,
+        55.1938,
+        55.6118,
+        56.0065,
+        56.4245,
+        56.8192,
+        57.2372,
+        57.6319,
+        58.0731,
+        58.4911,
+        58.9322,
+        59.327,
+        59.7682,
+        60.1861,
+        60.6041,
+        61.022,
+        61.4632,
+        61.8812,
+        62.2991,
+        62.7171,
+        63.1351,
+        63.553,
+        63.9478,
+        64.3889,
+        64.8069,
+        65.2249,
+        65.6428,
+        66.0608,
+        66.4787,
+        66.8967,
+        67.3146,
+        67.7326,
+        68.1738,
+        68.5917,
+        68.9865,
+        69.4044,
+        69.8224,
+        70.2636,
+        70.6815,
+        71.0995,
+        71.5175,
+        71.9354,
+        72.3534,
+        72.7713,
+        73.1893,
+        73.6305,
+        74.0484,
+        74.4664,
+        74.8844,
+        75.3023,
+        75.7203,
+        76.1382,
+        76.5562,
+        76.9741,
+        77.3921,
+        77.8101,
+        78.2512,
+        78.6924,
+        79.0872,
+        79.4819,
+        79.9231,
+        80.341,
+        80.759,
+        81.177,
+        81.5949,
+        82.0129,
+        82.4076,
+        82.8488,
+        83.2668,
+        83.6847,
+        84.1027,
+        84.5206,
+        84.9386,
+        85.3566,
+        85.7745,
+        86.1925,
+        86.6104,
+        87.0516,
+        87.4696,
+        87.8875,
+        88.3055,
+        88.7234,
+        89.1414,
+        89.5594,
+        89.9773,
+        90.3953,
+        90.8132,
+        91.2312,
+        91.6492,
+        92.0671,
+        92.4851,
+        92.903,
+        93.321,
+        93.739,
+        94.1569,
+        94.5981,
+        95.0161,
+        95.434,
+        95.852,
+        96.2699,
+        96.6879,
+        97.1059,
+        97.5238,
+        97.965,
+        98.3597,
+        98.7777,
+        99.2189,
+        99.6368,
+        100.0548,
+        100.496,
+        100.8907,
+        101.3087,
+        101.7266,
+        102.1214,
+        102.5393,
+        102.9805,
+        103.3985,
+        103.8396,
+        104.2576,
+        104.6756,
+        105.0935,
+        105.5115,
+        105.9294,
+        106.3474,
+        106.7654,
+        107.1833,
+        107.6013,
+        108.0192,
+        108.4372,
+        108.8319,
+        109.2731,
+        109.6911,
+        110.109,
+        110.5502,
+        110.9682,
+        111.3629,
+        111.8041,
+        112.222,
+        112.64,
+        113.058,
+        113.4759,
+        113.8939,
+        114.3118,
+        114.7298,
+        115.1478,
+        115.5657,
+        115.9837,
+        116.4016,
+        116.8428,
+        117.2608,
+        117.6787,
+        118.0967,
+        118.5146,
+        118.9094,
+        119.3041,
+        119.7685,
+        120.1865,
+        120.6044,
+        121.0224,
+        121.4404,
+        121.8815,
+        122.2995,
+        122.7175,
+        123.1354,
+        123.5534,
+        123.9713,
+        124.3893,
+        124.8073,
+        125.2252,
+        125.6432,
+        126.0379,
+        126.4791,
+        126.8971,
+        127.315,
+        127.733,
+        128.1509,
+        128.5921,
+        129.0101,
+        129.428,
+        129.846,
+        130.2639,
+        130.6819,
+        131.0999,
+        131.5178,
+        131.959,
+        132.3537,
+        132.7717,
+        133.1897,
+        133.6076,
+        134.0256,
+        134.4435,
+        134.8615,
+        135.3027,
+        135.7206,
+        136.1386,
+        136.5566,
+        136.9745,
+        137.3925,
+        137.8104,
+        138.2284,
+        138.6463,
+        139.0643,
+        139.459,
+        139.9002,
+        140.3414,
+        140.7594,
+        141.1773,
+        141.5953,
+        142.0132,
+        142.4312,
+        142.8492,
+        143.2671,
+        143.6851,
+        144.103,
+        144.4513,
+        144.8229,
+        145.2176,
+        145.6356,
+        146.0535,
+        146.4483,
+        146.8894,
+        147.3074,
+        147.7254,
+        148.1665,
+        148.5845,
+        149.0024,
+        149.4204,
+        149.8151,
+        150.2563,
+        150.6975,
+        151.1155,
+        151.6495,
+        152.0907,
+        152.5087,
+        152.9034,
+        153.3214,
+        153.7393,
+        154.1341,
+        154.552,
+        154.9468,
+        155.3647,
+        155.7827,
+        156.1774,
+        156.5722,
+        157.0133,
+        157.4313,
+        157.8725,
+        158.2904,
+        158.7084,
+        159.1263,
+        159.5211,
+        159.9623,
+        160.3802,
+        160.7982,
+        161.2394,
+        161.6573,
+        162.0753,
+        162.4932,
+        162.888,
+        163.3059,
+        163.7471,
+        164.2115,
+        164.6063,
+        165.0242,
+        165.4422,
+        165.8601,
+        166.2781,
+        166.6961,
+        167.1372,
+        167.6016,
+        167.9964,
+        168.3911,
+        168.8091,
+        169.227,
+        169.645,
+        170.0629,
+        170.4809,
+        170.8989,
+        171.3168,
+        171.7348,
+        172.1527,
+        172.6404,
+        173.0351,
+        173.4531,
+        173.8942,
+        174.3354,
+        174.7302,
+        175.1249,
+        175.5429,
+        175.9608,
+        176.3788,
+        176.7967,
+        177.2379,
+        177.6791,
+        178.0971,
+        178.4918,
+        178.9098,
+        179.3277,
+        179.7224,
+        180.1636,
+        180.6048,
+        181.0228,
+        181.3943,
+        181.8355,
+        182.2534,
+        182.6249,
+        183.0197,
+        183.4144,
+        183.8324,
+        184.2736,
+        184.7147,
+        185.1095,
+        185.5042,
+        185.899,
+        186.3169,
+        186.7349,
+        187.1528
+    ],
+    "chords": [
+        {
+            "start": 0.0,
+            "end": 0.6269,
+            "chord": "N",
+            "score": 0.4814,
+            "supported": false,
+            "duration": 0.6269
+        },
+        {
+            "start": 0.6269,
+            "end": 1.0681,
+            "chord": "Em7",
+            "score": 0.8982,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 1.0681,
+            "end": 1.4861,
+            "chord": "Csus2",
+            "score": 0.8494,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 1.4861,
+            "end": 2.74,
+            "chord": "Csus4",
+            "score": 0.8958,
+            "supported": false,
+            "duration": 1.2539
+        },
+        {
+            "start": 2.74,
+            "end": 3.1579,
+            "chord": "Fsus2",
+            "score": 0.9297,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 3.1579,
+            "end": 3.9938,
+            "chord": "Csus4",
+            "score": 0.8875,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 3.9938,
+            "end": 4.4118,
+            "chord": "Em7",
+            "score": 0.858,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 4.4118,
+            "end": 4.8298,
+            "chord": "Csus2",
+            "score": 0.9186,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 4.8298,
+            "end": 6.5712,
+            "chord": "Gsus2",
+            "score": 0.8669,
+            "supported": false,
+            "duration": 1.7414
+        },
+        {
+            "start": 6.5712,
+            "end": 6.9428,
+            "chord": "D#maj7",
+            "score": 0.7267,
+            "supported": false,
+            "duration": 0.3716
+        },
+        {
+            "start": 6.9428,
+            "end": 7.3375,
+            "chord": "Dmaj7",
+            "score": 0.7355,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 7.3375,
+            "end": 7.7555,
+            "chord": "D#maj7",
+            "score": 0.8131,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 7.7555,
+            "end": 8.1502,
+            "chord": "Csus2",
+            "score": 0.9186,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 8.1502,
+            "end": 9.0093,
+            "chord": "Gsus4",
+            "score": 0.9041,
+            "supported": false,
+            "duration": 0.8591
+        },
+        {
+            "start": 9.0093,
+            "end": 10.2864,
+            "chord": "C",
+            "score": 0.9209,
+            "supported": true,
+            "duration": 1.2771
+        },
+        {
+            "start": 10.2864,
+            "end": 10.7044,
+            "chord": "Csus2",
+            "score": 0.8524,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 10.7044,
+            "end": 11.5403,
+            "chord": "C",
+            "score": 0.9321,
+            "supported": true,
+            "duration": 0.8359
+        },
+        {
+            "start": 11.5403,
+            "end": 14.466,
+            "chord": "F",
+            "score": 0.9097,
+            "supported": true,
+            "duration": 2.9257
+        },
+        {
+            "start": 14.466,
+            "end": 14.884,
+            "chord": "Csus4",
+            "score": 0.803,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 14.884,
+            "end": 16.1379,
+            "chord": "Cmaj7",
+            "score": 0.7638,
+            "supported": false,
+            "duration": 1.2539
+        },
+        {
+            "start": 16.1379,
+            "end": 16.579,
+            "chord": "Gmaj7",
+            "score": 0.7323,
+            "supported": false,
+            "duration": 0.4411
+        },
+        {
+            "start": 16.579,
+            "end": 16.997,
+            "chord": "Gsus4",
+            "score": 0.7417,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 16.997,
+            "end": 17.3917,
+            "chord": "Fsus2",
+            "score": 0.6841,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 17.3917,
+            "end": 17.8329,
+            "chord": "C",
+            "score": 0.6831,
+            "supported": true,
+            "duration": 0.4412
+        },
+        {
+            "start": 17.8329,
+            "end": 18.2509,
+            "chord": "Emaj7",
+            "score": 0.7081,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 18.2509,
+            "end": 18.6688,
+            "chord": "Em",
+            "score": 0.8703,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 18.6688,
+            "end": 20.7354,
+            "chord": "Gmaj7",
+            "score": 0.7832,
+            "supported": false,
+            "duration": 2.0666
+        },
+        {
+            "start": 20.7354,
+            "end": 21.1302,
+            "chord": "Em",
+            "score": 0.9053,
+            "supported": false,
+            "duration": 0.3948
+        },
+        {
+            "start": 21.1302,
+            "end": 21.5017,
+            "chord": "Fmaj7",
+            "score": 0.7465,
+            "supported": false,
+            "duration": 0.3715
+        },
+        {
+            "start": 21.5017,
+            "end": 21.8964,
+            "chord": "Csus4",
+            "score": 0.7445,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 21.8964,
+            "end": 22.2912,
+            "chord": "Cmaj7",
+            "score": 0.7913,
+            "supported": false,
+            "duration": 0.3948
+        },
+        {
+            "start": 22.2912,
+            "end": 22.6627,
+            "chord": "Fsus2",
+            "score": 0.8347,
+            "supported": false,
+            "duration": 0.3715
+        },
+        {
+            "start": 22.6627,
+            "end": 24.3577,
+            "chord": "Fmaj7",
+            "score": 0.7745,
+            "supported": false,
+            "duration": 1.695
+        },
+        {
+            "start": 24.3577,
+            "end": 24.7757,
+            "chord": "Fsus2",
+            "score": 0.8057,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 24.7757,
+            "end": 26.5636,
+            "chord": "C",
+            "score": 0.8713,
+            "supported": true,
+            "duration": 1.7879
+        },
+        {
+            "start": 26.5636,
+            "end": 27.028,
+            "chord": "Gsus4",
+            "score": 0.9123,
+            "supported": false,
+            "duration": 0.4644
+        },
+        {
+            "start": 27.028,
+            "end": 27.4692,
+            "chord": "Csus2",
+            "score": 0.9501,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 27.4692,
+            "end": 27.8872,
+            "chord": "Dsus4",
+            "score": 0.8806,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 27.8872,
+            "end": 28.7231,
+            "chord": "Csus2",
+            "score": 0.8845,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 28.7231,
+            "end": 30.8825,
+            "chord": "Gmaj7",
+            "score": 0.7331,
+            "supported": false,
+            "duration": 2.1594
+        },
+        {
+            "start": 30.8825,
+            "end": 31.3005,
+            "chord": "Em7",
+            "score": 0.7719,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 31.3005,
+            "end": 32.1364,
+            "chord": "Em",
+            "score": 0.8529,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 32.1364,
+            "end": 32.5544,
+            "chord": "Gmaj7",
+            "score": 0.7496,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 32.5544,
+            "end": 33.4135,
+            "chord": "Em7",
+            "score": 0.7737,
+            "supported": false,
+            "duration": 0.8591
+        },
+        {
+            "start": 33.4135,
+            "end": 34.7138,
+            "chord": "Em",
+            "score": 0.8142,
+            "supported": false,
+            "duration": 1.3003
+        },
+        {
+            "start": 34.7138,
+            "end": 35.1782,
+            "chord": "Fmaj7",
+            "score": 0.7156,
+            "supported": false,
+            "duration": 0.4644
+        },
+        {
+            "start": 35.1782,
+            "end": 35.6194,
+            "chord": "F",
+            "score": 0.8738,
+            "supported": true,
+            "duration": 0.4412
+        },
+        {
+            "start": 35.6194,
+            "end": 36.0606,
+            "chord": "Csus4",
+            "score": 0.8749,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 36.0606,
+            "end": 37.4538,
+            "chord": "Fmaj7",
+            "score": 0.813,
+            "supported": false,
+            "duration": 1.3932
+        },
+        {
+            "start": 37.4538,
+            "end": 37.895,
+            "chord": "Dm7",
+            "score": 0.7396,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 37.895,
+            "end": 38.7541,
+            "chord": "C",
+            "score": 0.8721,
+            "supported": true,
+            "duration": 0.8591
+        },
+        {
+            "start": 38.7541,
+            "end": 41.2851,
+            "chord": "Gsus4",
+            "score": 0.8679,
+            "supported": false,
+            "duration": 2.531
+        },
+        {
+            "start": 41.2851,
+            "end": 43.0962,
+            "chord": "Csus4",
+            "score": 0.8515,
+            "supported": false,
+            "duration": 1.8111
+        },
+        {
+            "start": 43.0962,
+            "end": 43.5142,
+            "chord": "Gsus4",
+            "score": 0.8537,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 43.5142,
+            "end": 43.9089,
+            "chord": "C7",
+            "score": 0.7904,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 43.9089,
+            "end": 44.3037,
+            "chord": "Dm7",
+            "score": 0.7648,
+            "supported": false,
+            "duration": 0.3948
+        },
+        {
+            "start": 44.3037,
+            "end": 44.6984,
+            "chord": "Csus2",
+            "score": 0.8045,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 44.6984,
+            "end": 45.0932,
+            "chord": "Gmaj7",
+            "score": 0.8676,
+            "supported": false,
+            "duration": 0.3948
+        },
+        {
+            "start": 45.0932,
+            "end": 47.2062,
+            "chord": "G",
+            "score": 0.841,
+            "supported": true,
+            "duration": 2.113
+        },
+        {
+            "start": 47.2062,
+            "end": 47.6009,
+            "chord": "Cmaj7",
+            "score": 0.8274,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 47.6009,
+            "end": 47.9956,
+            "chord": "Gmaj7",
+            "score": 0.8389,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 47.9956,
+            "end": 48.4368,
+            "chord": "G",
+            "score": 0.853,
+            "supported": true,
+            "duration": 0.4412
+        },
+        {
+            "start": 48.4368,
+            "end": 48.8548,
+            "chord": "Gsus4",
+            "score": 0.882,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 48.8548,
+            "end": 49.2727,
+            "chord": "Cmaj7",
+            "score": 0.9038,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 49.2727,
+            "end": 50.1087,
+            "chord": "C",
+            "score": 0.8841,
+            "supported": true,
+            "duration": 0.836
+        },
+        {
+            "start": 50.1087,
+            "end": 50.8749,
+            "chord": "Cmaj7",
+            "score": 0.8646,
+            "supported": false,
+            "duration": 0.7662
+        },
+        {
+            "start": 50.8749,
+            "end": 51.2929,
+            "chord": "C",
+            "score": 0.8194,
+            "supported": true,
+            "duration": 0.418
+        },
+        {
+            "start": 51.2929,
+            "end": 51.7341,
+            "chord": "Csus4",
+            "score": 0.9058,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 51.7341,
+            "end": 52.1752,
+            "chord": "Fmaj7",
+            "score": 0.8356,
+            "supported": false,
+            "duration": 0.4411
+        },
+        {
+            "start": 52.1752,
+            "end": 53.0576,
+            "chord": "Dm7",
+            "score": 0.9219,
+            "supported": false,
+            "duration": 0.8824
+        },
+        {
+            "start": 53.0576,
+            "end": 53.4756,
+            "chord": "F",
+            "score": 0.8953,
+            "supported": true,
+            "duration": 0.418
+        },
+        {
+            "start": 53.4756,
+            "end": 53.8935,
+            "chord": "Fmaj7",
+            "score": 0.8843,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 53.8935,
+            "end": 54.3347,
+            "chord": "F",
+            "score": 0.8917,
+            "supported": true,
+            "duration": 0.4412
+        },
+        {
+            "start": 54.3347,
+            "end": 55.1938,
+            "chord": "Am7",
+            "score": 0.8754,
+            "supported": false,
+            "duration": 0.8591
+        },
+        {
+            "start": 55.1938,
+            "end": 56.4245,
+            "chord": "Gsus2",
+            "score": 0.8886,
+            "supported": false,
+            "duration": 1.2307
+        },
+        {
+            "start": 56.4245,
+            "end": 57.2372,
+            "chord": "Gmaj7",
+            "score": 0.7723,
+            "supported": false,
+            "duration": 0.8127
+        },
+        {
+            "start": 57.2372,
+            "end": 58.0731,
+            "chord": "N",
+            "score": 0.6227,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 58.0731,
+            "end": 58.4911,
+            "chord": "Fmaj7",
+            "score": 0.7045,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 58.4911,
+            "end": 58.9322,
+            "chord": "Am",
+            "score": 0.8238,
+            "supported": false,
+            "duration": 0.4411
+        },
+        {
+            "start": 58.9322,
+            "end": 59.327,
+            "chord": "Cmaj7",
+            "score": 0.7197,
+            "supported": false,
+            "duration": 0.3948
+        },
+        {
+            "start": 59.327,
+            "end": 59.7682,
+            "chord": "C",
+            "score": 0.7618,
+            "supported": true,
+            "duration": 0.4412
+        },
+        {
+            "start": 59.7682,
+            "end": 60.1861,
+            "chord": "Fsus2",
+            "score": 0.8152,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 60.1861,
+            "end": 60.6041,
+            "chord": "Cmaj7",
+            "score": 0.7407,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 60.6041,
+            "end": 61.022,
+            "chord": "Dm7",
+            "score": 0.7939,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 61.022,
+            "end": 61.4632,
+            "chord": "C",
+            "score": 0.6936,
+            "supported": true,
+            "duration": 0.4412
+        },
+        {
+            "start": 61.4632,
+            "end": 61.8812,
+            "chord": "Dm7",
+            "score": 0.7312,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 61.8812,
+            "end": 62.2991,
+            "chord": "D7",
+            "score": 0.7382,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 62.2991,
+            "end": 62.7171,
+            "chord": "Dmaj7",
+            "score": 0.7445,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 62.7171,
+            "end": 63.1351,
+            "chord": "Dsus2",
+            "score": 0.7995,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 63.1351,
+            "end": 64.3889,
+            "chord": "Gmaj7",
+            "score": 0.8059,
+            "supported": false,
+            "duration": 1.2538
+        },
+        {
+            "start": 64.3889,
+            "end": 64.8069,
+            "chord": "G#maj7",
+            "score": 0.6678,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 64.8069,
+            "end": 65.6428,
+            "chord": "Cmaj7",
+            "score": 0.7974,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 65.6428,
+            "end": 66.0608,
+            "chord": "C",
+            "score": 0.7922,
+            "supported": true,
+            "duration": 0.418
+        },
+        {
+            "start": 66.0608,
+            "end": 66.4787,
+            "chord": "Em",
+            "score": 0.789,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 66.4787,
+            "end": 66.8967,
+            "chord": "C",
+            "score": 0.7829,
+            "supported": true,
+            "duration": 0.418
+        },
+        {
+            "start": 66.8967,
+            "end": 67.7326,
+            "chord": "Cmaj7",
+            "score": 0.8442,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 67.7326,
+            "end": 68.1738,
+            "chord": "Gmaj7",
+            "score": 0.743,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 68.1738,
+            "end": 68.5917,
+            "chord": "Cmaj7",
+            "score": 0.6629,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 68.5917,
+            "end": 69.4044,
+            "chord": "Fmaj7",
+            "score": 0.8301,
+            "supported": false,
+            "duration": 0.8127
+        },
+        {
+            "start": 69.4044,
+            "end": 69.8224,
+            "chord": "Fsus2",
+            "score": 0.8612,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 69.8224,
+            "end": 70.2636,
+            "chord": "Fmaj7",
+            "score": 0.781,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 70.2636,
+            "end": 70.6815,
+            "chord": "Csus2",
+            "score": 0.6797,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 70.6815,
+            "end": 71.0995,
+            "chord": "Fsus2",
+            "score": 0.7709,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 71.0995,
+            "end": 71.5175,
+            "chord": "Fmaj7",
+            "score": 0.7305,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 71.5175,
+            "end": 71.9354,
+            "chord": "Dm7",
+            "score": 0.6949,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 71.9354,
+            "end": 72.3534,
+            "chord": "Am7",
+            "score": 0.7893,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 72.3534,
+            "end": 72.7713,
+            "chord": "Fmaj7",
+            "score": 0.7645,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 72.7713,
+            "end": 73.1893,
+            "chord": "Csus2",
+            "score": 0.7127,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 73.1893,
+            "end": 73.6305,
+            "chord": "F",
+            "score": 0.7722,
+            "supported": true,
+            "duration": 0.4412
+        },
+        {
+            "start": 73.6305,
+            "end": 74.4664,
+            "chord": "Dm7",
+            "score": 0.8054,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 74.4664,
+            "end": 74.8844,
+            "chord": "N",
+            "score": 0.648,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 74.8844,
+            "end": 75.3023,
+            "chord": "Dm7",
+            "score": 0.7829,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 75.3023,
+            "end": 75.7203,
+            "chord": "Dmaj7",
+            "score": 0.7106,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 75.7203,
+            "end": 76.1382,
+            "chord": "Gmaj7",
+            "score": 0.7616,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 76.1382,
+            "end": 76.5562,
+            "chord": "Gsus2",
+            "score": 0.8494,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 76.5562,
+            "end": 76.9741,
+            "chord": "Dsus4",
+            "score": 0.7888,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 76.9741,
+            "end": 77.8101,
+            "chord": "Gmaj7",
+            "score": 0.8156,
+            "supported": false,
+            "duration": 0.836
+        },
+        {
+            "start": 77.8101,
+            "end": 78.2512,
+            "chord": "Em7",
+            "score": 0.7317,
+            "supported": false,
+            "duration": 0.4411
+        },
+        {
+            "start": 78.2512,
+            "end": 78.6924,
+            "chord": "Cmaj7",
+            "score": 0.7776,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 78.6924,
+            "end": 79.0872,
+            "chord": "C",
+            "score": 0.846,
+            "supported": true,
+            "duration": 0.3948
+        },
+        {
+            "start": 79.0872,
+            "end": 79.9231,
+            "chord": "Am7",
+            "score": 0.7782,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 79.9231,
+            "end": 81.177,
+            "chord": "Cmaj7",
+            "score": 0.8039,
+            "supported": false,
+            "duration": 1.2539
+        },
+        {
+            "start": 81.177,
+            "end": 81.5949,
+            "chord": "Fsus2",
+            "score": 0.6884,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 81.5949,
+            "end": 82.0129,
+            "chord": "Em",
+            "score": 0.6899,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 82.0129,
+            "end": 82.4076,
+            "chord": "Fsus2",
+            "score": 0.7489,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 82.4076,
+            "end": 82.8488,
+            "chord": "Fmaj7",
+            "score": 0.7923,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 82.8488,
+            "end": 83.2668,
+            "chord": "Am7",
+            "score": 0.7582,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 83.2668,
+            "end": 84.1027,
+            "chord": "Fsus2",
+            "score": 0.8176,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 84.1027,
+            "end": 84.5206,
+            "chord": "Fmaj7",
+            "score": 0.7533,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 84.5206,
+            "end": 84.9386,
+            "chord": "Cmaj7",
+            "score": 0.7527,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 84.9386,
+            "end": 85.3566,
+            "chord": "Em7",
+            "score": 0.7592,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 85.3566,
+            "end": 86.1925,
+            "chord": "Fmaj7",
+            "score": 0.7753,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 86.1925,
+            "end": 86.6104,
+            "chord": "D#maj7",
+            "score": 0.6617,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 86.6104,
+            "end": 87.8875,
+            "chord": "Fmaj7",
+            "score": 0.8064,
+            "supported": false,
+            "duration": 1.2771
+        },
+        {
+            "start": 87.8875,
+            "end": 88.3055,
+            "chord": "Dsus2",
+            "score": 0.8162,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 88.3055,
+            "end": 88.7234,
+            "chord": "Fmaj7",
+            "score": 0.7355,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 88.7234,
+            "end": 89.5594,
+            "chord": "Gmaj7",
+            "score": 0.7426,
+            "supported": false,
+            "duration": 0.836
+        },
+        {
+            "start": 89.5594,
+            "end": 89.9773,
+            "chord": "Dmaj7",
+            "score": 0.7575,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 89.9773,
+            "end": 90.3953,
+            "chord": "Em7",
+            "score": 0.7464,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 90.3953,
+            "end": 91.2312,
+            "chord": "Gmaj7",
+            "score": 0.7274,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 91.2312,
+            "end": 91.6492,
+            "chord": "A7",
+            "score": 0.7036,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 91.6492,
+            "end": 92.0671,
+            "chord": "Gmaj7",
+            "score": 0.6913,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 92.0671,
+            "end": 93.321,
+            "chord": "Cmaj7",
+            "score": 0.7532,
+            "supported": false,
+            "duration": 1.2539
+        },
+        {
+            "start": 93.321,
+            "end": 93.739,
+            "chord": "Gsus4",
+            "score": 0.7161,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 93.739,
+            "end": 94.1569,
+            "chord": "C",
+            "score": 0.7744,
+            "supported": true,
+            "duration": 0.4179
+        },
+        {
+            "start": 94.1569,
+            "end": 94.5981,
+            "chord": "Gsus4",
+            "score": 0.7953,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 94.5981,
+            "end": 95.0161,
+            "chord": "Gmaj7",
+            "score": 0.702,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 95.0161,
+            "end": 95.434,
+            "chord": "Em",
+            "score": 0.714,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 95.434,
+            "end": 96.2699,
+            "chord": "Fmaj7",
+            "score": 0.7711,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 96.2699,
+            "end": 96.6879,
+            "chord": "G#maj7",
+            "score": 0.7389,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 96.6879,
+            "end": 97.1059,
+            "chord": "Am7",
+            "score": 0.6829,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 97.1059,
+            "end": 97.5238,
+            "chord": "Fmaj7",
+            "score": 0.7483,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 97.5238,
+            "end": 97.965,
+            "chord": "Csus4",
+            "score": 0.6756,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 97.965,
+            "end": 98.3597,
+            "chord": "G#maj7",
+            "score": 0.7631,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 98.3597,
+            "end": 98.7777,
+            "chord": "Csus2",
+            "score": 0.7612,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 98.7777,
+            "end": 99.2189,
+            "chord": "C#maj7",
+            "score": 0.7189,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 99.2189,
+            "end": 99.6368,
+            "chord": "Fmaj7",
+            "score": 0.7216,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 99.6368,
+            "end": 100.0548,
+            "chord": "Dm7",
+            "score": 0.7209,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 100.0548,
+            "end": 100.496,
+            "chord": "Fsus2",
+            "score": 0.7807,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 100.496,
+            "end": 100.8907,
+            "chord": "Fmaj7",
+            "score": 0.7914,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 100.8907,
+            "end": 101.3087,
+            "chord": "Dm7",
+            "score": 0.7242,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 101.3087,
+            "end": 101.7266,
+            "chord": "Csus2",
+            "score": 0.7152,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 101.7266,
+            "end": 102.1214,
+            "chord": "G7",
+            "score": 0.6867,
+            "supported": false,
+            "duration": 0.3948
+        },
+        {
+            "start": 102.1214,
+            "end": 102.5393,
+            "chord": "D#maj7",
+            "score": 0.7104,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 102.5393,
+            "end": 102.9805,
+            "chord": "Gmaj7",
+            "score": 0.8114,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 102.9805,
+            "end": 103.3985,
+            "chord": "Dmaj7",
+            "score": 0.7524,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 103.3985,
+            "end": 105.0935,
+            "chord": "Gmaj7",
+            "score": 0.8281,
+            "supported": false,
+            "duration": 1.695
+        },
+        {
+            "start": 105.0935,
+            "end": 105.5115,
+            "chord": "Gsus4",
+            "score": 0.7649,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 105.5115,
+            "end": 105.9294,
+            "chord": "G#maj7",
+            "score": 0.6781,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 105.9294,
+            "end": 106.3474,
+            "chord": "Cmaj7",
+            "score": 0.7937,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 106.3474,
+            "end": 107.1833,
+            "chord": "Am7",
+            "score": 0.7711,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 107.1833,
+            "end": 108.0192,
+            "chord": "Cmaj7",
+            "score": 0.8063,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 108.0192,
+            "end": 108.4372,
+            "chord": "Am7",
+            "score": 0.7605,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 108.4372,
+            "end": 108.8319,
+            "chord": "Csus2",
+            "score": 0.7167,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 108.8319,
+            "end": 109.2731,
+            "chord": "Dm",
+            "score": 0.8228,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 109.2731,
+            "end": 110.109,
+            "chord": "Dm7",
+            "score": 0.8076,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 110.109,
+            "end": 111.3629,
+            "chord": "Fmaj7",
+            "score": 0.7944,
+            "supported": false,
+            "duration": 1.2539
+        },
+        {
+            "start": 111.3629,
+            "end": 112.222,
+            "chord": "Am7",
+            "score": 0.8188,
+            "supported": false,
+            "duration": 0.8591
+        },
+        {
+            "start": 112.222,
+            "end": 112.64,
+            "chord": "Gsus2",
+            "score": 0.8032,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 112.64,
+            "end": 113.058,
+            "chord": "Gmaj7",
+            "score": 0.789,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 113.058,
+            "end": 113.8939,
+            "chord": "N",
+            "score": 0.6219,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 113.8939,
+            "end": 114.3118,
+            "chord": "Gmaj7",
+            "score": 0.7185,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 114.3118,
+            "end": 114.7298,
+            "chord": "Bmaj7",
+            "score": 0.655,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 114.7298,
+            "end": 115.1478,
+            "chord": "Emaj7",
+            "score": 0.6576,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 115.1478,
+            "end": 115.9837,
+            "chord": "Fmaj7",
+            "score": 0.748,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 115.9837,
+            "end": 116.4016,
+            "chord": "Csus4",
+            "score": 0.7262,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 116.4016,
+            "end": 116.8428,
+            "chord": "Csus2",
+            "score": 0.7339,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 116.8428,
+            "end": 117.6787,
+            "chord": "Fmaj7",
+            "score": 0.7394,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 117.6787,
+            "end": 118.0967,
+            "chord": "Fsus2",
+            "score": 0.7789,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 118.0967,
+            "end": 118.5146,
+            "chord": "Am7",
+            "score": 0.6889,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 118.5146,
+            "end": 118.9094,
+            "chord": "Fmaj7",
+            "score": 0.7438,
+            "supported": false,
+            "duration": 0.3948
+        },
+        {
+            "start": 118.9094,
+            "end": 119.3041,
+            "chord": "Bm7",
+            "score": 0.7275,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 119.3041,
+            "end": 119.7685,
+            "chord": "Dmaj7",
+            "score": 0.7413,
+            "supported": false,
+            "duration": 0.4644
+        },
+        {
+            "start": 119.7685,
+            "end": 120.1865,
+            "chord": "Dsus2",
+            "score": 0.7918,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 120.1865,
+            "end": 121.0224,
+            "chord": "Gmaj7",
+            "score": 0.7306,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 121.0224,
+            "end": 121.4404,
+            "chord": "G",
+            "score": 0.797,
+            "supported": true,
+            "duration": 0.418
+        },
+        {
+            "start": 121.4404,
+            "end": 121.8815,
+            "chord": "Gmaj7",
+            "score": 0.8004,
+            "supported": false,
+            "duration": 0.4411
+        },
+        {
+            "start": 121.8815,
+            "end": 122.2995,
+            "chord": "Csus2",
+            "score": 0.7991,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 122.2995,
+            "end": 122.7175,
+            "chord": "Cmaj7",
+            "score": 0.845,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 122.7175,
+            "end": 123.1354,
+            "chord": "C",
+            "score": 0.7288,
+            "supported": true,
+            "duration": 0.4179
+        },
+        {
+            "start": 123.1354,
+            "end": 123.5534,
+            "chord": "Am7",
+            "score": 0.781,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 123.5534,
+            "end": 124.8073,
+            "chord": "Cmaj7",
+            "score": 0.7706,
+            "supported": false,
+            "duration": 1.2539
+        },
+        {
+            "start": 124.8073,
+            "end": 125.2252,
+            "chord": "Gsus2",
+            "score": 0.7203,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 125.2252,
+            "end": 125.6432,
+            "chord": "Am7",
+            "score": 0.7006,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 125.6432,
+            "end": 126.0379,
+            "chord": "A#maj7",
+            "score": 0.7114,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 126.0379,
+            "end": 126.4791,
+            "chord": "Fmaj7",
+            "score": 0.7809,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 126.4791,
+            "end": 126.8971,
+            "chord": "Am7",
+            "score": 0.76,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 126.8971,
+            "end": 127.315,
+            "chord": "Fsus2",
+            "score": 0.7041,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 127.315,
+            "end": 127.733,
+            "chord": "Fm7",
+            "score": 0.6508,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 127.733,
+            "end": 128.1509,
+            "chord": "Fsus2",
+            "score": 0.6708,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 128.1509,
+            "end": 128.5921,
+            "chord": "Fmaj7",
+            "score": 0.7142,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 128.5921,
+            "end": 129.0101,
+            "chord": "Fsus2",
+            "score": 0.7614,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 129.0101,
+            "end": 129.428,
+            "chord": "Am7",
+            "score": 0.7839,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 129.428,
+            "end": 129.846,
+            "chord": "Cmaj7",
+            "score": 0.7277,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 129.846,
+            "end": 130.2639,
+            "chord": "Csus2",
+            "score": 0.7174,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 130.2639,
+            "end": 130.6819,
+            "chord": "Dm7",
+            "score": 0.7119,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 130.6819,
+            "end": 131.959,
+            "chord": "Fmaj7",
+            "score": 0.7195,
+            "supported": false,
+            "duration": 1.2771
+        },
+        {
+            "start": 131.959,
+            "end": 132.3537,
+            "chord": "Dm7",
+            "score": 0.6998,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 132.3537,
+            "end": 132.7717,
+            "chord": "Gmaj7",
+            "score": 0.8027,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 132.7717,
+            "end": 133.1897,
+            "chord": "Dmaj7",
+            "score": 0.7518,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 133.1897,
+            "end": 133.6076,
+            "chord": "Dsus2",
+            "score": 0.7435,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 133.6076,
+            "end": 135.7206,
+            "chord": "Gmaj7",
+            "score": 0.7772,
+            "supported": false,
+            "duration": 2.113
+        },
+        {
+            "start": 135.7206,
+            "end": 136.1386,
+            "chord": "Cmaj7",
+            "score": 0.7896,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 136.1386,
+            "end": 136.5566,
+            "chord": "Am7",
+            "score": 0.6957,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 136.5566,
+            "end": 136.9745,
+            "chord": "Em",
+            "score": 0.7236,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 136.9745,
+            "end": 138.6463,
+            "chord": "Cmaj7",
+            "score": 0.7336,
+            "supported": false,
+            "duration": 1.6718
+        },
+        {
+            "start": 138.6463,
+            "end": 139.0643,
+            "chord": "N",
+            "score": 0.6344,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 139.0643,
+            "end": 139.9002,
+            "chord": "Fmaj7",
+            "score": 0.7259,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 139.9002,
+            "end": 140.3414,
+            "chord": "Fsus2",
+            "score": 0.8143,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 140.3414,
+            "end": 141.5953,
+            "chord": "Fmaj7",
+            "score": 0.7242,
+            "supported": false,
+            "duration": 1.2539
+        },
+        {
+            "start": 141.5953,
+            "end": 142.0132,
+            "chord": "G7",
+            "score": 0.687,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 142.0132,
+            "end": 142.4312,
+            "chord": "Fmaj7",
+            "score": 0.6971,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 142.4312,
+            "end": 143.2671,
+            "chord": "Gmaj7",
+            "score": 0.7375,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 143.2671,
+            "end": 143.6851,
+            "chord": "Dmaj7",
+            "score": 0.6996,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 143.6851,
+            "end": 144.103,
+            "chord": "Em7",
+            "score": 0.7373,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 144.103,
+            "end": 144.4513,
+            "chord": "Gmaj7",
+            "score": 0.7472,
+            "supported": false,
+            "duration": 0.3483
+        },
+        {
+            "start": 144.4513,
+            "end": 145.6356,
+            "chord": "Em7",
+            "score": 0.7048,
+            "supported": false,
+            "duration": 1.1843
+        },
+        {
+            "start": 145.6356,
+            "end": 146.8894,
+            "chord": "Fmaj7",
+            "score": 0.7157,
+            "supported": false,
+            "duration": 1.2538
+        },
+        {
+            "start": 146.8894,
+            "end": 147.3074,
+            "chord": "N",
+            "score": 0.6313,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 147.3074,
+            "end": 148.1665,
+            "chord": "Fmaj7",
+            "score": 0.721,
+            "supported": false,
+            "duration": 0.8591
+        },
+        {
+            "start": 148.1665,
+            "end": 148.5845,
+            "chord": "N",
+            "score": 0.6411,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 148.5845,
+            "end": 149.0024,
+            "chord": "C#maj7",
+            "score": 0.6668,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 149.0024,
+            "end": 149.4204,
+            "chord": "Gmaj7",
+            "score": 0.7038,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 149.4204,
+            "end": 149.8151,
+            "chord": "Gsus2",
+            "score": 0.672,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 149.8151,
+            "end": 150.2563,
+            "chord": "Gmaj7",
+            "score": 0.6743,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 150.2563,
+            "end": 150.6975,
+            "chord": "Em7",
+            "score": 0.7393,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 150.6975,
+            "end": 151.1155,
+            "chord": "Fmaj7",
+            "score": 0.7081,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 151.1155,
+            "end": 151.6495,
+            "chord": "Cmaj7",
+            "score": 0.8068,
+            "supported": false,
+            "duration": 0.534
+        },
+        {
+            "start": 151.6495,
+            "end": 152.0907,
+            "chord": "G7",
+            "score": 0.6994,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 152.0907,
+            "end": 152.5087,
+            "chord": "Dsus2",
+            "score": 0.6936,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 152.5087,
+            "end": 152.9034,
+            "chord": "Gsus4",
+            "score": 0.8226,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 152.9034,
+            "end": 153.3214,
+            "chord": "Cmaj7",
+            "score": 0.7743,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 153.3214,
+            "end": 153.7393,
+            "chord": "Dm7",
+            "score": 0.6561,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 153.7393,
+            "end": 154.1341,
+            "chord": "C#maj7",
+            "score": 0.7752,
+            "supported": false,
+            "duration": 0.3948
+        },
+        {
+            "start": 154.1341,
+            "end": 154.552,
+            "chord": "Cmaj7",
+            "score": 0.7092,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 154.552,
+            "end": 154.9468,
+            "chord": "Emaj7",
+            "score": 0.7104,
+            "supported": false,
+            "duration": 0.3948
+        },
+        {
+            "start": 154.9468,
+            "end": 155.3647,
+            "chord": "N",
+            "score": 0.6435,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 155.3647,
+            "end": 155.7827,
+            "chord": "Dm7",
+            "score": 0.7775,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 155.7827,
+            "end": 156.1774,
+            "chord": "Amaj7",
+            "score": 0.7418,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 156.1774,
+            "end": 156.5722,
+            "chord": "Dmaj7",
+            "score": 0.6776,
+            "supported": false,
+            "duration": 0.3948
+        },
+        {
+            "start": 156.5722,
+            "end": 157.0133,
+            "chord": "Fmaj7",
+            "score": 0.657,
+            "supported": false,
+            "duration": 0.4411
+        },
+        {
+            "start": 157.0133,
+            "end": 157.4313,
+            "chord": "C#maj7",
+            "score": 0.6775,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 157.4313,
+            "end": 157.8725,
+            "chord": "A#sus2",
+            "score": 0.7525,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 157.8725,
+            "end": 158.2904,
+            "chord": "C#maj7",
+            "score": 0.7418,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 158.2904,
+            "end": 158.7084,
+            "chord": "Cmaj7",
+            "score": 0.7535,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 158.7084,
+            "end": 159.1263,
+            "chord": "Gmaj7",
+            "score": 0.7125,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 159.1263,
+            "end": 159.5211,
+            "chord": "B7",
+            "score": 0.6938,
+            "supported": false,
+            "duration": 0.3948
+        },
+        {
+            "start": 159.5211,
+            "end": 159.9623,
+            "chord": "C#maj7",
+            "score": 0.6818,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 159.9623,
+            "end": 160.3802,
+            "chord": "Gmaj7",
+            "score": 0.665,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 160.3802,
+            "end": 160.7982,
+            "chord": "N",
+            "score": 0.622,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 160.7982,
+            "end": 161.6573,
+            "chord": "Bm7",
+            "score": 0.7507,
+            "supported": false,
+            "duration": 0.8591
+        },
+        {
+            "start": 161.6573,
+            "end": 162.0753,
+            "chord": "Em7",
+            "score": 0.7811,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 162.0753,
+            "end": 163.3059,
+            "chord": "Gmaj7",
+            "score": 0.7434,
+            "supported": false,
+            "duration": 1.2306
+        },
+        {
+            "start": 163.3059,
+            "end": 163.7471,
+            "chord": "Em7",
+            "score": 0.78,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 163.7471,
+            "end": 164.2115,
+            "chord": "C",
+            "score": 0.7411,
+            "supported": true,
+            "duration": 0.4644
+        },
+        {
+            "start": 164.2115,
+            "end": 165.4422,
+            "chord": "Cmaj7",
+            "score": 0.7885,
+            "supported": false,
+            "duration": 1.2307
+        },
+        {
+            "start": 165.4422,
+            "end": 165.8601,
+            "chord": "Csus2",
+            "score": 0.7216,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 165.8601,
+            "end": 166.6961,
+            "chord": "Cmaj7",
+            "score": 0.7218,
+            "supported": false,
+            "duration": 0.836
+        },
+        {
+            "start": 166.6961,
+            "end": 167.6016,
+            "chord": "Am7",
+            "score": 0.7229,
+            "supported": false,
+            "duration": 0.9055
+        },
+        {
+            "start": 167.6016,
+            "end": 168.3911,
+            "chord": "Dm7",
+            "score": 0.7682,
+            "supported": false,
+            "duration": 0.7895
+        },
+        {
+            "start": 168.3911,
+            "end": 168.8091,
+            "chord": "Am7",
+            "score": 0.8445,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 168.8091,
+            "end": 169.227,
+            "chord": "Gsus4",
+            "score": 0.7176,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 169.227,
+            "end": 169.645,
+            "chord": "Fmaj7",
+            "score": 0.7384,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 169.645,
+            "end": 170.0629,
+            "chord": "Fsus2",
+            "score": 0.716,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 170.0629,
+            "end": 170.4809,
+            "chord": "Csus2",
+            "score": 0.72,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 170.4809,
+            "end": 170.8989,
+            "chord": "Fsus2",
+            "score": 0.7871,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 170.8989,
+            "end": 171.7348,
+            "chord": "Cmaj7",
+            "score": 0.7607,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 171.7348,
+            "end": 172.1527,
+            "chord": "Csus2",
+            "score": 0.7066,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 172.1527,
+            "end": 172.6404,
+            "chord": "Bdim",
+            "score": 0.7481,
+            "supported": false,
+            "duration": 0.4877
+        },
+        {
+            "start": 172.6404,
+            "end": 173.0351,
+            "chord": "Fsus2",
+            "score": 0.6715,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 173.0351,
+            "end": 173.4531,
+            "chord": "G7",
+            "score": 0.7057,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 173.4531,
+            "end": 174.3354,
+            "chord": "Dm7",
+            "score": 0.7102,
+            "supported": false,
+            "duration": 0.8823
+        },
+        {
+            "start": 174.3354,
+            "end": 174.7302,
+            "chord": "Bm",
+            "score": 0.7854,
+            "supported": false,
+            "duration": 0.3948
+        },
+        {
+            "start": 174.7302,
+            "end": 175.1249,
+            "chord": "Dmaj7",
+            "score": 0.7873,
+            "supported": false,
+            "duration": 0.3947
+        },
+        {
+            "start": 175.1249,
+            "end": 175.5429,
+            "chord": "Dsus4",
+            "score": 0.7652,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 175.5429,
+            "end": 176.7967,
+            "chord": "Gmaj7",
+            "score": 0.7704,
+            "supported": false,
+            "duration": 1.2538
+        },
+        {
+            "start": 176.7967,
+            "end": 177.6791,
+            "chord": "Am7",
+            "score": 0.7043,
+            "supported": false,
+            "duration": 0.8824
+        },
+        {
+            "start": 177.6791,
+            "end": 178.4918,
+            "chord": "Cmaj7",
+            "score": 0.7612,
+            "supported": false,
+            "duration": 0.8127
+        },
+        {
+            "start": 178.4918,
+            "end": 178.9098,
+            "chord": "Am7",
+            "score": 0.7597,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 178.9098,
+            "end": 179.3277,
+            "chord": "Csus2",
+            "score": 0.6945,
+            "supported": false,
+            "duration": 0.4179
+        },
+        {
+            "start": 179.3277,
+            "end": 180.1636,
+            "chord": "Cmaj7",
+            "score": 0.7461,
+            "supported": false,
+            "duration": 0.8359
+        },
+        {
+            "start": 180.1636,
+            "end": 180.6048,
+            "chord": "Am7",
+            "score": 0.7572,
+            "supported": false,
+            "duration": 0.4412
+        },
+        {
+            "start": 180.6048,
+            "end": 181.0228,
+            "chord": "Fsus2",
+            "score": 0.6736,
+            "supported": false,
+            "duration": 0.418
+        },
+        {
+            "start": 181.0228,
+            "end": 181.3943,
+            "chord": "Fmaj7",
+            "score": 0.7689,
+            "supported": false,
+            "duration": 0.3715
+        },
+        {
+            "start": 181.3943,
+            "end": 181.8355,
+            "chord": "F",
+            "score": 0.75,
+            "supported": true,
+            "duration": 0.4412
+        },
+        {
+            "start": 181.8355,
+            "end": 182.6249,
+            "chord": "Fsus2",
+            "score": 0.7493,
+            "supported": false,
+            "duration": 0.7894
+        },
+        {
+            "start": 182.6249,
+            "end": 183.4144,
+            "chord": "Faug",
+            "score": 0.6988,
+            "supported": false,
+            "duration": 0.7895
+        },
+        {
+            "start": 183.4144,
+            "end": 183.8324,
+            "chord": "F",
+            "score": 0.7009,
+            "supported": true,
+            "duration": 0.418
+        },
+        {
+            "start": 183.8324,
+            "end": 184.7147,
+            "chord": "Fdim",
+            "score": 0.7558,
+            "supported": false,
+            "duration": 0.8823
+        },
+        {
+            "start": 184.7147,
+            "end": 185.5042,
+            "chord": "Fsus4",
+            "score": 0.7813,
+            "supported": false,
+            "duration": 0.7895
+        },
+        {
+            "start": 185.5042,
+            "end": 187.1528,
+            "chord": "Fsus2",
+            "score": 0.7618,
+            "supported": false,
+            "duration": 1.6486
+        },
+        {
+            "start": 187.1528,
+            "end": 187.261,
+            "chord": "N",
+            "score": 0.0,
+            "supported": false,
+            "duration": 0.1082
+        }
+    ],
+    "statistics": [
+        {
+            "chord": "Fmaj7",
+            "occurrences": 36,
+            "duration": 24.4966,
+            "percentage": 13.08
+        },
+        {
+            "chord": "Gmaj7",
+            "occurrences": 31,
+            "duration": 24.2877,
+            "percentage": 12.97
+        },
+        {
+            "chord": "Cmaj7",
+            "occurrences": 30,
+            "duration": 21.2697,
+            "percentage": 11.36
+        },
+        {
+            "chord": "Fsus2",
+            "occurrences": 22,
+            "duration": 11.1453,
+            "percentage": 5.95
+        },
+        {
+            "chord": "Am7",
+            "occurrences": 19,
+            "duration": 10.6349,
+            "percentage": 5.68
+        },
+        {
+            "chord": "C",
+            "occurrences": 15,
+            "duration": 9.8686,
+            "percentage": 5.27
+        },
+        {
+            "chord": "Dm7",
+            "occurrences": 17,
+            "duration": 9.2183,
+            "percentage": 4.92
+        },
+        {
+            "chord": "Csus2",
+            "occurrences": 19,
+            "duration": 8.3358,
+            "percentage": 4.45
+        },
+        {
+            "chord": "Gsus4",
+            "occurrences": 11,
+            "duration": 7.1983,
+            "percentage": 3.84
+        },
+        {
+            "chord": "Csus4",
+            "occurrences": 9,
+            "duration": 6.4551,
+            "percentage": 3.45
+        },
+        {
+            "chord": "Em7",
+            "occurrences": 12,
+            "duration": 6.316,
+            "percentage": 3.37
+        },
+        {
+            "chord": "F",
+            "occurrences": 7,
+            "duration": 5.5265,
+            "percentage": 2.95
+        },
+        {
+            "chord": "N",
+            "occurrences": 10,
+            "duration": 4.9148,
+            "percentage": 2.62
+        },
+        {
+            "chord": "Gsus2",
+            "occurrences": 6,
+            "duration": 4.6207,
+            "percentage": 2.47
+        },
+        {
+            "chord": "Em",
+            "occurrences": 8,
+            "duration": 4.6206,
+            "percentage": 2.47
+        },
+        {
+            "chord": "Dmaj7",
+            "occurrences": 10,
+            "duration": 4.1565,
+            "percentage": 2.22
+        },
+        {
+            "chord": "G",
+            "occurrences": 3,
+            "duration": 2.9722,
+            "percentage": 1.59
+        },
+        {
+            "chord": "C#maj7",
+            "occurrences": 6,
+            "duration": 2.531,
+            "percentage": 1.35
+        },
+        {
+            "chord": "Dsus2",
+            "occurrences": 5,
+            "duration": 2.0899,
+            "percentage": 1.12
+        },
+        {
+            "chord": "G7",
+            "occurrences": 4,
+            "duration": 1.6719,
+            "percentage": 0.89
+        },
+        {
+            "chord": "G#maj7",
+            "occurrences": 4,
+            "duration": 1.6486,
+            "percentage": 0.88
+        },
+        {
+            "chord": "D#maj7",
+            "occurrences": 4,
+            "duration": 1.6254,
+            "percentage": 0.87
+        },
+        {
+            "chord": "Dsus4",
+            "occurrences": 3,
+            "duration": 1.2539,
+            "percentage": 0.67
+        },
+        {
+            "chord": "Bm7",
+            "occurrences": 2,
+            "duration": 1.2538,
+            "percentage": 0.67
+        },
+        {
+            "chord": "Emaj7",
+            "occurrences": 3,
+            "duration": 1.2308,
+            "percentage": 0.66
+        },
+        {
+            "chord": "Fdim",
+            "occurrences": 1,
+            "duration": 0.8823,
+            "percentage": 0.47
+        },
+        {
+            "chord": "Faug",
+            "occurrences": 1,
+            "duration": 0.7895,
+            "percentage": 0.42
+        },
+        {
+            "chord": "Fsus4",
+            "occurrences": 1,
+            "duration": 0.7895,
+            "percentage": 0.42
+        },
+        {
+            "chord": "Bdim",
+            "occurrences": 1,
+            "duration": 0.4877,
+            "percentage": 0.26
+        },
+        {
+            "chord": "Dm",
+            "occurrences": 1,
+            "duration": 0.4412,
+            "percentage": 0.24
+        },
+        {
+            "chord": "A#sus2",
+            "occurrences": 1,
+            "duration": 0.4412,
+            "percentage": 0.24
+        },
+        {
+            "chord": "Am",
+            "occurrences": 1,
+            "duration": 0.4411,
+            "percentage": 0.24
+        },
+        {
+            "chord": "A7",
+            "occurrences": 1,
+            "duration": 0.418,
+            "percentage": 0.22
+        },
+        {
+            "chord": "Bmaj7",
+            "occurrences": 1,
+            "duration": 0.418,
+            "percentage": 0.22
+        },
+        {
+            "chord": "Fm7",
+            "occurrences": 1,
+            "duration": 0.418,
+            "percentage": 0.22
+        },
+        {
+            "chord": "D7",
+            "occurrences": 1,
+            "duration": 0.4179,
+            "percentage": 0.22
+        },
+        {
+            "chord": "B7",
+            "occurrences": 1,
+            "duration": 0.3948,
+            "percentage": 0.21
+        },
+        {
+            "chord": "Bm",
+            "occurrences": 1,
+            "duration": 0.3948,
+            "percentage": 0.21
+        },
+        {
+            "chord": "C7",
+            "occurrences": 1,
+            "duration": 0.3947,
+            "percentage": 0.21
+        },
+        {
+            "chord": "A#maj7",
+            "occurrences": 1,
+            "duration": 0.3947,
+            "percentage": 0.21
+        },
+        {
+            "chord": "Amaj7",
+            "occurrences": 1,
+            "duration": 0.3947,
+            "percentage": 0.21
+        }
+    ],
+    "compatibility": {
+        "percentage": 10.07,
+        "coverage": 97.38,
+        "supported_chords": [
+            "C",
+            "F",
+            "G"
+        ],
+        "unsupported_chords": [
+            "A#maj7",
+            "A#sus2",
+            "A7",
+            "Am",
+            "Am7",
+            "Amaj7",
+            "B7",
+            "Bdim",
+            "Bm",
+            "Bm7",
+            "Bmaj7",
+            "C#maj7",
+            "C7",
+            "Cmaj7",
+            "Csus2",
+            "Csus4",
+            "D#maj7",
+            "D7",
+            "Dm",
+            "Dm7",
+            "Dmaj7",
+            "Dsus2",
+            "Dsus4",
+            "Em",
+            "Em7",
+            "Emaj7",
+            "Faug",
+            "Fdim",
+            "Fm7",
+            "Fmaj7",
+            "Fsus2",
+            "Fsus4",
+            "G#maj7",
+            "G7",
+            "Gmaj7",
+            "Gsus2",
+            "Gsus4"
+        ],
+        "supported_duration": 18.3673,
+        "unsupported_duration": 163.9789,
+        "unknown_duration": 4.9148
+    },
+    "arrangement": {
+        "parts": [],
+        "strumming_patterns": []
+    },
+    "reviewed": false
+}

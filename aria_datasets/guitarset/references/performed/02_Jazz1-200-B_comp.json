@@ -1,0 +1,321 @@
+{
+    "schema_version": 2,
+    "converter_version": "1.0",
+    "name": "02_Jazz1-200-B_comp",
+    "audio": "02_Jazz1-200-B_comp_mic.wav",
+    "audio_path": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\audio_mono-mic\\02_Jazz1-200-B_comp_mic.wav",
+    "audio_relative_path": "../../audio_mono-mic/02_Jazz1-200-B_comp_mic.wav",
+    "sha256": "429c8a7c7585691285d3699b2036177f1514ff7523dd3d21bfd004ec39e1797a",
+    "sample_rate": 44100,
+    "duration": 14.4,
+    "annotation_duration": 14.399999999999977,
+    "bpm": 200.0,
+    "time_signature": "4/4",
+    "beats": [
+        0.0,
+        0.3,
+        0.6,
+        0.8999999999999999,
+        1.2,
+        1.5,
+        1.7999999999999998,
+        2.1,
+        2.4,
+        2.6999999999999997,
+        3.0,
+        3.3,
+        3.5999999999999996,
+        3.9,
+        4.2,
+        4.5,
+        4.8,
+        5.1,
+        5.3999999999999995,
+        5.7,
+        6.0,
+        6.3,
+        6.6,
+        6.8999999999999995,
+        7.199999999999999,
+        7.5,
+        7.8,
+        8.1,
+        8.4,
+        8.7,
+        9.0,
+        9.299999999999999,
+        9.6,
+        9.9,
+        10.2,
+        10.5,
+        10.799999999999999,
+        11.1,
+        11.4,
+        11.7,
+        12.0,
+        12.299999999999999,
+        12.6,
+        12.9,
+        13.2,
+        13.5,
+        13.799999999999999,
+        14.1
+    ],
+    "key": "B:major",
+    "reference_type": "dataset",
+    "reference_kind": "performed",
+    "dataset": "GuitarSet",
+    "annotation_file": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\annotation\\02_Jazz1-200-B_comp.jams",
+    "annotation_metadata": {
+        "curator": {
+            "name": "",
+            "email": ""
+        },
+        "annotator": {},
+        "version": 0.9,
+        "corpus": "",
+        "annotation_tools": "",
+        "annotation_rules": "Chord sheet-informed symbolic chord transcription based on the included separate string note transcriptions with the chord segmentation and root derived from sheet music.",
+        "validation": "",
+        "data_source": "Semi-automatic chord transcription with manual verification"
+    },
+    "dataset_metadata": {
+        "player": "02",
+        "style": "Jazz",
+        "performance": "comp",
+        "musical_id": "Jazz1-200-B",
+        "bpm": 200.0,
+        "beats": [
+            0.0,
+            0.3,
+            0.6,
+            0.8999999999999999,
+            1.2,
+            1.5,
+            1.7999999999999998,
+            2.1,
+            2.4,
+            2.6999999999999997,
+            3.0,
+            3.3,
+            3.5999999999999996,
+            3.9,
+            4.2,
+            4.5,
+            4.8,
+            5.1,
+            5.3999999999999995,
+            5.7,
+            6.0,
+            6.3,
+            6.6,
+            6.8999999999999995,
+            7.199999999999999,
+            7.5,
+            7.8,
+            8.1,
+            8.4,
+            8.7,
+            9.0,
+            9.299999999999999,
+            9.6,
+            9.9,
+            10.2,
+            10.5,
+            10.799999999999999,
+            11.1,
+            11.4,
+            11.7,
+            12.0,
+            12.299999999999999,
+            12.6,
+            12.9,
+            13.2,
+            13.5,
+            13.799999999999999,
+            14.1
+        ],
+        "time_signature": "4/4",
+        "key": "B:major"
+    },
+    "complete": false,
+    "reviewed": false,
+    "reviewed_duration": 9.600000000000001,
+    "reviewed_percentage": 66.66666666666667,
+    "unsupported_duration": 4.8,
+    "gap_duration": 0.0,
+    "markers": [
+        {
+            "start": 0.0,
+            "chord": "B"
+        },
+        {
+            "start": 4.8,
+            "chord": "U"
+        },
+        {
+            "start": 7.199999999999999,
+            "chord": "B"
+        },
+        {
+            "start": 9.6,
+            "chord": "U"
+        },
+        {
+            "start": 12.0,
+            "chord": "B"
+        }
+    ],
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 4.8,
+            "chord": "B",
+            "reviewed": true
+        },
+        {
+            "start": 4.8,
+            "end": 7.199999999999999,
+            "chord": "U",
+            "reviewed": false
+        },
+        {
+            "start": 7.199999999999999,
+            "end": 9.6,
+            "chord": "B",
+            "reviewed": true
+        },
+        {
+            "start": 9.6,
+            "end": 12.0,
+            "chord": "U",
+            "reviewed": false
+        },
+        {
+            "start": 12.0,
+            "end": 14.4,
+            "chord": "B",
+            "reviewed": true
+        }
+    ],
+    "chords": [
+        {
+            "start": 0.0,
+            "end": 4.8,
+            "chord": "B"
+        },
+        {
+            "start": 7.199999999999999,
+            "end": 9.6,
+            "chord": "B"
+        },
+        {
+            "start": 12.0,
+            "end": 14.4,
+            "chord": "B"
+        }
+    ],
+    "original_segments": [
+        {
+            "start": 0.0,
+            "end": 4.8,
+            "original_chord": "B:maj/1",
+            "chord": "B",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 4.8,
+            "end": 7.199999999999999,
+            "original_chord": "E:(1,5)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 7.199999999999999,
+            "end": 9.6,
+            "original_chord": "B:maj(11)/4",
+            "chord": "B",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 9.6,
+            "end": 10.799999999999999,
+            "original_chord": "F#:(1,5)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 10.799999999999999,
+            "end": 12.0,
+            "original_chord": "E:(1,5)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 12.0,
+            "end": 14.399999999999977,
+            "original_chord": "B:maj(#11)/b5",
+            "chord": "B",
+            "reviewed": true,
+            "confidence": null
+        }
+    ],
+    "detailed_segments": [
+        {
+            "start": 0.0,
+            "end": 4.8,
+            "original_chord": "B:maj/1",
+            "chord": "B",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 4.8,
+            "end": 7.199999999999999,
+            "original_chord": "E:(1,5)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 7.199999999999999,
+            "end": 9.6,
+            "original_chord": "B:maj(11)/4",
+            "chord": "B",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 9.6,
+            "end": 10.799999999999999,
+            "original_chord": "F#:(1,5)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 10.799999999999999,
+            "end": 12.0,
+            "original_chord": "E:(1,5)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 12.0,
+            "end": 14.4,
+            "original_chord": "B:maj(#11)/b5",
+            "chord": "B",
+            "reviewed": true,
+            "confidence": null
+        }
+    ]
+}

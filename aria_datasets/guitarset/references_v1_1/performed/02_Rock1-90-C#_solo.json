@@ -1,0 +1,283 @@
+{
+    "schema_version": 2,
+    "converter_version": "1.1",
+    "name": "02_Rock1-90-C#_solo",
+    "audio": "02_Rock1-90-C#_solo_mic.wav",
+    "audio_path": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\audio_mono-mic\\02_Rock1-90-C#_solo_mic.wav",
+    "audio_relative_path": "../../audio_mono-mic/02_Rock1-90-C#_solo_mic.wav",
+    "sha256": "a49c56e71e5fc71f15a7f5fc80452de627b23931074adb40f767306cc845407f",
+    "sample_rate": 44100,
+    "duration": 32.0,
+    "annotation_duration": 31.999999999999993,
+    "bpm": 90.0,
+    "time_signature": "4/4",
+    "beats": [
+        0.0,
+        0.6666666666666666,
+        1.3333333333333333,
+        2.0,
+        2.6666666666666665,
+        3.333333333333333,
+        4.0,
+        4.666666666666666,
+        5.333333333333333,
+        6.0,
+        6.666666666666666,
+        7.333333333333333,
+        8.0,
+        8.666666666666666,
+        9.333333333333332,
+        10.0,
+        10.666666666666666,
+        11.333333333333332,
+        12.0,
+        12.666666666666666,
+        13.333333333333332,
+        14.0,
+        14.666666666666666,
+        15.333333333333332,
+        16.0,
+        16.666666666666664,
+        17.333333333333332,
+        18.0,
+        18.666666666666664,
+        19.333333333333332,
+        20.0,
+        20.666666666666664,
+        21.333333333333332,
+        22.0,
+        22.666666666666664,
+        23.333333333333332,
+        24.0,
+        24.666666666666664,
+        25.333333333333332,
+        26.0,
+        26.666666666666664,
+        27.333333333333332,
+        28.0,
+        28.666666666666664,
+        29.333333333333332,
+        30.0,
+        30.666666666666664,
+        31.333333333333332
+    ],
+    "key": "C#:major",
+    "reference_type": "dataset",
+    "reference_kind": "performed",
+    "dataset": "GuitarSet",
+    "annotation_file": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\annotation\\02_Rock1-90-C#_solo.jams",
+    "annotation_metadata": {
+        "curator": {
+            "name": "",
+            "email": ""
+        },
+        "annotator": {},
+        "version": 0.9,
+        "corpus": "",
+        "annotation_tools": "",
+        "annotation_rules": "Chord sheet-informed symbolic chord transcription based on the included separate string note transcriptions with the chord segmentation and root derived from sheet music.",
+        "validation": "",
+        "data_source": "Semi-automatic chord transcription with manual verification"
+    },
+    "dataset_metadata": {
+        "player": "02",
+        "style": "Rock",
+        "performance": "solo",
+        "musical_id": "Rock1-90-C#",
+        "bpm": 90.0,
+        "beats": [
+            0.0,
+            0.6666666666666666,
+            1.3333333333333333,
+            2.0,
+            2.6666666666666665,
+            3.333333333333333,
+            4.0,
+            4.666666666666666,
+            5.333333333333333,
+            6.0,
+            6.666666666666666,
+            7.333333333333333,
+            8.0,
+            8.666666666666666,
+            9.333333333333332,
+            10.0,
+            10.666666666666666,
+            11.333333333333332,
+            12.0,
+            12.666666666666666,
+            13.333333333333332,
+            14.0,
+            14.666666666666666,
+            15.333333333333332,
+            16.0,
+            16.666666666666664,
+            17.333333333333332,
+            18.0,
+            18.666666666666664,
+            19.333333333333332,
+            20.0,
+            20.666666666666664,
+            21.333333333333332,
+            22.0,
+            22.666666666666664,
+            23.333333333333332,
+            24.0,
+            24.666666666666664,
+            25.333333333333332,
+            26.0,
+            26.666666666666664,
+            27.333333333333332,
+            28.0,
+            28.666666666666664,
+            29.333333333333332,
+            30.0,
+            30.666666666666664,
+            31.333333333333332
+        ],
+        "time_signature": "4/4",
+        "key": "C#:major"
+    },
+    "complete": false,
+    "reviewed": false,
+    "reviewed_duration": 5.333333333333336,
+    "reviewed_percentage": 16.666666666666675,
+    "unsupported_duration": 26.666666666666664,
+    "gap_duration": 0.0,
+    "markers": [
+        {
+            "start": 0.0,
+            "chord": "U"
+        },
+        {
+            "start": 26.666666666666664,
+            "chord": "C#"
+        }
+    ],
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 26.666666666666664,
+            "chord": "U",
+            "reviewed": false
+        },
+        {
+            "start": 26.666666666666664,
+            "end": 32.0,
+            "chord": "C#",
+            "reviewed": true
+        }
+    ],
+    "chords": [
+        {
+            "start": 26.666666666666664,
+            "end": 32.0,
+            "chord": "C#"
+        }
+    ],
+    "original_segments": [
+        {
+            "start": 0.0,
+            "end": 10.666666666666666,
+            "original_chord": "C#:(1,5)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 10.666666666666666,
+            "end": 16.0,
+            "original_chord": "F#:(1,5)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 16.0,
+            "end": 21.333333333333332,
+            "original_chord": "C#:(1,5)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 21.333333333333332,
+            "end": 24.0,
+            "original_chord": "G#:(1,5,b7)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 24.0,
+            "end": 26.666666666666664,
+            "original_chord": "F#:sus2/2",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 26.666666666666664,
+            "end": 31.999999999999993,
+            "original_chord": "C#:maj/1",
+            "chord": "C#",
+            "reviewed": true,
+            "confidence": null
+        }
+    ],
+    "detailed_segments": [
+        {
+            "start": 0.0,
+            "end": 10.666666666666666,
+            "original_chord": "C#:(1,5)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 10.666666666666666,
+            "end": 16.0,
+            "original_chord": "F#:(1,5)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 16.0,
+            "end": 21.333333333333332,
+            "original_chord": "C#:(1,5)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 21.333333333333332,
+            "end": 24.0,
+            "original_chord": "G#:(1,5,b7)/1",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 24.0,
+            "end": 26.666666666666664,
+            "original_chord": "F#:sus2/2",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 26.666666666666664,
+            "end": 32.0,
+            "original_chord": "C#:maj/1",
+            "chord": "C#",
+            "reviewed": true,
+            "confidence": null
+        }
+    ]
+}

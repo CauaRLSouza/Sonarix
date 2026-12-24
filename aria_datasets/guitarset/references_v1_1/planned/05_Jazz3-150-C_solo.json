@@ -1,0 +1,685 @@
+{
+    "schema_version": 2,
+    "converter_version": "1.1",
+    "name": "05_Jazz3-150-C_solo",
+    "audio": "05_Jazz3-150-C_solo_mic.wav",
+    "audio_path": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\audio_mono-mic\\05_Jazz3-150-C_solo_mic.wav",
+    "audio_relative_path": "../../audio_mono-mic/05_Jazz3-150-C_solo_mic.wav",
+    "sha256": "15f4560bd2d28f70950561880ae944d86ce290c5e647c37cbd7b824c3e291913",
+    "sample_rate": 44100,
+    "duration": 25.6,
+    "annotation_duration": 25.600000000000023,
+    "bpm": 150.0,
+    "time_signature": "4/4",
+    "beats": [
+        0.0,
+        0.4,
+        0.8,
+        1.2000000000000002,
+        1.6,
+        2.0,
+        2.4000000000000004,
+        2.8000000000000003,
+        3.2,
+        3.6,
+        4.0,
+        4.4,
+        4.800000000000001,
+        5.2,
+        5.6000000000000005,
+        6.0,
+        6.4,
+        6.800000000000001,
+        7.2,
+        7.6000000000000005,
+        8.0,
+        8.4,
+        8.8,
+        9.200000000000001,
+        9.600000000000001,
+        10.0,
+        10.4,
+        10.8,
+        11.200000000000001,
+        11.600000000000001,
+        12.0,
+        12.4,
+        12.8,
+        13.200000000000001,
+        13.600000000000001,
+        14.0,
+        14.4,
+        14.8,
+        15.200000000000001,
+        15.600000000000001,
+        16.0,
+        16.400000000000002,
+        16.8,
+        17.2,
+        17.6,
+        18.0,
+        18.400000000000002,
+        18.8,
+        19.200000000000003,
+        19.6,
+        20.0,
+        20.400000000000002,
+        20.8,
+        21.200000000000003,
+        21.6,
+        22.0,
+        22.400000000000002,
+        22.8,
+        23.200000000000003,
+        23.6,
+        24.0,
+        24.400000000000002,
+        24.8,
+        25.200000000000003
+    ],
+    "key": "C:major",
+    "reference_type": "dataset",
+    "reference_kind": "planned",
+    "dataset": "GuitarSet",
+    "annotation_file": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\annotation\\05_Jazz3-150-C_solo.jams",
+    "annotation_metadata": {
+        "curator": {
+            "name": "",
+            "email": ""
+        },
+        "annotator": {},
+        "version": "",
+        "corpus": "",
+        "annotation_tools": "",
+        "annotation_rules": "",
+        "validation": "",
+        "data_source": ""
+    },
+    "dataset_metadata": {
+        "player": "05",
+        "style": "Jazz",
+        "performance": "solo",
+        "musical_id": "Jazz3-150-C",
+        "bpm": 150.0,
+        "beats": [
+            0.0,
+            0.4,
+            0.8,
+            1.2000000000000002,
+            1.6,
+            2.0,
+            2.4000000000000004,
+            2.8000000000000003,
+            3.2,
+            3.6,
+            4.0,
+            4.4,
+            4.800000000000001,
+            5.2,
+            5.6000000000000005,
+            6.0,
+            6.4,
+            6.800000000000001,
+            7.2,
+            7.6000000000000005,
+            8.0,
+            8.4,
+            8.8,
+            9.200000000000001,
+            9.600000000000001,
+            10.0,
+            10.4,
+            10.8,
+            11.200000000000001,
+            11.600000000000001,
+            12.0,
+            12.4,
+            12.8,
+            13.200000000000001,
+            13.600000000000001,
+            14.0,
+            14.4,
+            14.8,
+            15.200000000000001,
+            15.600000000000001,
+            16.0,
+            16.400000000000002,
+            16.8,
+            17.2,
+            17.6,
+            18.0,
+            18.400000000000002,
+            18.8,
+            19.200000000000003,
+            19.6,
+            20.0,
+            20.400000000000002,
+            20.8,
+            21.200000000000003,
+            21.6,
+            22.0,
+            22.400000000000002,
+            22.8,
+            23.200000000000003,
+            23.6,
+            24.0,
+            24.400000000000002,
+            24.8,
+            25.200000000000003
+        ],
+        "time_signature": "4/4",
+        "key": "C:major"
+    },
+    "complete": true,
+    "reviewed": false,
+    "reviewed_duration": 25.6,
+    "reviewed_percentage": 100.0,
+    "unsupported_duration": 0.0,
+    "gap_duration": 0.0,
+    "markers": [
+        {
+            "start": 0.0,
+            "chord": "C"
+        },
+        {
+            "start": 1.6,
+            "chord": "G"
+        },
+        {
+            "start": 3.2,
+            "chord": "Am"
+        },
+        {
+            "start": 4.800000000000001,
+            "chord": "Em"
+        },
+        {
+            "start": 6.4,
+            "chord": "F"
+        },
+        {
+            "start": 8.0,
+            "chord": "C"
+        },
+        {
+            "start": 9.600000000000001,
+            "chord": "F"
+        },
+        {
+            "start": 11.200000000000001,
+            "chord": "G"
+        },
+        {
+            "start": 12.8,
+            "chord": "C"
+        },
+        {
+            "start": 14.4,
+            "chord": "G"
+        },
+        {
+            "start": 16.0,
+            "chord": "Am"
+        },
+        {
+            "start": 17.6,
+            "chord": "Em"
+        },
+        {
+            "start": 19.200000000000003,
+            "chord": "F"
+        },
+        {
+            "start": 20.8,
+            "chord": "C"
+        },
+        {
+            "start": 22.400000000000002,
+            "chord": "F"
+        },
+        {
+            "start": 24.0,
+            "chord": "G"
+        }
+    ],
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 1.6,
+            "chord": "C",
+            "reviewed": true
+        },
+        {
+            "start": 1.6,
+            "end": 3.2,
+            "chord": "G",
+            "reviewed": true
+        },
+        {
+            "start": 3.2,
+            "end": 4.800000000000001,
+            "chord": "Am",
+            "reviewed": true
+        },
+        {
+            "start": 4.800000000000001,
+            "end": 6.4,
+            "chord": "Em",
+            "reviewed": true
+        },
+        {
+            "start": 6.4,
+            "end": 8.0,
+            "chord": "F",
+            "reviewed": true
+        },
+        {
+            "start": 8.0,
+            "end": 9.600000000000001,
+            "chord": "C",
+            "reviewed": true
+        },
+        {
+            "start": 9.600000000000001,
+            "end": 11.200000000000001,
+            "chord": "F",
+            "reviewed": true
+        },
+        {
+            "start": 11.200000000000001,
+            "end": 12.8,
+            "chord": "G",
+            "reviewed": true
+        },
+        {
+            "start": 12.8,
+            "end": 14.4,
+            "chord": "C",
+            "reviewed": true
+        },
+        {
+            "start": 14.4,
+            "end": 16.0,
+            "chord": "G",
+            "reviewed": true
+        },
+        {
+            "start": 16.0,
+            "end": 17.6,
+            "chord": "Am",
+            "reviewed": true
+        },
+        {
+            "start": 17.6,
+            "end": 19.200000000000003,
+            "chord": "Em",
+            "reviewed": true
+        },
+        {
+            "start": 19.200000000000003,
+            "end": 20.8,
+            "chord": "F",
+            "reviewed": true
+        },
+        {
+            "start": 20.8,
+            "end": 22.400000000000002,
+            "chord": "C",
+            "reviewed": true
+        },
+        {
+            "start": 22.400000000000002,
+            "end": 24.0,
+            "chord": "F",
+            "reviewed": true
+        },
+        {
+            "start": 24.0,
+            "end": 25.6,
+            "chord": "G",
+            "reviewed": true
+        }
+    ],
+    "chords": [
+        {
+            "start": 0.0,
+            "end": 1.6,
+            "chord": "C"
+        },
+        {
+            "start": 1.6,
+            "end": 3.2,
+            "chord": "G"
+        },
+        {
+            "start": 3.2,
+            "end": 4.800000000000001,
+            "chord": "Am"
+        },
+        {
+            "start": 4.800000000000001,
+            "end": 6.4,
+            "chord": "Em"
+        },
+        {
+            "start": 6.4,
+            "end": 8.0,
+            "chord": "F"
+        },
+        {
+            "start": 8.0,
+            "end": 9.600000000000001,
+            "chord": "C"
+        },
+        {
+            "start": 9.600000000000001,
+            "end": 11.200000000000001,
+            "chord": "F"
+        },
+        {
+            "start": 11.200000000000001,
+            "end": 12.8,
+            "chord": "G"
+        },
+        {
+            "start": 12.8,
+            "end": 14.4,
+            "chord": "C"
+        },
+        {
+            "start": 14.4,
+            "end": 16.0,
+            "chord": "G"
+        },
+        {
+            "start": 16.0,
+            "end": 17.6,
+            "chord": "Am"
+        },
+        {
+            "start": 17.6,
+            "end": 19.200000000000003,
+            "chord": "Em"
+        },
+        {
+            "start": 19.200000000000003,
+            "end": 20.8,
+            "chord": "F"
+        },
+        {
+            "start": 20.8,
+            "end": 22.400000000000002,
+            "chord": "C"
+        },
+        {
+            "start": 22.400000000000002,
+            "end": 24.0,
+            "chord": "F"
+        },
+        {
+            "start": 24.0,
+            "end": 25.6,
+            "chord": "G"
+        }
+    ],
+    "original_segments": [
+        {
+            "start": 0.0,
+            "end": 1.6,
+            "original_chord": "C:maj",
+            "chord": "C",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 1.6,
+            "end": 3.2,
+            "original_chord": "G:maj",
+            "chord": "G",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 3.2,
+            "end": 4.800000000000001,
+            "original_chord": "A:min",
+            "chord": "Am",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 4.800000000000001,
+            "end": 6.4,
+            "original_chord": "E:min",
+            "chord": "Em",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 6.4,
+            "end": 8.0,
+            "original_chord": "F:maj",
+            "chord": "F",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 8.0,
+            "end": 9.600000000000001,
+            "original_chord": "C:maj",
+            "chord": "C",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 9.600000000000001,
+            "end": 11.200000000000001,
+            "original_chord": "F:maj",
+            "chord": "F",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 11.200000000000001,
+            "end": 12.8,
+            "original_chord": "G:maj",
+            "chord": "G",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 12.8,
+            "end": 14.4,
+            "original_chord": "C:maj",
+            "chord": "C",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 14.4,
+            "end": 16.0,
+            "original_chord": "G:maj",
+            "chord": "G",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 16.0,
+            "end": 17.6,
+            "original_chord": "A:min",
+            "chord": "Am",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 17.6,
+            "end": 19.200000000000003,
+            "original_chord": "E:min",
+            "chord": "Em",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 19.200000000000003,
+            "end": 20.8,
+            "original_chord": "F:maj",
+            "chord": "F",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 20.8,
+            "end": 22.400000000000002,
+            "original_chord": "C:maj",
+            "chord": "C",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 22.400000000000002,
+            "end": 24.0,
+            "original_chord": "F:maj",
+            "chord": "F",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 24.0,
+            "end": 25.6,
+            "original_chord": "G:maj",
+            "chord": "G",
+            "reviewed": true,
+            "confidence": null
+        }
+    ],
+    "detailed_segments": [
+        {
+            "start": 0.0,
+            "end": 1.6,
+            "original_chord": "C:maj",
+            "chord": "C",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 1.6,
+            "end": 3.2,
+            "original_chord": "G:maj",
+            "chord": "G",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 3.2,
+            "end": 4.800000000000001,
+            "original_chord": "A:min",
+            "chord": "Am",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 4.800000000000001,
+            "end": 6.4,
+            "original_chord": "E:min",
+            "chord": "Em",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 6.4,
+            "end": 8.0,
+            "original_chord": "F:maj",
+            "chord": "F",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 8.0,
+            "end": 9.600000000000001,
+            "original_chord": "C:maj",
+            "chord": "C",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 9.600000000000001,
+            "end": 11.200000000000001,
+            "original_chord": "F:maj",
+            "chord": "F",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 11.200000000000001,
+            "end": 12.8,
+            "original_chord": "G:maj",
+            "chord": "G",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 12.8,
+            "end": 14.4,
+            "original_chord": "C:maj",
+            "chord": "C",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 14.4,
+            "end": 16.0,
+            "original_chord": "G:maj",
+            "chord": "G",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 16.0,
+            "end": 17.6,
+            "original_chord": "A:min",
+            "chord": "Am",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 17.6,
+            "end": 19.200000000000003,
+            "original_chord": "E:min",
+            "chord": "Em",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 19.200000000000003,
+            "end": 20.8,
+            "original_chord": "F:maj",
+            "chord": "F",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 20.8,
+            "end": 22.400000000000002,
+            "original_chord": "C:maj",
+            "chord": "C",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 22.400000000000002,
+            "end": 24.0,
+            "original_chord": "F:maj",
+            "chord": "F",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 24.0,
+            "end": 25.6,
+            "original_chord": "G:maj",
+            "chord": "G",
+            "reviewed": true,
+            "confidence": null
+        }
+    ]
+}

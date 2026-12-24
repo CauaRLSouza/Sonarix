@@ -1,0 +1,282 @@
+{
+    "schema_version": 1,
+    "analyzer": {
+        "name": "ARIA",
+        "full_name": "Audio Recognition and Intelligent Analysis",
+        "version": "3.0"
+    },
+    "source": {
+        "filename": "03_bass_progression.wav",
+        "sha256": "af5f9ebdbdcfa4b884c5c64fe06ba82a121149ae427445bbc17c910f463c1d5c"
+    },
+    "duration": 20.0,
+    "bpm": 117.45,
+    "key": {
+        "name": "C major",
+        "root": 0,
+        "mode": "major",
+        "score": 0.6598
+    },
+    "tuning": -0.04,
+    "time_signature": null,
+    "beats": [
+        0.0697,
+        0.5573,
+        1.0449,
+        1.5557,
+        2.0434,
+        2.531,
+        3.0418,
+        3.5294,
+        4.0403,
+        4.5279,
+        5.0387,
+        5.5263,
+        6.0372,
+        6.5248,
+        7.0356,
+        7.5233,
+        8.0341,
+        8.5449,
+        9.0558,
+        9.5434,
+        10.0542,
+        10.5419,
+        11.0295,
+        11.5403,
+        12.0512,
+        12.5388,
+        13.0264,
+        13.5372,
+        14.0481,
+        14.5357,
+        15.0233,
+        15.5341,
+        16.045,
+        16.5558,
+        17.0434,
+        17.5543,
+        18.0419,
+        18.5527,
+        19.0404,
+        19.528,
+        19.9924
+    ],
+    "chords": [
+        {
+            "start": 0.0,
+            "end": 2.0434,
+            "chord": "C",
+            "score": 0.6644,
+            "uncertainty": 0.1119,
+            "low_confidence": false,
+            "supported": true,
+            "inversion": 0,
+            "bass_note": "C",
+            "reason": null,
+            "duration": 2.0434
+        },
+        {
+            "start": 2.0434,
+            "end": 3.9938,
+            "chord": "G",
+            "score": 0.6361,
+            "uncertainty": 0.0123,
+            "low_confidence": false,
+            "supported": true,
+            "inversion": 0,
+            "bass_note": "G",
+            "reason": null,
+            "duration": 1.9504
+        },
+        {
+            "start": 3.9938,
+            "end": 5.9443,
+            "chord": "Am",
+            "score": 0.6523,
+            "uncertainty": 0.0043,
+            "low_confidence": false,
+            "supported": false,
+            "inversion": 0,
+            "bass_note": "A",
+            "reason": null,
+            "duration": 1.9505
+        },
+        {
+            "start": 5.9443,
+            "end": 7.9877,
+            "chord": "F",
+            "score": 0.6372,
+            "uncertainty": 0.0044,
+            "low_confidence": false,
+            "supported": true,
+            "inversion": 0,
+            "bass_note": "F",
+            "reason": null,
+            "duration": 2.0434
+        },
+        {
+            "start": 7.9877,
+            "end": 10.031,
+            "chord": "Dm",
+            "score": 0.6445,
+            "uncertainty": 0.0148,
+            "low_confidence": false,
+            "supported": false,
+            "inversion": 0,
+            "bass_note": "D",
+            "reason": null,
+            "duration": 2.0433
+        },
+        {
+            "start": 10.031,
+            "end": 11.9815,
+            "chord": "Em",
+            "score": 0.656,
+            "uncertainty": 0.0,
+            "low_confidence": false,
+            "supported": false,
+            "inversion": 0,
+            "bass_note": "E",
+            "reason": null,
+            "duration": 1.9505
+        },
+        {
+            "start": 11.9815,
+            "end": 12.0744,
+            "chord": "N",
+            "score": 0.5367,
+            "uncertainty": 0.526,
+            "low_confidence": false,
+            "supported": false,
+            "inversion": null,
+            "bass_note": null,
+            "reason": "insufficient_harmonic_evidence",
+            "duration": 0.0929
+        },
+        {
+            "start": 12.0744,
+            "end": 14.0249,
+            "chord": "F",
+            "score": 0.6345,
+            "uncertainty": 0.0272,
+            "low_confidence": false,
+            "supported": true,
+            "inversion": 0,
+            "bass_note": "F",
+            "reason": null,
+            "duration": 1.9505
+        },
+        {
+            "start": 14.0249,
+            "end": 15.9753,
+            "chord": "G",
+            "score": 0.6373,
+            "uncertainty": 0.0118,
+            "low_confidence": false,
+            "supported": true,
+            "inversion": 0,
+            "bass_note": "G",
+            "reason": null,
+            "duration": 1.9504
+        },
+        {
+            "start": 15.9753,
+            "end": 20.0,
+            "chord": "C",
+            "score": 0.6664,
+            "uncertainty": 0.0815,
+            "low_confidence": false,
+            "supported": true,
+            "inversion": 0,
+            "bass_note": "C",
+            "reason": null,
+            "duration": 4.0247
+        }
+    ],
+    "statistics": [
+        {
+            "chord": "C",
+            "occurrences": 2,
+            "duration": 6.0681,
+            "percentage": 30.34
+        },
+        {
+            "chord": "F",
+            "occurrences": 2,
+            "duration": 3.9939,
+            "percentage": 19.97
+        },
+        {
+            "chord": "G",
+            "occurrences": 2,
+            "duration": 3.9008,
+            "percentage": 19.5
+        },
+        {
+            "chord": "Dm",
+            "occurrences": 1,
+            "duration": 2.0433,
+            "percentage": 10.22
+        },
+        {
+            "chord": "Am",
+            "occurrences": 1,
+            "duration": 1.9505,
+            "percentage": 9.75
+        },
+        {
+            "chord": "Em",
+            "occurrences": 1,
+            "duration": 1.9505,
+            "percentage": 9.75
+        },
+        {
+            "chord": "N",
+            "occurrences": 1,
+            "duration": 0.0929,
+            "percentage": 0.46
+        }
+    ],
+    "compatibility": {
+        "percentage": 70.14,
+        "coverage": 99.54,
+        "supported_chords": [
+            "C",
+            "F",
+            "G"
+        ],
+        "unsupported_chords": [
+            "Am",
+            "Dm",
+            "Em"
+        ],
+        "supported_duration": 13.9628,
+        "unsupported_duration": 5.9443,
+        "unknown_duration": 0.0929,
+        "silence_duration": 0.0,
+        "insufficient_evidence_duration": 0.0929,
+        "low_confidence_duration": 0.0
+    },
+    "analysis_parameters": {
+        "analysis_interval": 0.1,
+        "spectral_compression": 0.8,
+        "harmonic_weight": 0.82,
+        "bass_weight": 0.18,
+        "root_preference": 0.15,
+        "key_weight": 0.015,
+        "transition_penalty": 0.65,
+        "emission_scale": 4.0,
+        "silence_db": -48.0,
+        "harmonic_threshold": 0.48,
+        "uncertainty_margin": 0.035,
+        "chord_models": 24,
+        "decoder": "Viterbi",
+        "segmentation": "fixed_time"
+    },
+    "arrangement": {
+        "parts": [],
+        "strumming_patterns": []
+    },
+    "reviewed": false
+}

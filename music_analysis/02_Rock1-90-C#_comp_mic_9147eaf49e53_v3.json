@@ -1,0 +1,302 @@
+{
+    "schema_version": 1,
+    "analyzer": {
+        "name": "ARIA",
+        "full_name": "Audio Recognition and Intelligent Analysis",
+        "version": "3.0"
+    },
+    "source": {
+        "filename": "02_Rock1-90-C#_comp_mic.wav",
+        "sha256": "9147eaf49e538d10e877229d550b4703323680ed9e8d6978bfbbf4bd62c1e908"
+    },
+    "duration": 32.0,
+    "bpm": 89.1,
+    "key": {
+        "name": "C# major",
+        "root": 1,
+        "mode": "major",
+        "score": 0.4825
+    },
+    "tuning": 0.14,
+    "time_signature": null,
+    "beats": [
+        0.0,
+        0.6734,
+        1.3932,
+        2.0666,
+        2.7167,
+        3.3669,
+        4.0403,
+        4.6904,
+        5.3638,
+        6.0372,
+        6.7106,
+        7.3839,
+        8.0573,
+        8.7075,
+        9.3576,
+        10.031,
+        10.6812,
+        11.3546,
+        12.0512,
+        12.7245,
+        13.3747,
+        14.0249,
+        14.7215,
+        15.3716,
+        16.0682,
+        16.7184,
+        17.3917,
+        18.0651,
+        18.7153,
+        19.3654,
+        20.0388,
+        20.689,
+        21.3856,
+        22.0357,
+        22.7323,
+        23.3825,
+        24.0327,
+        24.6596,
+        25.3794,
+        26.0528,
+        26.7262,
+        27.3763,
+        28.0497,
+        28.7231,
+        29.3732,
+        30.0234,
+        30.72,
+        31.3934,
+        31.9971
+    ],
+    "chords": [
+        {
+            "start": 0.0,
+            "end": 10.5883,
+            "chord": "C#",
+            "score": 0.5744,
+            "uncertainty": 0.8033,
+            "low_confidence": true,
+            "supported": false,
+            "inversion": 2,
+            "bass_note": "G#",
+            "reason": null,
+            "duration": 10.5883
+        },
+        {
+            "start": 10.5883,
+            "end": 14.7679,
+            "chord": "F#m",
+            "score": 0.5849,
+            "uncertainty": 0.3455,
+            "low_confidence": false,
+            "supported": false,
+            "inversion": 0,
+            "bass_note": "F#",
+            "reason": null,
+            "duration": 4.1796
+        },
+        {
+            "start": 14.7679,
+            "end": 14.8608,
+            "chord": "N",
+            "score": 0.5179,
+            "uncertainty": 0.48,
+            "low_confidence": false,
+            "supported": false,
+            "inversion": null,
+            "bass_note": null,
+            "reason": "insufficient_harmonic_evidence",
+            "duration": 0.0929
+        },
+        {
+            "start": 14.8608,
+            "end": 15.0465,
+            "chord": "G#",
+            "score": 0.5429,
+            "uncertainty": 0.4673,
+            "low_confidence": false,
+            "supported": false,
+            "inversion": null,
+            "bass_note": "C#",
+            "reason": null,
+            "duration": 0.1857
+        },
+        {
+            "start": 15.0465,
+            "end": 18.2044,
+            "chord": "C#m",
+            "score": 0.5688,
+            "uncertainty": 0.7604,
+            "low_confidence": true,
+            "supported": false,
+            "inversion": 0,
+            "bass_note": "C#",
+            "reason": null,
+            "duration": 3.1579
+        },
+        {
+            "start": 18.2044,
+            "end": 18.4831,
+            "chord": "F#",
+            "score": 0.5324,
+            "uncertainty": 0.6208,
+            "low_confidence": false,
+            "supported": false,
+            "inversion": null,
+            "bass_note": "G#",
+            "reason": null,
+            "duration": 0.2787
+        },
+        {
+            "start": 18.4831,
+            "end": 21.3624,
+            "chord": "C#",
+            "score": 0.5728,
+            "uncertainty": 0.7486,
+            "low_confidence": true,
+            "supported": false,
+            "inversion": 2,
+            "bass_note": "G#",
+            "reason": null,
+            "duration": 2.8793
+        },
+        {
+            "start": 21.3624,
+            "end": 23.4057,
+            "chord": "G#m",
+            "score": 0.6008,
+            "uncertainty": 0.7018,
+            "low_confidence": true,
+            "supported": false,
+            "inversion": 0,
+            "bass_note": "G#",
+            "reason": null,
+            "duration": 2.0433
+        },
+        {
+            "start": 23.4057,
+            "end": 24.3345,
+            "chord": "C#",
+            "score": 0.6083,
+            "uncertainty": 0.1534,
+            "low_confidence": false,
+            "supported": false,
+            "inversion": 2,
+            "bass_note": "G#",
+            "reason": null,
+            "duration": 0.9288
+        },
+        {
+            "start": 24.3345,
+            "end": 25.3562,
+            "chord": "F#m",
+            "score": 0.6246,
+            "uncertainty": 0.2247,
+            "low_confidence": false,
+            "supported": false,
+            "inversion": null,
+            "bass_note": "G#",
+            "reason": null,
+            "duration": 1.0217
+        },
+        {
+            "start": 25.3562,
+            "end": 32.0,
+            "chord": "C#",
+            "score": 0.5908,
+            "uncertainty": 0.7453,
+            "low_confidence": true,
+            "supported": false,
+            "inversion": 2,
+            "bass_note": "G#",
+            "reason": null,
+            "duration": 6.6438
+        }
+    ],
+    "statistics": [
+        {
+            "chord": "C#",
+            "occurrences": 4,
+            "duration": 21.0402,
+            "percentage": 65.75
+        },
+        {
+            "chord": "F#m",
+            "occurrences": 2,
+            "duration": 5.2013,
+            "percentage": 16.25
+        },
+        {
+            "chord": "C#m",
+            "occurrences": 1,
+            "duration": 3.1579,
+            "percentage": 9.87
+        },
+        {
+            "chord": "G#m",
+            "occurrences": 1,
+            "duration": 2.0433,
+            "percentage": 6.39
+        },
+        {
+            "chord": "F#",
+            "occurrences": 1,
+            "duration": 0.2787,
+            "percentage": 0.87
+        },
+        {
+            "chord": "G#",
+            "occurrences": 1,
+            "duration": 0.1857,
+            "percentage": 0.58
+        },
+        {
+            "chord": "N",
+            "occurrences": 1,
+            "duration": 0.0929,
+            "percentage": 0.29
+        }
+    ],
+    "compatibility": {
+        "percentage": 0.0,
+        "coverage": 99.71,
+        "supported_chords": [],
+        "unsupported_chords": [
+            "C#",
+            "C#m",
+            "F#",
+            "F#m",
+            "G#",
+            "G#m"
+        ],
+        "supported_duration": 0.0,
+        "unsupported_duration": 31.9071,
+        "unknown_duration": 0.0929,
+        "silence_duration": 0.0,
+        "insufficient_evidence_duration": 0.0929,
+        "low_confidence_duration": 25.3126
+    },
+    "analysis_parameters": {
+        "analysis_interval": 0.1,
+        "spectral_compression": 0.8,
+        "harmonic_weight": 0.82,
+        "bass_weight": 0.18,
+        "root_preference": 0.15,
+        "key_weight": 0.015,
+        "transition_penalty": 0.65,
+        "emission_scale": 4.0,
+        "silence_db": -48.0,
+        "harmonic_threshold": 0.48,
+        "uncertainty_margin": 0.035,
+        "chord_models": 24,
+        "decoder": "Viterbi",
+        "segmentation": "fixed_time"
+    },
+    "arrangement": {
+        "parts": [],
+        "strumming_patterns": []
+    },
+    "reviewed": false
+}

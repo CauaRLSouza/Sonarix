@@ -1,0 +1,1136 @@
+{
+    "aria_version": "3.0",
+    "tests": 7,
+    "total_duration": 212.0,
+    "total_processing_time": 31.4241,
+    "global_metrics": {
+        "overall_accuracy": 98.05,
+        "chord_accuracy": 98.3,
+        "root_accuracy": 98.3,
+        "silence_accuracy": 96.76,
+        "false_rejection_rate": 0.92,
+        "false_detection_rate": 3.24
+    },
+    "global_totals": {
+        "duration": 212.0,
+        "correct": 207.87359999999998,
+        "harmonic_duration": 178.0,
+        "harmonic_correct": 174.9738,
+        "root_correct": 174.9738,
+        "silence_duration": 34.0,
+        "silence_correct": 32.899799999999985,
+        "false_rejection": 1.6383999999999914,
+        "false_detection": 1.100200000000016
+    },
+    "class_metrics": [
+        {
+            "chord": "C",
+            "expected_duration": 30.0,
+            "predicted_duration": 29.5049,
+            "correct_duration": 29.0962,
+            "precision": 98.61,
+            "recall": 96.99
+        },
+        {
+            "chord": "Cm",
+            "expected_duration": 2.0,
+            "predicted_duration": 2.0433,
+            "correct_duration": 2.0,
+            "precision": 97.88,
+            "recall": 100.0
+        },
+        {
+            "chord": "C#",
+            "expected_duration": 2.0,
+            "predicted_duration": 2.0434,
+            "correct_duration": 1.9877,
+            "precision": 97.27,
+            "recall": 99.39
+        },
+        {
+            "chord": "C#m",
+            "expected_duration": 2.0,
+            "predicted_duration": 2.0434,
+            "correct_duration": 1.9907,
+            "precision": 97.42,
+            "recall": 99.54
+        },
+        {
+            "chord": "D",
+            "expected_duration": 14.0,
+            "predicted_duration": 13.8388,
+            "correct_duration": 13.7829,
+            "precision": 99.6,
+            "recall": 98.45
+        },
+        {
+            "chord": "Dm",
+            "expected_duration": 10.0,
+            "predicted_duration": 10.2165,
+            "correct_duration": 9.997,
+            "precision": 97.85,
+            "recall": 99.97
+        },
+        {
+            "chord": "D#",
+            "expected_duration": 2.0,
+            "predicted_duration": 1.9505,
+            "correct_duration": 1.9505,
+            "precision": 100.0,
+            "recall": 97.53
+        },
+        {
+            "chord": "D#m",
+            "expected_duration": 2.0,
+            "predicted_duration": 2.0434,
+            "correct_duration": 2.0,
+            "precision": 97.88,
+            "recall": 100.0
+        },
+        {
+            "chord": "E",
+            "expected_duration": 2.0,
+            "predicted_duration": 2.0433,
+            "correct_duration": 2.0,
+            "precision": 97.88,
+            "recall": 100.0
+        },
+        {
+            "chord": "Em",
+            "expected_duration": 14.0,
+            "predicted_duration": 13.8393,
+            "correct_duration": 13.6905,
+            "precision": 98.92,
+            "recall": 97.79
+        },
+        {
+            "chord": "F",
+            "expected_duration": 20.0,
+            "predicted_duration": 20.0623,
+            "correct_duration": 19.6594,
+            "precision": 97.99,
+            "recall": 98.3
+        },
+        {
+            "chord": "Fm",
+            "expected_duration": 2.0,
+            "predicted_duration": 2.0434,
+            "correct_duration": 2.0,
+            "precision": 97.88,
+            "recall": 100.0
+        },
+        {
+            "chord": "F#",
+            "expected_duration": 2.0,
+            "predicted_duration": 1.9504,
+            "correct_duration": 1.9504,
+            "precision": 100.0,
+            "recall": 97.52
+        },
+        {
+            "chord": "F#m",
+            "expected_duration": 6.0,
+            "predicted_duration": 6.0372,
+            "correct_duration": 5.9408,
+            "precision": 98.4,
+            "recall": 99.01
+        },
+        {
+            "chord": "G",
+            "expected_duration": 28.0,
+            "predicted_duration": 27.6776,
+            "correct_duration": 27.4515,
+            "precision": 99.18,
+            "recall": 98.04
+        },
+        {
+            "chord": "Gm",
+            "expected_duration": 2.0,
+            "predicted_duration": 2.0434,
+            "correct_duration": 1.9972,
+            "precision": 97.74,
+            "recall": 99.86
+        },
+        {
+            "chord": "G#",
+            "expected_duration": 2.0,
+            "predicted_duration": 2.0433,
+            "correct_duration": 1.9811,
+            "precision": 96.96,
+            "recall": 99.05
+        },
+        {
+            "chord": "G#m",
+            "expected_duration": 2.0,
+            "predicted_duration": 2.0434,
+            "correct_duration": 2.0,
+            "precision": 97.88,
+            "recall": 100.0
+        },
+        {
+            "chord": "A",
+            "expected_duration": 10.0,
+            "predicted_duration": 10.1238,
+            "correct_duration": 9.9194,
+            "precision": 97.98,
+            "recall": 99.19
+        },
+        {
+            "chord": "Am",
+            "expected_duration": 12.0,
+            "predicted_duration": 11.7959,
+            "correct_duration": 11.7122,
+            "precision": 99.29,
+            "recall": 97.6
+        },
+        {
+            "chord": "A#",
+            "expected_duration": 2.0,
+            "predicted_duration": 2.0433,
+            "correct_duration": 1.9996,
+            "precision": 97.86,
+            "recall": 99.98
+        },
+        {
+            "chord": "A#m",
+            "expected_duration": 2.0,
+            "predicted_duration": 2.0434,
+            "correct_duration": 2.0,
+            "precision": 97.88,
+            "recall": 100.0
+        },
+        {
+            "chord": "B",
+            "expected_duration": 2.0,
+            "predicted_duration": 2.0433,
+            "correct_duration": 1.988,
+            "precision": 97.29,
+            "recall": 99.4
+        },
+        {
+            "chord": "Bm",
+            "expected_duration": 6.0,
+            "predicted_duration": 5.9443,
+            "correct_duration": 5.8787,
+            "precision": 98.9,
+            "recall": 97.98
+        },
+        {
+            "chord": "N",
+            "expected_duration": 34.0,
+            "predicted_duration": 34.5382,
+            "correct_duration": 32.8998,
+            "precision": 95.26,
+            "recall": 96.76
+        }
+    ],
+    "results": [
+        {
+            "test": "01_isolated_chords",
+            "aria_version": "3.0",
+            "duration": 72.0,
+            "processing_time": 17.911,
+            "expected_bpm": 120,
+            "predicted_bpm": 56.17,
+            "bpm_error": 63.83,
+            "octave_adjusted_bpm_error": 7.66,
+            "metrics": {
+                "overall_accuracy": 98.3,
+                "chord_accuracy": 99.42,
+                "root_accuracy": 99.42,
+                "silence_accuracy": 96.06,
+                "false_rejection_rate": 0.58,
+                "false_detection_rate": 3.94
+            },
+            "totals": {
+                "duration": 72.0,
+                "correct": 70.7786,
+                "harmonic_duration": 48.0,
+                "harmonic_correct": 47.72380000000001,
+                "root_correct": 47.72380000000001,
+                "silence_duration": 24.0,
+                "silence_correct": 23.054799999999986,
+                "false_rejection": 0.2761999999999887,
+                "false_detection": 0.945200000000014
+            },
+            "transitions": {
+                "expected": 47,
+                "detected": 47,
+                "matched": 47,
+                "false_transitions": 0,
+                "missed_transitions": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "mean_error_ms": 25.99,
+                "tolerance_ms": 250.0
+            },
+            "beats": {
+                "expected": 144,
+                "detected": 72,
+                "matched": 72,
+                "precision": 100.0,
+                "recall": 50.0,
+                "f1": 66.67,
+                "mean_error_ms": 15.66
+            },
+            "class_metrics": [
+                {
+                    "chord": "C",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0434,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "Cm",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "C#",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0434,
+                    "correct_duration": 1.9877,
+                    "precision": 97.27,
+                    "recall": 99.39
+                },
+                {
+                    "chord": "C#m",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0434,
+                    "correct_duration": 1.9907,
+                    "precision": 97.42,
+                    "recall": 99.54
+                },
+                {
+                    "chord": "D",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0434,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "Dm",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 1.997,
+                    "precision": 97.73,
+                    "recall": 99.85
+                },
+                {
+                    "chord": "D#",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9505,
+                    "correct_duration": 1.9505,
+                    "precision": 100.0,
+                    "recall": 97.53
+                },
+                {
+                    "chord": "D#m",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0434,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "E",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "Em",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9505,
+                    "correct_duration": 1.9505,
+                    "precision": 100.0,
+                    "recall": 97.53
+                },
+                {
+                    "chord": "F",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 1.9998,
+                    "precision": 97.87,
+                    "recall": 99.99
+                },
+                {
+                    "chord": "Fm",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0434,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "F#",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9504,
+                    "correct_duration": 1.9504,
+                    "precision": 100.0,
+                    "recall": 97.52
+                },
+                {
+                    "chord": "F#m",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0434,
+                    "correct_duration": 1.9905,
+                    "precision": 97.41,
+                    "recall": 99.52
+                },
+                {
+                    "chord": "G",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "Gm",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0434,
+                    "correct_duration": 1.9972,
+                    "precision": 97.74,
+                    "recall": 99.86
+                },
+                {
+                    "chord": "G#",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 1.9811,
+                    "precision": 96.96,
+                    "recall": 99.05
+                },
+                {
+                    "chord": "G#m",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0434,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "A",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "Am",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9505,
+                    "correct_duration": 1.9505,
+                    "precision": 100.0,
+                    "recall": 97.53
+                },
+                {
+                    "chord": "A#",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 1.9996,
+                    "precision": 97.86,
+                    "recall": 99.98
+                },
+                {
+                    "chord": "A#m",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0434,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "B",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 1.988,
+                    "precision": 97.29,
+                    "recall": 99.4
+                },
+                {
+                    "chord": "Bm",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0434,
+                    "correct_duration": 1.9903,
+                    "precision": 97.4,
+                    "recall": 99.52
+                },
+                {
+                    "chord": "N",
+                    "expected_duration": 24.0,
+                    "predicted_duration": 23.331,
+                    "correct_duration": 23.0548,
+                    "precision": 98.82,
+                    "recall": 96.06
+                }
+            ],
+            "prediction_file": "C:\\Users\\cauan\\Documents\\Sonarix\\music_analysis\\01_isolated_chords_bd9100d7c59a_v3.json"
+        },
+        {
+            "test": "02_basic_progression",
+            "aria_version": "3.0",
+            "duration": 20.0,
+            "processing_time": 1.6634,
+            "expected_bpm": 120,
+            "predicted_bpm": 30.05,
+            "bpm_error": 89.95,
+            "octave_adjusted_bpm_error": 59.9,
+            "metrics": {
+                "overall_accuracy": 94.58,
+                "chord_accuracy": 94.58,
+                "root_accuracy": 94.58,
+                "silence_accuracy": null,
+                "false_rejection_rate": 4.33,
+                "false_detection_rate": null
+            },
+            "totals": {
+                "duration": 20.0,
+                "correct": 18.9165,
+                "harmonic_duration": 20.0,
+                "harmonic_correct": 18.9165,
+                "root_correct": 18.9165,
+                "silence_duration": 0.0,
+                "silence_correct": 0.0,
+                "false_rejection": 0.8668000000000013,
+                "false_detection": 0.0
+            },
+            "transitions": {
+                "expected": 8,
+                "detected": 9,
+                "matched": 8,
+                "false_transitions": 1,
+                "missed_transitions": 0,
+                "precision": 88.89,
+                "recall": 100.0,
+                "f1": 94.12,
+                "mean_error_ms": 27.09,
+                "tolerance_ms": 250.0
+            },
+            "beats": {
+                "expected": 40,
+                "detected": 11,
+                "matched": 10,
+                "precision": 90.91,
+                "recall": 25.0,
+                "f1": 39.22,
+                "mean_error_ms": 19.55
+            },
+            "class_metrics": [
+                {
+                    "chord": "C",
+                    "expected_duration": 6.0,
+                    "predicted_duration": 5.2013,
+                    "correct_duration": 5.1332,
+                    "precision": 98.69,
+                    "recall": 85.55
+                },
+                {
+                    "chord": "Dm",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "Em",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9505,
+                    "correct_duration": 1.9505,
+                    "precision": 100.0,
+                    "recall": 97.52
+                },
+                {
+                    "chord": "F",
+                    "expected_duration": 4.0,
+                    "predicted_duration": 4.0868,
+                    "correct_duration": 3.9877,
+                    "precision": 97.58,
+                    "recall": 99.69
+                },
+                {
+                    "chord": "G",
+                    "expected_duration": 4.0,
+                    "predicted_duration": 3.9008,
+                    "correct_duration": 3.9008,
+                    "precision": 100.0,
+                    "recall": 97.52
+                },
+                {
+                    "chord": "Am",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9505,
+                    "correct_duration": 1.9443,
+                    "precision": 99.68,
+                    "recall": 97.22
+                },
+                {
+                    "chord": "N",
+                    "expected_duration": 0.0,
+                    "predicted_duration": 0.8668,
+                    "correct_duration": 0.0,
+                    "precision": 0.0,
+                    "recall": null
+                }
+            ],
+            "prediction_file": "C:\\Users\\cauan\\Documents\\Sonarix\\music_analysis\\02_basic_progression_62b7a9b40e96_v3.json"
+        },
+        {
+            "test": "03_bass_progression",
+            "aria_version": "3.0",
+            "duration": 20.0,
+            "processing_time": 1.7475,
+            "expected_bpm": 120,
+            "predicted_bpm": 117.45,
+            "bpm_error": 2.55,
+            "octave_adjusted_bpm_error": 2.55,
+            "metrics": {
+                "overall_accuracy": 98.54,
+                "chord_accuracy": 98.54,
+                "root_accuracy": 98.54,
+                "silence_accuracy": null,
+                "false_rejection_rate": 0.46,
+                "false_detection_rate": null
+            },
+            "totals": {
+                "duration": 20.0,
+                "correct": 19.7089,
+                "harmonic_duration": 20.0,
+                "harmonic_correct": 19.7089,
+                "root_correct": 19.7089,
+                "silence_duration": 0.0,
+                "silence_correct": 0.0,
+                "false_rejection": 0.0929000000000002,
+                "false_detection": 0.0
+            },
+            "transitions": {
+                "expected": 8,
+                "detected": 9,
+                "matched": 7,
+                "false_transitions": 2,
+                "missed_transitions": 1,
+                "precision": 77.78,
+                "recall": 87.5,
+                "f1": 82.35,
+                "mean_error_ms": 28.31,
+                "tolerance_ms": 250.0
+            },
+            "beats": {
+                "expected": 40,
+                "detected": 41,
+                "matched": 40,
+                "precision": 97.56,
+                "recall": 100.0,
+                "f1": 98.76,
+                "mean_error_ms": 40.69
+            },
+            "class_metrics": [
+                {
+                    "chord": "C",
+                    "expected_duration": 6.0,
+                    "predicted_duration": 6.0681,
+                    "correct_duration": 6.0,
+                    "precision": 98.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "Dm",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "Em",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9505,
+                    "correct_duration": 1.9505,
+                    "precision": 100.0,
+                    "recall": 97.52
+                },
+                {
+                    "chord": "F",
+                    "expected_duration": 4.0,
+                    "predicted_duration": 3.9939,
+                    "correct_duration": 3.9133,
+                    "precision": 97.98,
+                    "recall": 97.83
+                },
+                {
+                    "chord": "G",
+                    "expected_duration": 4.0,
+                    "predicted_duration": 3.9008,
+                    "correct_duration": 3.9008,
+                    "precision": 100.0,
+                    "recall": 97.52
+                },
+                {
+                    "chord": "Am",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9505,
+                    "correct_duration": 1.9443,
+                    "precision": 99.68,
+                    "recall": 97.22
+                },
+                {
+                    "chord": "N",
+                    "expected_duration": 0.0,
+                    "predicted_duration": 0.0929,
+                    "correct_duration": 0.0,
+                    "precision": 0.0,
+                    "recall": null
+                }
+            ],
+            "prediction_file": "C:\\Users\\cauan\\Documents\\Sonarix\\music_analysis\\03_bass_progression_af5f9ebdbdcf_v3.json"
+        },
+        {
+            "test": "04_chord_inversions",
+            "aria_version": "3.0",
+            "duration": 20.0,
+            "processing_time": 2.4627,
+            "expected_bpm": 120,
+            "predicted_bpm": 117.45,
+            "bpm_error": 2.55,
+            "octave_adjusted_bpm_error": 2.55,
+            "metrics": {
+                "overall_accuracy": 98.33,
+                "chord_accuracy": 98.33,
+                "root_accuracy": 98.33,
+                "silence_accuracy": null,
+                "false_rejection_rate": 0.0,
+                "false_detection_rate": null
+            },
+            "totals": {
+                "duration": 20.0,
+                "correct": 19.665499999999998,
+                "harmonic_duration": 20.0,
+                "harmonic_correct": 19.665499999999998,
+                "root_correct": 19.665499999999998,
+                "silence_duration": 0.0,
+                "silence_correct": 0.0,
+                "false_rejection": 0.0,
+                "false_detection": 0.0
+            },
+            "transitions": {
+                "expected": 8,
+                "detected": 8,
+                "matched": 8,
+                "false_transitions": 0,
+                "missed_transitions": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "mean_error_ms": 41.81,
+                "tolerance_ms": 250.0
+            },
+            "beats": {
+                "expected": 40,
+                "detected": 41,
+                "matched": 40,
+                "precision": 97.56,
+                "recall": 100.0,
+                "f1": 98.76,
+                "mean_error_ms": 31.4
+            },
+            "class_metrics": [
+                {
+                    "chord": "D",
+                    "expected_duration": 6.0,
+                    "predicted_duration": 5.8823,
+                    "correct_duration": 5.8823,
+                    "precision": 100.0,
+                    "recall": 98.04
+                },
+                {
+                    "chord": "Em",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9505,
+                    "correct_duration": 1.9195,
+                    "precision": 98.41,
+                    "recall": 95.97
+                },
+                {
+                    "chord": "F#m",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9505,
+                    "correct_duration": 1.9505,
+                    "precision": 100.0,
+                    "recall": 97.52
+                },
+                {
+                    "chord": "G",
+                    "expected_duration": 4.0,
+                    "predicted_duration": 4.1796,
+                    "correct_duration": 4.0,
+                    "precision": 95.7,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "A",
+                    "expected_duration": 4.0,
+                    "predicted_duration": 4.0866,
+                    "correct_duration": 3.9689,
+                    "precision": 97.12,
+                    "recall": 99.22
+                },
+                {
+                    "chord": "Bm",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9505,
+                    "correct_duration": 1.9443,
+                    "precision": 99.68,
+                    "recall": 97.22
+                }
+            ],
+            "prediction_file": "C:\\Users\\cauan\\Documents\\Sonarix\\music_analysis\\04_chord_inversions_8882d9750b28_v3.json"
+        },
+        {
+            "test": "05_melodic_interference",
+            "aria_version": "3.0",
+            "duration": 20.0,
+            "processing_time": 2.46,
+            "expected_bpm": 120,
+            "predicted_bpm": 117.45,
+            "bpm_error": 2.55,
+            "octave_adjusted_bpm_error": 2.55,
+            "metrics": {
+                "overall_accuracy": 98.64,
+                "chord_accuracy": 98.64,
+                "root_accuracy": 98.64,
+                "silence_accuracy": null,
+                "false_rejection_rate": 0.0,
+                "false_detection_rate": null
+            },
+            "totals": {
+                "duration": 20.0,
+                "correct": 19.7274,
+                "harmonic_duration": 20.0,
+                "harmonic_correct": 19.7274,
+                "root_correct": 19.7274,
+                "silence_duration": 0.0,
+                "silence_correct": 0.0,
+                "false_rejection": 0.0,
+                "false_detection": 0.0
+            },
+            "transitions": {
+                "expected": 8,
+                "detected": 8,
+                "matched": 8,
+                "false_transitions": 0,
+                "missed_transitions": 0,
+                "precision": 100.0,
+                "recall": 100.0,
+                "f1": 100.0,
+                "mean_error_ms": 34.08,
+                "tolerance_ms": 250.0
+            },
+            "beats": {
+                "expected": 40,
+                "detected": 41,
+                "matched": 40,
+                "precision": 97.56,
+                "recall": 100.0,
+                "f1": 98.76,
+                "mean_error_ms": 26.18
+            },
+            "class_metrics": [
+                {
+                    "chord": "C",
+                    "expected_duration": 6.0,
+                    "predicted_duration": 6.0681,
+                    "correct_duration": 6.0,
+                    "precision": 98.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "Dm",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "Em",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0434,
+                    "correct_duration": 1.969,
+                    "precision": 96.36,
+                    "recall": 98.45
+                },
+                {
+                    "chord": "F",
+                    "expected_duration": 4.0,
+                    "predicted_duration": 3.9939,
+                    "correct_duration": 3.9133,
+                    "precision": 97.98,
+                    "recall": 97.83
+                },
+                {
+                    "chord": "G",
+                    "expected_duration": 4.0,
+                    "predicted_duration": 3.9008,
+                    "correct_duration": 3.9008,
+                    "precision": 100.0,
+                    "recall": 97.52
+                },
+                {
+                    "chord": "Am",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9505,
+                    "correct_duration": 1.9443,
+                    "precision": 99.68,
+                    "recall": 97.22
+                }
+            ],
+            "prediction_file": "C:\\Users\\cauan\\Documents\\Sonarix\\music_analysis\\05_melodic_interference_1f2359fbf754_v3.json"
+        },
+        {
+            "test": "06_full_arrangement",
+            "aria_version": "3.0",
+            "duration": 40.0,
+            "processing_time": 3.4858,
+            "expected_bpm": 120,
+            "predicted_bpm": 117.45,
+            "bpm_error": 2.55,
+            "octave_adjusted_bpm_error": 2.55,
+            "metrics": {
+                "overall_accuracy": 98.62,
+                "chord_accuracy": 98.62,
+                "root_accuracy": 98.62,
+                "silence_accuracy": null,
+                "false_rejection_rate": 0.46,
+                "false_detection_rate": null
+            },
+            "totals": {
+                "duration": 40.0,
+                "correct": 39.4485,
+                "harmonic_duration": 40.0,
+                "harmonic_correct": 39.4485,
+                "root_correct": 39.4485,
+                "silence_duration": 0.0,
+                "silence_correct": 0.0,
+                "false_rejection": 0.18570000000000064,
+                "false_detection": 0.0
+            },
+            "transitions": {
+                "expected": 17,
+                "detected": 19,
+                "matched": 15,
+                "false_transitions": 4,
+                "missed_transitions": 2,
+                "precision": 78.95,
+                "recall": 88.24,
+                "f1": 83.34,
+                "mean_error_ms": 24.39,
+                "tolerance_ms": 250.0
+            },
+            "beats": {
+                "expected": 80,
+                "detected": 81,
+                "matched": 80,
+                "precision": 98.77,
+                "recall": 100.0,
+                "f1": 99.38,
+                "mean_error_ms": 24.11
+            },
+            "class_metrics": [
+                {
+                    "chord": "C",
+                    "expected_duration": 6.0,
+                    "predicted_duration": 6.0373,
+                    "correct_duration": 5.9692,
+                    "precision": 98.87,
+                    "recall": 99.49
+                },
+                {
+                    "chord": "D",
+                    "expected_duration": 6.0,
+                    "predicted_duration": 5.9131,
+                    "correct_duration": 5.9006,
+                    "precision": 99.79,
+                    "recall": 98.34
+                },
+                {
+                    "chord": "Dm",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 2.0,
+                    "precision": 97.88,
+                    "recall": 100.0
+                },
+                {
+                    "chord": "Em",
+                    "expected_duration": 4.0,
+                    "predicted_duration": 3.9939,
+                    "correct_duration": 3.9505,
+                    "precision": 98.91,
+                    "recall": 98.76
+                },
+                {
+                    "chord": "F",
+                    "expected_duration": 4.0,
+                    "predicted_duration": 4.0868,
+                    "correct_duration": 3.9877,
+                    "precision": 97.58,
+                    "recall": 99.69
+                },
+                {
+                    "chord": "F#m",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0433,
+                    "correct_duration": 1.9998,
+                    "precision": 97.87,
+                    "recall": 99.99
+                },
+                {
+                    "chord": "G",
+                    "expected_duration": 8.0,
+                    "predicted_duration": 7.8018,
+                    "correct_duration": 7.8018,
+                    "precision": 100.0,
+                    "recall": 97.52
+                },
+                {
+                    "chord": "A",
+                    "expected_duration": 4.0,
+                    "predicted_duration": 3.9939,
+                    "correct_duration": 3.9505,
+                    "precision": 98.91,
+                    "recall": 98.76
+                },
+                {
+                    "chord": "Am",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9505,
+                    "correct_duration": 1.9443,
+                    "precision": 99.68,
+                    "recall": 97.22
+                },
+                {
+                    "chord": "Bm",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9504,
+                    "correct_duration": 1.9441,
+                    "precision": 99.68,
+                    "recall": 97.2
+                },
+                {
+                    "chord": "N",
+                    "expected_duration": 0.0,
+                    "predicted_duration": 0.1857,
+                    "correct_duration": 0.0,
+                    "precision": 0.0,
+                    "recall": null
+                }
+            ],
+            "prediction_file": "C:\\Users\\cauan\\Documents\\Sonarix\\music_analysis\\06_full_arrangement_227161c8e8e0_v3.json"
+        },
+        {
+            "test": "07_silence_detection",
+            "aria_version": "3.0",
+            "duration": 20.0,
+            "processing_time": 1.6937,
+            "expected_bpm": 120,
+            "predicted_bpm": 117.45,
+            "bpm_error": 2.55,
+            "octave_adjusted_bpm_error": 2.55,
+            "metrics": {
+                "overall_accuracy": 98.14,
+                "chord_accuracy": 97.83,
+                "root_accuracy": 97.83,
+                "silence_accuracy": 98.45,
+                "false_rejection_rate": 2.17,
+                "false_detection_rate": 1.55
+            },
+            "totals": {
+                "duration": 20.0,
+                "correct": 19.628199999999996,
+                "harmonic_duration": 10.0,
+                "harmonic_correct": 9.783199999999999,
+                "root_correct": 9.783199999999999,
+                "silence_duration": 10.0,
+                "silence_correct": 9.844999999999999,
+                "false_rejection": 0.21680000000000055,
+                "false_detection": 0.15500000000000203
+            },
+            "transitions": {
+                "expected": 9,
+                "detected": 10,
+                "matched": 8,
+                "false_transitions": 2,
+                "missed_transitions": 1,
+                "precision": 80.0,
+                "recall": 88.89,
+                "f1": 84.21,
+                "mean_error_ms": 23.25,
+                "tolerance_ms": 250.0
+            },
+            "beats": {
+                "expected": 40,
+                "detected": 35,
+                "matched": 35,
+                "precision": 100.0,
+                "recall": 87.5,
+                "f1": 93.33,
+                "mean_error_ms": 33.23
+            },
+            "class_metrics": [
+                {
+                    "chord": "C",
+                    "expected_duration": 4.0,
+                    "predicted_duration": 4.0867,
+                    "correct_duration": 3.9938,
+                    "precision": 97.73,
+                    "recall": 99.84
+                },
+                {
+                    "chord": "F",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.8576,
+                    "correct_duration": 1.8576,
+                    "precision": 100.0,
+                    "recall": 92.88
+                },
+                {
+                    "chord": "G",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 1.9505,
+                    "correct_duration": 1.9473,
+                    "precision": 99.84,
+                    "recall": 97.37
+                },
+                {
+                    "chord": "Am",
+                    "expected_duration": 2.0,
+                    "predicted_duration": 2.0434,
+                    "correct_duration": 1.9845,
+                    "precision": 97.12,
+                    "recall": 99.22
+                },
+                {
+                    "chord": "N",
+                    "expected_duration": 10.0,
+                    "predicted_duration": 10.0618,
+                    "correct_duration": 9.845,
+                    "precision": 97.85,
+                    "recall": 98.45
+                }
+            ],
+            "prediction_file": "C:\\Users\\cauan\\Documents\\Sonarix\\music_analysis\\07_silence_detection_def1c9078625_v3.json"
+        }
+    ]
+}

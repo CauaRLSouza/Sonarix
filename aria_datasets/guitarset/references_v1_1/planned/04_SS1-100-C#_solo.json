@@ -1,0 +1,343 @@
+{
+    "schema_version": 2,
+    "converter_version": "1.1",
+    "name": "04_SS1-100-C#_solo",
+    "audio": "04_SS1-100-C#_solo_mic.wav",
+    "audio_path": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\audio_mono-mic\\04_SS1-100-C#_solo_mic.wav",
+    "audio_relative_path": "../../audio_mono-mic/04_SS1-100-C#_solo_mic.wav",
+    "sha256": "753a0b4d27b68ed362a1c509bb14300dd23f2c5bf2a8513c76c28006aa408543",
+    "sample_rate": 44100,
+    "duration": 28.8,
+    "annotation_duration": 28.80000000000001,
+    "bpm": 100.0,
+    "time_signature": "4/4",
+    "beats": [
+        0.0,
+        0.6,
+        1.2,
+        1.7999999999999998,
+        2.4,
+        3.0,
+        3.5999999999999996,
+        4.2,
+        4.8,
+        5.3999999999999995,
+        6.0,
+        6.6,
+        7.199999999999999,
+        7.8,
+        8.4,
+        9.0,
+        9.6,
+        10.2,
+        10.799999999999999,
+        11.4,
+        12.0,
+        12.6,
+        13.2,
+        13.799999999999999,
+        14.399999999999999,
+        15.0,
+        15.6,
+        16.2,
+        16.8,
+        17.4,
+        18.0,
+        18.599999999999998,
+        19.2,
+        19.8,
+        20.4,
+        21.0,
+        21.599999999999998,
+        22.2,
+        22.8,
+        23.4,
+        24.0,
+        24.599999999999998,
+        25.2,
+        25.8,
+        26.4,
+        27.0,
+        27.599999999999998,
+        28.2
+    ],
+    "key": "C#:major",
+    "reference_type": "dataset",
+    "reference_kind": "planned",
+    "dataset": "GuitarSet",
+    "annotation_file": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\annotation\\04_SS1-100-C#_solo.jams",
+    "annotation_metadata": {
+        "curator": {
+            "name": "",
+            "email": ""
+        },
+        "annotator": {},
+        "version": "",
+        "corpus": "",
+        "annotation_tools": "",
+        "annotation_rules": "",
+        "validation": "",
+        "data_source": ""
+    },
+    "dataset_metadata": {
+        "player": "04",
+        "style": "Singer-Songwriter",
+        "performance": "solo",
+        "musical_id": "SS1-100-C#",
+        "bpm": 100.0,
+        "beats": [
+            0.0,
+            0.6,
+            1.2,
+            1.7999999999999998,
+            2.4,
+            3.0,
+            3.5999999999999996,
+            4.2,
+            4.8,
+            5.3999999999999995,
+            6.0,
+            6.6,
+            7.199999999999999,
+            7.8,
+            8.4,
+            9.0,
+            9.6,
+            10.2,
+            10.799999999999999,
+            11.4,
+            12.0,
+            12.6,
+            13.2,
+            13.799999999999999,
+            14.399999999999999,
+            15.0,
+            15.6,
+            16.2,
+            16.8,
+            17.4,
+            18.0,
+            18.599999999999998,
+            19.2,
+            19.8,
+            20.4,
+            21.0,
+            21.599999999999998,
+            22.2,
+            22.8,
+            23.4,
+            24.0,
+            24.599999999999998,
+            25.2,
+            25.8,
+            26.4,
+            27.0,
+            27.599999999999998,
+            28.2
+        ],
+        "time_signature": "4/4",
+        "key": "C#:major"
+    },
+    "complete": true,
+    "reviewed": false,
+    "reviewed_duration": 28.8,
+    "reviewed_percentage": 100.0,
+    "unsupported_duration": 0.0,
+    "gap_duration": 0.0,
+    "markers": [
+        {
+            "start": 0.0,
+            "chord": "C#"
+        },
+        {
+            "start": 9.6,
+            "chord": "F#"
+        },
+        {
+            "start": 14.399999999999999,
+            "chord": "C#"
+        },
+        {
+            "start": 19.2,
+            "chord": "G#"
+        },
+        {
+            "start": 21.599999999999998,
+            "chord": "F#"
+        },
+        {
+            "start": 24.0,
+            "chord": "C#"
+        }
+    ],
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 9.6,
+            "chord": "C#",
+            "reviewed": true
+        },
+        {
+            "start": 9.6,
+            "end": 14.399999999999999,
+            "chord": "F#",
+            "reviewed": true
+        },
+        {
+            "start": 14.399999999999999,
+            "end": 19.2,
+            "chord": "C#",
+            "reviewed": true
+        },
+        {
+            "start": 19.2,
+            "end": 21.599999999999998,
+            "chord": "G#",
+            "reviewed": true
+        },
+        {
+            "start": 21.599999999999998,
+            "end": 24.0,
+            "chord": "F#",
+            "reviewed": true
+        },
+        {
+            "start": 24.0,
+            "end": 28.8,
+            "chord": "C#",
+            "reviewed": true
+        }
+    ],
+    "chords": [
+        {
+            "start": 0.0,
+            "end": 9.6,
+            "chord": "C#"
+        },
+        {
+            "start": 9.6,
+            "end": 14.399999999999999,
+            "chord": "F#"
+        },
+        {
+            "start": 14.399999999999999,
+            "end": 19.2,
+            "chord": "C#"
+        },
+        {
+            "start": 19.2,
+            "end": 21.599999999999998,
+            "chord": "G#"
+        },
+        {
+            "start": 21.599999999999998,
+            "end": 24.0,
+            "chord": "F#"
+        },
+        {
+            "start": 24.0,
+            "end": 28.8,
+            "chord": "C#"
+        }
+    ],
+    "original_segments": [
+        {
+            "start": 0.0,
+            "end": 9.6,
+            "original_chord": "C#:maj",
+            "chord": "C#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 9.6,
+            "end": 14.399999999999999,
+            "original_chord": "F#:maj",
+            "chord": "F#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 14.399999999999999,
+            "end": 19.2,
+            "original_chord": "C#:maj",
+            "chord": "C#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 19.2,
+            "end": 21.599999999999998,
+            "original_chord": "G#:maj",
+            "chord": "G#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 21.599999999999998,
+            "end": 24.0,
+            "original_chord": "F#:maj",
+            "chord": "F#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 24.0,
+            "end": 28.8,
+            "original_chord": "C#:maj",
+            "chord": "C#",
+            "reviewed": true,
+            "confidence": null
+        }
+    ],
+    "detailed_segments": [
+        {
+            "start": 0.0,
+            "end": 9.6,
+            "original_chord": "C#:maj",
+            "chord": "C#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 9.6,
+            "end": 14.399999999999999,
+            "original_chord": "F#:maj",
+            "chord": "F#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 14.399999999999999,
+            "end": 19.2,
+            "original_chord": "C#:maj",
+            "chord": "C#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 19.2,
+            "end": 21.599999999999998,
+            "original_chord": "G#:maj",
+            "chord": "G#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 21.599999999999998,
+            "end": 24.0,
+            "original_chord": "F#:maj",
+            "chord": "F#",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 24.0,
+            "end": 28.8,
+            "original_chord": "C#:maj",
+            "chord": "C#",
+            "reviewed": true,
+            "confidence": null
+        }
+    ]
+}

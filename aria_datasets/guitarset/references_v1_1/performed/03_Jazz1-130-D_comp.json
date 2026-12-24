@@ -1,0 +1,325 @@
+{
+    "schema_version": 2,
+    "converter_version": "1.1",
+    "name": "03_Jazz1-130-D_comp",
+    "audio": "03_Jazz1-130-D_comp_mic.wav",
+    "audio_path": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\audio_mono-mic\\03_Jazz1-130-D_comp_mic.wav",
+    "audio_relative_path": "../../audio_mono-mic/03_Jazz1-130-D_comp_mic.wav",
+    "sha256": "c02e73454f0cfcc2fb7c1a3eba799627ee3787964385041fb1ccd847c735903c",
+    "sample_rate": 44100,
+    "duration": 22.14721088435374,
+    "annotation_duration": 22.147199999999998,
+    "bpm": 130.0,
+    "time_signature": "4/4",
+    "beats": [
+        0.0,
+        0.46153846153846156,
+        0.9230769230769231,
+        1.3846153846153846,
+        1.8461538461538463,
+        2.307692307692308,
+        2.769230769230769,
+        3.230769230769231,
+        3.6923076923076925,
+        4.153846153846154,
+        4.615384615384616,
+        5.0769230769230775,
+        5.538461538461538,
+        6.0,
+        6.461538461538462,
+        6.923076923076923,
+        7.384615384615385,
+        7.846153846153847,
+        8.307692307692308,
+        8.76923076923077,
+        9.230769230769232,
+        9.692307692307693,
+        10.153846153846155,
+        10.615384615384617,
+        11.076923076923077,
+        11.538461538461538,
+        12.0,
+        12.461538461538462,
+        12.923076923076923,
+        13.384615384615385,
+        13.846153846153847,
+        14.307692307692308,
+        14.76923076923077,
+        15.230769230769232,
+        15.692307692307693,
+        16.153846153846153,
+        16.615384615384617,
+        17.076923076923077,
+        17.53846153846154,
+        18.0,
+        18.461538461538463,
+        18.923076923076923,
+        19.384615384615387,
+        19.846153846153847,
+        20.30769230769231,
+        20.76923076923077,
+        21.230769230769234,
+        21.692307692307693
+    ],
+    "key": "D:major",
+    "reference_type": "dataset",
+    "reference_kind": "performed",
+    "dataset": "GuitarSet",
+    "annotation_file": "C:\\Users\\cauan\\Documents\\Sonarix\\aria_datasets\\guitarset\\annotation\\03_Jazz1-130-D_comp.jams",
+    "annotation_metadata": {
+        "curator": {
+            "name": "",
+            "email": ""
+        },
+        "annotator": {},
+        "version": 0.9,
+        "corpus": "",
+        "annotation_tools": "",
+        "annotation_rules": "Chord sheet-informed symbolic chord transcription based on the included separate string note transcriptions with the chord segmentation and root derived from sheet music.",
+        "validation": "",
+        "data_source": "Semi-automatic chord transcription with manual verification"
+    },
+    "dataset_metadata": {
+        "player": "03",
+        "style": "Jazz",
+        "performance": "comp",
+        "musical_id": "Jazz1-130-D",
+        "bpm": 130.0,
+        "beats": [
+            0.0,
+            0.46153846153846156,
+            0.9230769230769231,
+            1.3846153846153846,
+            1.8461538461538463,
+            2.307692307692308,
+            2.769230769230769,
+            3.230769230769231,
+            3.6923076923076925,
+            4.153846153846154,
+            4.615384615384616,
+            5.0769230769230775,
+            5.538461538461538,
+            6.0,
+            6.461538461538462,
+            6.923076923076923,
+            7.384615384615385,
+            7.846153846153847,
+            8.307692307692308,
+            8.76923076923077,
+            9.230769230769232,
+            9.692307692307693,
+            10.153846153846155,
+            10.615384615384617,
+            11.076923076923077,
+            11.538461538461538,
+            12.0,
+            12.461538461538462,
+            12.923076923076923,
+            13.384615384615385,
+            13.846153846153847,
+            14.307692307692308,
+            14.76923076923077,
+            15.230769230769232,
+            15.692307692307693,
+            16.153846153846153,
+            16.615384615384617,
+            17.076923076923077,
+            17.53846153846154,
+            18.0,
+            18.461538461538463,
+            18.923076923076923,
+            19.384615384615387,
+            19.846153846153847,
+            20.30769230769231,
+            20.76923076923077,
+            21.230769230769234,
+            21.692307692307693
+        ],
+        "time_signature": "4/4",
+        "key": "D:major"
+    },
+    "complete": false,
+    "reviewed": false,
+    "reviewed_duration": 7.377969230769226,
+    "reviewed_percentage": 33.31331095953718,
+    "unsupported_duration": 14.769230769230772,
+    "gap_duration": 1.0884353741857922e-05,
+    "markers": [
+        {
+            "start": 0.0,
+            "chord": "U"
+        },
+        {
+            "start": 7.384615384615385,
+            "chord": "G"
+        },
+        {
+            "start": 11.076923076923077,
+            "chord": "U"
+        },
+        {
+            "start": 18.461538461538463,
+            "chord": "D"
+        },
+        {
+            "start": 22.147199999999998,
+            "chord": "U"
+        }
+    ],
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 7.384615384615385,
+            "chord": "U",
+            "reviewed": false
+        },
+        {
+            "start": 7.384615384615385,
+            "end": 11.076923076923077,
+            "chord": "G",
+            "reviewed": true
+        },
+        {
+            "start": 11.076923076923077,
+            "end": 18.461538461538463,
+            "chord": "U",
+            "reviewed": false
+        },
+        {
+            "start": 18.461538461538463,
+            "end": 22.147199999999998,
+            "chord": "D",
+            "reviewed": true
+        },
+        {
+            "start": 22.147199999999998,
+            "end": 22.14721088435374,
+            "chord": "U",
+            "reviewed": false
+        }
+    ],
+    "chords": [
+        {
+            "start": 7.384615384615385,
+            "end": 11.076923076923077,
+            "chord": "G"
+        },
+        {
+            "start": 18.461538461538463,
+            "end": 22.147199999999998,
+            "chord": "D"
+        }
+    ],
+    "original_segments": [
+        {
+            "start": 0.0,
+            "end": 7.384615384615385,
+            "original_chord": "D:(5,2,b7,4)/4",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 7.384615384615385,
+            "end": 11.076923076923077,
+            "original_chord": "G:maj6(*5)/1",
+            "chord": "G",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 11.076923076923077,
+            "end": 14.76923076923077,
+            "original_chord": "D:9(*1)/b7",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 14.76923076923077,
+            "end": 16.615384615384617,
+            "original_chord": "A:7(13,*1,*5)/b7",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 16.615384615384617,
+            "end": 18.461538461538463,
+            "original_chord": "G:9(13,*1,*5)/b7",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null
+        },
+        {
+            "start": 18.461538461538463,
+            "end": 22.147199999999998,
+            "original_chord": "D:9/1",
+            "chord": "D",
+            "reviewed": true,
+            "confidence": null
+        }
+    ],
+    "detailed_segments": [
+        {
+            "start": 0.0,
+            "end": 7.384615384615385,
+            "original_chord": "D:(5,2,b7,4)/4",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 7.384615384615385,
+            "end": 11.076923076923077,
+            "original_chord": "G:maj6(*5)/1",
+            "chord": "G",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 11.076923076923077,
+            "end": 14.76923076923077,
+            "original_chord": "D:9(*1)/b7",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 14.76923076923077,
+            "end": 16.615384615384617,
+            "original_chord": "A:7(13,*1,*5)/b7",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 16.615384615384617,
+            "end": 18.461538461538463,
+            "original_chord": "G:9(13,*1,*5)/b7",
+            "chord": "U",
+            "reviewed": false,
+            "confidence": null,
+            "exclusion_reason": "unsupported_chord"
+        },
+        {
+            "start": 18.461538461538463,
+            "end": 22.147199999999998,
+            "original_chord": "D:9/1",
+            "chord": "D",
+            "reviewed": true,
+            "confidence": null
+        },
+        {
+            "start": 22.147199999999998,
+            "end": 22.14721088435374,
+            "chord": "U",
+            "reviewed": false,
+            "original_chord": null,
+            "exclusion_reason": "annotation_gap"
+        }
+    ]
+}
