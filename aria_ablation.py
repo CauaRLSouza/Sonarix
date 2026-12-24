@@ -5,7 +5,7 @@ import inspect
 import json
 import time
 
-VERSION = "2.3"
+VERSION = "2.4"
 from pathlib import Path
 
 import librosa
@@ -107,6 +107,12 @@ for i, changes in enumerate((
 ), 1):
     G_EXPERIMENTS[f"G{i:02d}"] = {**CONFIGS["F02"], **changes}
 CONFIGS.update(G_EXPERIMENTS)
+CONFIGS["G13"] = {**CONFIGS["F02"], "representation": "peak_local"}
+H_EXPERIMENTS = {}
+for suffix, base in (("P", "G05"), ("L", "G08"), ("F", "G13")):
+    for i in range(1, 9):
+        H_EXPERIMENTS[f"H{i:02d}-{suffix}"] = {**CONFIGS[base], "temporal_strategy": i}
+CONFIGS.update(H_EXPERIMENTS)
 
 
 def harmonic_dictionary():
@@ -156,6 +162,11 @@ def spectral_representation(cqt, mode, strength=0.0):
 
 def alternative_chroma(analyzer, cqt, original):
     mode = analyzer.representation
+    if mode == "peak_local":
+        from copy import copy
+        p, l = copy(analyzer), copy(analyzer)
+        p.representation, l.representation = "peaks", "local"
+        return librosa.util.normalize(0.5 * alternative_chroma(p, cqt, original) + 0.5 * alternative_chroma(l, cqt, original), norm=2, axis=0)
     spectrum = spectral_representation(cqt, mode, getattr(analyzer, "strength", 0.0))
     chroma = np.zeros_like(original)
     for index in range(84):
@@ -230,23 +241,133 @@ def features(analyzer, raw):
     return chroma, bass, energy, duration
 
 
-def predict(analyzer, data):
+def novelty_curve(chroma):
+    from scipy.ndimage import uniform_filter1d
+    smooth = uniform_filter1d(chroma, size=5, axis=1, mode="nearest")
+    smooth = librosa.util.normalize(smooth, norm=2, axis=0)
+    novelty = np.zeros(chroma.shape[1])
+    if len(novelty) > 4:
+        novelty[2:-2] = np.clip(1 - np.sum(smooth[:, :-4] * smooth[:, 4:], axis=0), 0, 1)
+    return novelty
+
+
+def adaptive_boundaries(analyzer, chroma, novelty, strategy, beat_frames):
+    from scipy.signal import find_peaks
+    n = chroma.shape[1]
+    fps = analyzer.sample_rate / analyzer.hop_length
+    minimum = max(2, round(0.12 * fps))
+    maximum = max(minimum + 1, round(0.45 * fps))
+    threshold = {1: 0.20, 2: 0.12, 3: 0.06, 4: 0.12}[strategy]
+    peaks, _ = find_peaks(novelty, height=threshold, distance=minimum)
+    candidates = set(map(int, peaks))
+    if strategy == 4:
+        candidates.update(int(x) for x in beat_frames if 0 < x < n and novelty[x] >= 0.04)
+    selected = [0]
+    for point in sorted(candidates):
+        if point - selected[-1] >= minimum and n - point >= minimum:
+            selected.append(point)
+    selected.append(n)
+    result = [0]
+    for left, right in zip(selected[:-1], selected[1:]):
+        pieces = max(1, int(np.ceil((right-left)/maximum)))
+        result.extend(np.rint(np.linspace(left, right, pieces+1)[1:]).astype(int))
+    return np.unique(result)
+
+
+def adaptive_decode(analyzer, emissions, boundaries, novelty):
+    if len(emissions) == 0:
+        return np.array([], dtype=int)
+    matrix = analyzer.build_transition_matrix()
+    scores = emissions[0].copy()
+    back = np.zeros(emissions.shape, dtype=int)
+    for i in range(1, len(emissions)):
+        point = min(int(boundaries[i]), len(novelty)-1)
+        factor = 1.6 - 1.3 * min(1.0, novelty[point]/0.20)
+        candidates = scores[:, None] + matrix * factor
+        back[i] = np.argmax(candidates, axis=0)
+        scores = candidates[back[i], np.arange(len(scores))] + emissions[i]
+    sequence = np.zeros(len(emissions), dtype=int)
+    sequence[-1] = np.argmax(scores)
+    for i in range(len(sequence)-2, -1, -1):
+        sequence[i] = back[i+1, sequence[i+1]]
+    return sequence
+
+
+def contextual_cleanup(sequence, boundaries, scores, fps):
+    sequence = sequence.copy()
+    original = sequence.copy()
+    cuts = np.r_[0, np.flatnonzero(original[1:] != original[:-1])+1, len(original)]
+    for left, right in zip(cuts[:-1], cuts[1:]):
+        if left == 0 or right == len(original) or (boundaries[right]-boundaries[left])/fps >= 0.35:
+            continue
+        before, after = original[left-1], original[right]
+        current = original[left]
+        if current == scores.shape[1]-1 or before != after or before == scores.shape[1]-1:
+            continue
+        if np.mean(scores[left:right, current]-scores[left:right, before]) < 0.08:
+            sequence[left:right] = before
+    return sequence
+
+
+def refine_boundaries(analyzer, sequence, boundaries, chroma, bass, energy, key):
+    if len(sequence) < 2:
+        return boundaries
+    fps = analyzer.sample_rate / analyzer.hop_length
+    radius = max(1, round(0.15*fps))
+    frame_bounds = np.arange(chroma.shape[1]+1)
+    emissions, _, _, _ = analyzer.calculate_emissions(chroma, bass, energy, frame_bounds, key)
+    result = boundaries.copy()
+    for i in range(1, len(sequence)):
+        if sequence[i-1] == sequence[i]:
+            continue
+        point = int(boundaries[i])
+        low = max(int(result[i-1])+1, point-radius)
+        high = min(int(boundaries[i+1])-1, point+radius)
+        if high < low:
+            continue
+        candidates = np.arange(low, high+1)
+        values = [emissions[low:p, sequence[i-1]].sum()+emissions[p:high, sequence[i]].sum() for p in candidates]
+        result[i] = candidates[np.argmax(np.asarray(values)-0.02*np.abs(candidates-point))]
+    return result
+
+
+def predict(analyzer, data, beat_frames=()):
     chroma, bass, energy, duration = data
     duration = float(duration)
     key = analyzer.estimate_key(chroma)
+    strategy = getattr(analyzer, "temporal_strategy", 0)
     boundaries = analyzer.build_boundaries(chroma.shape[1])
+    novelty = novelty_curve(chroma) if strategy else None
+    if strategy in (1, 2, 3, 4):
+        boundaries = adaptive_boundaries(analyzer, chroma, novelty, strategy, beat_frames)
     emissions, scores, uncertainty, silence = analyzer.calculate_emissions(chroma, bass, energy, boundaries, key)
-    sequence = analyzer.viterbi_decode(emissions)
+    if strategy in (1, 2, 3, 4):
+        emissions = emissions * (np.diff(boundaries) / max(1, round(analyzer.analysis_interval * analyzer.sample_rate / analyzer.hop_length)))[:, None]
+    sequence = adaptive_decode(analyzer, emissions, boundaries, novelty) if strategy in (6, 8) else analyzer.viterbi_decode(emissions)
+    if strategy == 7:
+        sequence = contextual_cleanup(sequence, boundaries, scores, analyzer.sample_rate/analyzer.hop_length)
+    if strategy in (5, 8):
+        boundaries = refine_boundaries(analyzer, sequence, boundaries, chroma, bass, energy, key)
+        _, scores, uncertainty, silence = analyzer.calculate_emissions(chroma, bass, energy, boundaries, key)
     segments = analyzer.merge_segments(analyzer.build_segments(sequence, boundaries, scores, uncertainty, silence, bass, duration))
     return validate_segments(segments, duration), duration
+
+
+def audio_beats(audio_path, analyzer):
+    audio, sr = librosa.load(str(audio_path), sr=analyzer.sample_rate, mono=True)
+    _, percussive = librosa.effects.hpss(audio)
+    onset = librosa.onset.onset_strength(y=percussive, sr=sr, hop_length=analyzer.hop_length)
+    _, beats = librosa.beat.beat_track(onset_envelope=onset, sr=sr, hop_length=analyzer.hop_length, trim=False)
+    beats = np.asarray(beats, dtype=int)
+    return np.unique(np.r_[beats, (beats[:-1]+beats[1:])//2])
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--full', action='store_true')
-    parser.add_argument('--configs', nargs='+', choices=list(CONFIGS), default=list(G_EXPERIMENTS))
+    parser.add_argument('--configs', nargs='+', choices=list(CONFIGS), default=list(H_EXPERIMENTS))
     args = parser.parse_args()
-    ids = list(dict.fromkeys(['A00', 'E08', 'F01', 'F02'] + args.configs))
+    ids = list(dict.fromkeys(['A00', 'F02', 'G05', 'G08', 'G13'] + args.configs))
     manifest = load_json(MANIFEST_PATH)
     entries = sorted((e for e in manifest if e['player'] in ['00','01','02','03'] and e['performance'] == 'comp'), key=lambda e: e['id'])
     if not args.full:
@@ -283,6 +404,7 @@ def main():
                 print(f'[{i}/{len(entries)}] {entry["id"]} | resumed', flush=True)
                 continue
         raw = raw_features(ARIA(BASE), audio, cache_dir / (entry['sha256'] + '.npz'))
+        beat_frames = audio_beats(audio, ARIA(BASE)) if any(CONFIGS[name].get("temporal_strategy") == 4 for name in ids) else ()
         feature_sets = {}
         for name in ids:
             analyzer = ExperimentalARIA(BASE)
@@ -291,17 +413,19 @@ def main():
             feature_key = (analyzer.spectral_compression, tuple(getattr(analyzer, "octave_weights", DEFAULT_OCTAVE_WEIGHTS)), getattr(analyzer, "representation", None), getattr(analyzer, "strength", None), getattr(analyzer, "mix", None))
             if feature_key not in feature_sets:
                 feature_sets[feature_key] = features(analyzer, raw)
-            segments, duration = predict(analyzer, feature_sets[feature_key])
+            segments, duration = predict(analyzer, feature_sets[feature_key], beat_frames)
             if abs(duration - float(entry['duration'])) > .05:
                 raise ValueError(f'Duration mismatch: {audio}')
             evaluation = evaluate_reference(entry, 'performed', {'chords': segments}, segments)
-            records[name].append({'duration': duration, 'evaluations': {'comp_performed': evaluation}})
+            records[name].append({'duration': duration, 'evaluations': {'comp_performed': evaluation}, 'segment_lengths': [x['end']-x['start'] for x in segments]})
         save_json(checkpoint, {"sha256": entry["sha256"], "records": {name: records[name][-1] for name in ids}})
         print(f'[{i}/{len(entries)}] {entry["id"]} | {len(ids)} configurations', flush=True)
     rows = []
     for name in ids:
         result = aggregate_harmony(records[name], 'comp_performed')
         rows.append({'experiment': name, 'parameters': CONFIGS[name], 'recordings': len(entries), 'coverage': result['coverage'], 'chord_accuracy': result['chord_accuracy'], 'root_accuracy': result['root_accuracy'], 'extended_root_accuracy': result['extended_root_accuracy'], 'transition_f1': result['transitions']['f1'], 'temporal_f1': result['transitions']['temporal']['f1']})
+        lengths = [v for record in records[name] for v in record['segment_lengths']]
+        rows[-1].update({'segment_count': len(lengths), 'median_segment_seconds': float(np.median(lengths)) if lengths else None, 'short_segment_percentage': 100*sum(v < .25 for v in lengths)/len(lengths) if lengths else None, 'predicted_transitions': result['transitions']['predicted'], 'mean_timing_error_ms': result['transitions']['mean_timing_error_ms']})
         totals = result['totals']
         harmonic = totals.get('harmonic', 0.0)
         correct = totals.get('correct_harmonic', 0.0)
@@ -309,12 +433,12 @@ def main():
         missing = sum(seconds for expected, predictions in result['confusion_matrix'].items() if expected not in ('N', 'U', 'OTHER') for predicted, seconds in predictions.items() if predicted in ('N', 'OTHER'))
         rows[-1].update({'quality_error_seconds': max(0.0, correct_root-correct), 'root_error_seconds': max(0.0, harmonic-correct_root-missing), 'missing_error_seconds': missing})
     baseline = rows[0]
-    candidate = next(row for row in rows if row['experiment'] == 'E08')
+    candidate = next(row for row in rows if row['experiment'] == 'G05')
     f02 = next(row for row in rows if row['experiment'] == 'F02')
     for row in rows:
         for metric in ('chord_accuracy','root_accuracy','extended_root_accuracy','transition_f1','temporal_f1'):
             row['delta_' + metric] = row[metric] - baseline[metric] if row[metric] is not None and baseline[metric] is not None else None
-            row['delta_e08_' + metric] = row[metric] - candidate[metric] if row[metric] is not None and candidate[metric] is not None else None
+            row['delta_g05_' + metric] = row[metric] - candidate[metric] if row[metric] is not None and candidate[metric] is not None else None
             row['delta_f02_' + metric] = row[metric] - f02[metric] if row[metric] is not None and f02[metric] is not None else None
     directory = report_root / ('full' if args.full else 'pilot') / hashlib.sha256(','.join(ids).encode()).hexdigest()[:12]
     directory.mkdir(parents=True, exist_ok=True)
