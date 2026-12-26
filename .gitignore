@@ -34,3 +34,7 @@ songs/*.mpeg
 # Sistema operacional
 Thumbs.db
 .DS_Store
+
+# ARIA - dados experimentais e datasets
+aria_datasets/guitarset/ablation/
+aria_datasets/idmt_guitar/
