@@ -38,3 +38,6 @@ Thumbs.db
 # ARIA - dados experimentais e datasets
 aria_datasets/guitarset/ablation/
 aria_datasets/idmt_guitar/
+
+.venv_aria_bp/
+.venv_aria_dc/
