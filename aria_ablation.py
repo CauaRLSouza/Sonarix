@@ -127,16 +127,16 @@ def chordino_info(exe):
 
 def chordino_extract(exe, audio, duration, idmt):
     p = subprocess.run([exe, "-d", "vamp:nnls-chroma:chordino:simplechord", str(audio.resolve()),
-                        "-w", "csv", "--csv-stdout", "--csv-omit-filenames"],
+                        "-w", "csv", "--csv-stdout"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", check=True)
     points = {}
     unsupported = Counter()
     for row in csv.reader(p.stdout.splitlines()):
         if not row:
             continue
-        if len(row) not in (2, 3):
+        if len(row) != 3:
             raise ValueError(f"Unexpected Chordino CSV: {row!r}")
-        t = float(row[0])
+        t = float(row[1])
         if not 0 <= t <= duration+.05:
             raise ValueError(f"Invalid Chordino time: {t}")
         root, q, family, _ = idmt.label(row[-1].strip())
