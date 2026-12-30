@@ -41,3 +41,5 @@ aria_datasets/idmt_guitar/
 
 .venv_aria_bp/
 .venv_aria_dc/
+
+aria_datasets/rwc/
