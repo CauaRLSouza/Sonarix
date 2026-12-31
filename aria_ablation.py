@@ -14,7 +14,7 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-VERSION = "8.0-RA"
+VERSION = "8.3-RC"
 BASE = Path(__file__).resolve().parent
 CONTROL = "QB-02-BASS25"
 ENGINES = ("basicpitch", "deepchroma", "chordino")
@@ -32,6 +32,23 @@ QD03 = "QD-03-RECOVERY"
 QC_NEW = ("QC-01-CANDIDATES", "QC-02-TOP3", "QC-03-SELECTIVE")
 QD_NEW = ("QD-01-BOUNDARY", QD02, QD03)
 QE = ("QE-01-CONTEXT", "QE-02-JOINT", "QE-03-SELECTIVE")
+RB_MODES = ("RB1-01-COSINE", "RB1-02-TONAL", "RB1-03-MULTISCALE", "RB1-04-PEAKS")
+RB_CONFIG = {"grid_seconds": .05, "local_seconds": 4., "peak_height": .60,
+             "peak_spacing": .15, "cut_strength": .035, "neutral_score": .45,
+             "cosine_floor": .02, "tonal_floor": .08,
+             "single_window": .20, "multi_windows": [.12,.24,.48]}
+RB2_MODES = ("RB2-01-RECOVER-N", "RB2-02-REJECT-N", "RB2-03-BIDIR", "RB2-04-PERSISTENT")
+RB2_CONFIG = {"min_note_fraction": 2/3, "dc_min": .60, "bp_min": .65, "candidate_slack": .035,
+              "recover_below_db": 6., "reject_below_db": 3., "recover_min_seconds": .24,
+              "reject_min_seconds": .20, "change_min_seconds": .36,
+              "change_margin": .12, "individual_margin": .04}
+RC_MODES = ("RC-01-FIXED", "RC-02-JOINT", "RC-03-ANCHORED")
+RC_CONFIG = {"grid_seconds": .18, "min_span": .14, "max_span": 6.,
+             "switch_cost": .08, "anchor": .10, "anchored_switch_cost": .12,
+             "training_spans_per_track": 100, "ridge": .015, "folds": 3,
+             "random_seed": 831, "max_iterations": 180}
+BATTERIES = {"R-B.1": (RB_MODES,RB_CONFIG), "R-B.2": (RB2_MODES,RB2_CONFIG),
+             "R-C": (RC_MODES,RC_CONFIG)}
 CONTEXT = {"grid":.10, "max_span":6.,
     QE[0]:{"anchor":.10,"certainty":.05,"expert":.07,"switch":.075,"new_cut":0.,"relation":.012,"min_duration":0.,"selective":0.},
     QE[1]:{"anchor":.11,"certainty":.05,"expert":.065,"switch":.085,"new_cut":.045,"relation":.012,"min_duration":.18,"selective":0.},
@@ -425,7 +442,7 @@ def temporal_predictions(ng, source, dc, pc, pb, bass, events, times, duration):
     return dict(zip(QD_NEW,(plain,onset,recovered))),dict(zip(QD_NEW,(c1,c2,dict(changes))))
 
 
-def contextual_predictions(ng, base, experts, dc, pc, pb, bass, events, times, duration):
+def contextual_predictions(ng, base, experts, dc, pc, pb, bass, events, times, duration, profiles=None):
     import numpy as np
     names=tuple(ng.M1_CHORDS)
     index={n:i for i,n in enumerate(names)}
@@ -474,14 +491,15 @@ def contextual_predictions(ng, base, experts, dc, pc, pb, bass, events, times, d
         return out
     def decode(block,mode):
         start,end=block[0]["start"],block[-1]["end"]
-        spec=CONTEXT[mode]
+        spec=CONTEXT[QE[1] if mode in RB_MODES else mode]
         baseline_cuts=np.array(sorted({float(s[k]) for s in block for k in ("start","end")}))
         expert_cuts=sorted({float(s[k]) for stream in experts for s in stream for k in ("start","end") if start<float(s[k])<end})
         if mode==QE[0]:
             cuts=baseline_cuts
         else:
             grid=np.arange(start+CONTEXT["grid"],end,CONTEXT["grid"])
-            cuts=np.array(sorted({round(float(x),4) for x in [*baseline_cuts,*expert_cuts,*grid] if start<x<end}|{float(start),float(end)}))
+            extra=profiles["multiscale"]["peaks"] if mode==RB_MODES[3] else ()
+            cuts=np.array(sorted({round(float(x),4) for x in [*baseline_cuts,*expert_cuts,*grid,*extra] if start<x<end}|{float(start),float(end)}))
             cuts=cuts[(cuts>=start)&(cuts<=end)]
         if len(cuts)<2:
             return [dict(s) for s in block]
@@ -529,6 +547,10 @@ def contextual_predictions(ng, base, experts, dc, pc, pb, bass, events, times, d
             if nearby: support_cut=min(1.,support_cut+.15*novelty)
             cost=spec["switch"]*(1-.55*support_cut)
             if not near_baseline: cost+=spec["new_cut"]*(1-.70*support_cut)
+            if mode in RB_MODES:
+                profile=profiles[("cosine","tonal","multiscale","multiscale")[RB_MODES.index(mode)]]
+                salience=float(np.interp(ti,profile["times"],profile["score"]))
+                cost=max(0.,cost+RB_CONFIG["cut_strength"]*(RB_CONFIG["neutral_score"]-salience))
             penalty=cost+spec["relation"]*distance
             np.fill_diagonal(penalty,0.)
             return penalty
@@ -574,7 +596,7 @@ def contextual_predictions(ng, base, experts, dc, pc, pb, bass, events, times, d
     result={}
     diagnostics={}
     base_cuts={round(float(s["start"]),4) for s in base[1:]}
-    for mode in (QE[1],):
+    for mode in (QE[1], *RB_MODES) if profiles is not None else (QE[1],):
         raw=[]
         for harmonic,block in blocks:
             raw.extend(decode(block,mode) if harmonic else [dict(s) for s in block])
@@ -965,17 +987,205 @@ def engine_evidence(workers, chordino, idmt, audio, duration, sha, env, cache):
     return events, dc, ch, False
 
 
-def frozen_ra_audio(ng,idmt,workers,chordino,e,env,cache,engine_cache):
+def harmonic_profiles(dc,times,duration):
+    import numpy as np
+    from scipy.ndimage import median_filter, percentile_filter
+    from scipy.signal import find_peaks
+    t=np.asarray(times,dtype=float)
+    x=np.asarray(dc,dtype=float)
+    cfg=RB_CONFIG
+    step=cfg["grid_seconds"]
+    if x.shape!=(12,len(t)) or not len(t) or not np.isfinite(x).all() or not np.isfinite(t).all() or np.any(np.diff(t)<=0):
+        raise ValueError("Invalid harmonic novelty frames")
+    x=np.maximum(x,0)
+    grid=np.arange(0,max(duration,step),step)
+    edges=np.r_[t,max(duration,t[-1]+(np.median(np.diff(t)) if len(t)>1 else step))]
+    integ=np.column_stack([np.zeros(12),np.cumsum(x*np.diff(edges),axis=1)])
+    def cumulative(q):
+        return np.stack([np.interp(q,edges,v) for v in integ])
+    k=np.arange(12)
+    tonal=np.array([np.sin(7*np.pi*k/6),np.cos(7*np.pi*k/6),
+                    np.sin(3*np.pi*k/2),np.cos(3*np.pi*k/2),
+                    .5*np.sin(2*np.pi*k/3),.5*np.cos(2*np.pi*k/3)])
+    n=max(3,int(round(cfg["local_seconds"]/step))|1)
+    def normalize(raw,valid,floor):
+        med=median_filter(raw,size=n,mode="nearest")
+        q90=percentile_filter(raw,90,size=n,mode="nearest")
+        score=np.clip((raw-med)/np.maximum(q90-med,floor),0,1)
+        return np.where(valid,score,0.)
+    def novelty(w):
+        middle=cumulative(grid)
+        left=middle-cumulative(np.maximum(0,grid-w))
+        right=cumulative(np.minimum(duration,grid+w))-middle
+        l,r=left.sum(axis=0),right.sum(axis=0)
+        valid=(grid>=w-1e-9)&(grid+w<=duration+1e-9)&(l>1e-8)&(r>1e-8)
+        left/=np.maximum(l,1e-12); right/=np.maximum(r,1e-12)
+        norm=np.linalg.norm(left,axis=0)*np.linalg.norm(right,axis=0)
+        cosine=np.clip(1-(left*right).sum(axis=0)/np.maximum(norm,1e-12),0,1)
+        distance=np.linalg.norm(tonal@(right-left),axis=0)
+        co,td=np.where(valid,cosine,0.),np.where(valid,distance,0.)
+        return normalize(co,valid,cfg["cosine_floor"]),normalize(td,valid,cfg["tonal_floor"])
+    cosine,tonal_score=novelty(cfg["single_window"])
+    scales=np.stack([novelty(w)[1] for w in cfg["multi_windows"]])
+    multi=.5*scales.max(axis=0)+.5*np.median(scales,axis=0)
+    def profile(score):
+        peaks,_=find_peaks(score,height=cfg["peak_height"],distance=max(1,int(np.ceil(cfg["peak_spacing"]/step-1e-9))))
+        return {"times":grid,"score":score,"peaks":grid[peaks]}
+    return {"cosine":profile(cosine),"tonal":profile(tonal_score),"multiscale":profile(multi)}
+
+
+def complementary_predictions(ng,base,individual,dc,pc,energy,times,duration,silence_db):
+    import numpy as np
+    cfg=RB2_CONFIG
+    names=tuple(ng.M1_CHORDS)
+    index={n:i for i,n in enumerate(names)}
+    n=len(names)
+    t=np.asarray(times,dtype=float)
+    e=np.asarray(energy,dtype=float).reshape(-1)
+    dc,pc=np.asarray(dc,dtype=float),np.asarray(pc,dtype=float)
+    if not len(t) or not len(e) or not np.isfinite(e).all() or not np.isfinite(t).all() or np.any(np.diff(t)<=0) or not np.isfinite(silence_db):
+        raise ValueError("Invalid complementary evidence time or energy")
+    if dc.shape!=(12,len(t)) or pc.shape!=dc.shape or not np.isfinite(dc).all() or not np.isfinite(pc).all():
+        raise ValueError("Invalid complementary chroma")
+    templates=np.zeros((n,12))
+    for i in range(n):
+        templates[i,(i//2+np.array([0,3 if i%2 else 4,7]))%12]=1.
+    def unit(x):
+        return x/np.maximum(np.linalg.norm(x,axis=0,keepdims=True),1e-12)
+    d,p=templates@unit(dc)/np.sqrt(3),templates@unit(pc)/np.sqrt(3)
+    score=.65*d+.35*p
+    presence=pc>1e-12
+    poly=presence.sum(axis=0)
+    # QE boundaries plus the original acoustic frame grid (not reference timings).
+    cuts=np.asarray(sorted(set(ng.m1_boundaries(duration,base))|{float(x) for x in t if 0<x<duration}))
+    mid=(cuts[:-1]+cuts[1:])/2
+    f=np.clip(np.searchsorted(t,mid,side="right")-1,0,len(t)-1)
+    energy_cells=e[np.minimum(f,len(e)-1)]
+    labels=ng.label_values(base,mid,"N")
+    if any(x not in index and x!="N" for x in labels): raise ValueError("Unexpected baseline chord label")
+    old=np.array([index.get(x,n) for x in labels],dtype=int)
+    votes=np.zeros((n,len(mid)),dtype=np.int8)
+    eng={}
+    for key in (DC,BP[0],CH):
+        eng[key]=ng.label_values(individual[key],mid,"N")
+        ids=np.array([index.get(x,-1) for x in eng[key]],dtype=int)
+        valid=np.flatnonzero(ids>=0)
+        votes[ids[valid],valid]+=1
+    best=np.argmax(votes,axis=0)
+    j=np.arange(len(mid))
+    enough=(votes[best,j]>=2)
+    coverage=(templates@presence.astype(float))[best,f]
+    enough&=(poly[f]>=2)&(coverage>=2)&(coverage/np.maximum(poly[f],1)>=cfg["min_note_fraction"])
+    enough&=(d[best,f]>=cfg["dc_min"])&(p[best,f]>=cfg["bp_min"])
+    enough&=(score[best,f]>=score[:,f].max(axis=0)-cfg["candidate_slack"])
+    recovery=np.where((old==n)&enough&(energy_cells>=silence_db-cfg["recover_below_db"]),best,-1)
+    quiet=(energy_cells<=silence_db-cfg["reject_below_db"])&(poly[f]==0)&(np.asarray(eng[CH])=="N")
+    reject=np.where((old<n)&quiet,n,-1)
+    old_safe=np.minimum(old,n-1)
+    stronger=(score[best,f]-score[old_safe,f]>=cfg["change_margin"])&(d[best,f]-d[old_safe,f]>=cfg["individual_margin"])&(p[best,f]-p[old_safe,f]>=cfg["individual_margin"])
+    change=np.where((old<n)&(old!=best)&enough&stronger&(energy_cells>=silence_db),best,-1)
+    def sustained(proposals,min_seconds):
+        result=proposals.copy()
+        i=0
+        while i<len(result):
+            if proposals[i]<0:
+                i+=1; continue
+            k=i+1
+            # Each intervention belongs to one unchanged baseline label.
+            while k<len(result) and proposals[k]==proposals[i] and old[k]==old[i]:
+                k+=1
+            if cuts[k]-cuts[i]+1e-9<min_seconds: result[i:k]=-1
+            i=k
+        return result
+    recovery=sustained(recovery,cfg["recover_min_seconds"])
+    reject=sustained(reject,cfg["reject_min_seconds"])
+    change=sustained(change,cfg["change_min_seconds"])
+    joint=np.where(recovery>=0,recovery,reject)
+    outputs={}
+    for mode,proposal in zip(RB2_MODES,(recovery,reject,joint,change)):
+        chosen=np.where(proposal>=0,proposal,old)
+        out=[]
+        for a,z,k in zip(cuts[:-1],cuts[1:],chosen):
+            label=names[k] if k<n else "N"
+            if out and out[-1]["chord"]==label: out[-1]["end"]=float(z)
+            else: out.append({"start":float(a),"end":float(z),"chord":label})
+        pred=ng.validate_segments(out,duration)
+        # Explicit intervention guards (coverage and preservation of unrelated labels).
+        actual=ng.label_values(pred,mid,"N")
+        expected=[names[k] if k<n else "N" for k in chosen]
+        if actual!=expected or any(x!=y and x!="N" and y!="N" for x,y in zip(labels,actual) if mode!=RB2_MODES[3]):
+            raise ValueError("Complementary edit changed unrelated chord labels")
+        if mode==RB2_MODES[3] and any((x=="N")!=(y=="N") for x,y in zip(labels,actual)):
+            raise ValueError("Persistent-change variant modified N mask")
+        outputs[mode]=pred
+    return outputs
+
+
+def no_chord_diagnostic(ng,ref,pred,base,duration):
+    cuts=ng.m1_boundaries(duration,ref,pred,base)
+    mid=[(a+z)/2 for a,z in zip(cuts,cuts[1:])]
+    names=set(ng.M1_CHORDS)
+    out={k:0. for k in ("reference_N_seconds","reference_chord_seconds","correct_N_seconds",
+        "false_N_seconds","false_chord_seconds","N_to_chord_seconds","chord_to_N_seconds",
+        "N_recovered_to_correct_chord_seconds","N_recovered_to_wrong_chord_seconds",
+        "N_recovered_false_chord_seconds","new_correct_N_seconds","new_false_N_seconds")}
+    r=ng.label_values(ref,mid,"U"); p=ng.label_values(pred,mid,"N")
+    b=ng.label_values(base,mid,"N")
+    for a,z,x,y,v in zip(cuts,cuts[1:],r,p,b):
+        w=z-a
+        # Use only N and major/minor labels eligible in the frozen projected reference;
+        # U/unsupported/unannotated regions are not assumed to be silence.
+        if x=="N":
+            out["reference_N_seconds"]+=w
+            out["correct_N_seconds"]+=w*(y=="N")
+            out["false_chord_seconds"]+=w*(y!="N")
+        elif x in names:
+            out["reference_chord_seconds"]+=w
+            out["false_N_seconds"]+=w*(y=="N")
+        else:
+            continue
+        if v=="N" and y!="N":
+            out["N_to_chord_seconds"]+=w
+            k="N_recovered_false_chord_seconds" if x=="N" else "N_recovered_to_correct_chord_seconds" if x==y else "N_recovered_to_wrong_chord_seconds"
+            out[k]+=w
+        if v!="N" and y=="N":
+            out["chord_to_N_seconds"]+=w
+            out["new_correct_N_seconds" if x=="N" else "new_false_N_seconds"]+=w
+    return out
+
+
+def no_chord_metrics(counts):
+    n=counts["reference_N_seconds"]; c=counts["reference_chord_seconds"]
+    tp=counts["correct_N_seconds"]; fn=counts["false_chord_seconds"]; fp=counts["false_N_seconds"]
+    return {"N_recall":pct(tp,n),"N_precision":pct(tp,tp+fp),
+            "N_f1":pct(2*tp,2*tp+fp+fn),"false_N_rate":pct(fp,c),
+            "false_chord_rate":pct(fn,n)}
+
+
+def frozen_rb_audio(ng,idmt,workers,chordino,e,env,cache,engine_cache,compact_cache,keep_compact,battery="R-B.1"):
     import numpy as np
     a=ng.analyzer_instance()
     audio,sha=e["audio_path"],e["sha"]
-    high=cache/"high-l3-v1"
-    high.mkdir(parents=True,exist_ok=True)
-    raw=ng.raw_features(ng.ARIA(ng.BASE),audio,cache/(sha+".npz"))
-    duration=float(raw[2])
+    # Only features actually required by the frozen decoder. No reference labels.
+    key=signature(["R-compact-v1",sha,{k:env[k] for k in ("aria.py","aria_ablation_core.py","core_versions")}])
+    path=compact_cache/(key+".npz") if compact_cache is not None else None
+    if path is not None and path.is_file():
+        with np.load(path,allow_pickle=False) as f:
+            if str(f["key"])!=key: raise ValueError("Compact feature key mismatch")
+            c,b,energy,duration=f["c"],f["b"],f["energy"],float(f["duration"])
+    else:
+        high=cache/"high-l3-v1"
+        high.mkdir(parents=True,exist_ok=True)
+        raw=ng.raw_features(ng.ARIA(ng.BASE),audio,cache/(sha+".npz"))
+        duration=float(raw[2])
+        c,b,energy,_=ng.l3_features(a,raw,{},audio,high,sha)[:4]
+        if path is not None and keep_compact:
+            path.parent.mkdir(parents=True,exist_ok=True)
+            tmp=path.with_suffix(".tmp.npz")
+            np.savez_compressed(tmp,key=key,c=c,b=b,energy=energy,duration=duration)
+            tmp.replace(path)
     if abs(duration-float(e["duration"]))>.05:
         raise ValueError("Audio duration mismatch: "+e["id"])
-    c,b,energy,_=ng.l3_features(a,raw,{},audio,high,sha)[:4]
     times=np.arange(c.shape[1])*a.hop_length/a.sample_rate
     events,dc_raw,ch,hit=engine_evidence(workers,chordino,idmt,audio,duration,sha,env,engine_cache)
     roll=event_roll(events,times)
@@ -985,16 +1195,22 @@ def frozen_ra_audio(ng,idmt,workers,chordino,e,env,cache,engine_cache):
     qc=rerank(ng,internal,dc,pc,pb,b,times,duration)
     temporal,_=temporal_predictions(ng,internal[CONTROL],dc,pc,pb,b,events,times,duration)
     experts=[internal[n] for n in (DC,BOTH,STABLE,BP[0],CH)]+[qc[QC_NEW[0]],temporal[QD03]]
-    context,_=contextual_predictions(ng,temporal[QD02],experts,dc,pc,pb,b,events,times,duration)
-    pred=context[PRIMARY]
-    full=annotate_extensions(ng,pred,dc,roll,times)
-    if len(full)!=len(pred) or any(ng.project_chord(x["chord"])!=y["chord"] or x["start"]!=y["start"] or x["end"]!=y["end"] for x,y in zip(full,pred)):
-        raise ValueError("Extension projection changed frozen prediction")
-    streams={n:internal[n] for n in (DC,BP[0],CH,CONTROL,STABLE)}
-    streams[QD02]=temporal[QD02]
-    streams["L5-12-A"]=classify(ng,a,c,b,energy,duration)
-    return pred,full,streams,{"dc":dc,"pc":pc,"bass":b,"pb":pb,"times":times,
-                              "events":events,"duration":duration},hit
+    profiles=harmonic_profiles(dc,times,duration) if battery=="R-B.1" else None
+    context,_=contextual_predictions(ng,temporal[QD02],experts,dc,pc,pb,b,events,times,duration,profiles)
+    if battery=="R-B.2":
+        context.update(complementary_predictions(ng,context[PRIMARY],internal,dc,pc,energy,times,duration,a.silence_db))
+    outputs={}
+    for name,pred in context.items():
+        full=annotate_extensions(ng,pred,dc,roll,times)
+        if len(full)!=len(pred) or any(ng.project_chord(x["chord"])!=y["chord"] or x["start"]!=y["start"] or x["end"]!=y["end"] for x,y in zip(full,pred)):
+            raise ValueError("Extension projection changed family prediction")
+        outputs[name]=(pred,full)
+    if battery=="R-C":
+        profiles={"dc":dc,"pc":pc,"bass":b,"pb":pb,"energy":energy,"times":times,
+                  "notes":events,"silence_db":float(a.silence_db),
+                  "streams":[context[PRIMARY],internal[DC],internal[BP[0]],internal[CH]]}
+        outputs={PRIMARY:outputs[PRIMARY]}
+    return outputs,profiles,duration,hit
 
 
 def frozen_counts(dataset,ng,idmt,er,e,pred,full,duration):
@@ -1081,244 +1297,6 @@ def match_pairs(left,right,tol,eps,harmonic=False):
     return matches
 
 
-def merge_segments(stream):
-    out=[]
-    for s in stream:
-        if s["end"]<=s["start"]:
-            continue
-        if out and out[-1]["chord"]==s["chord"] and abs(out[-1]["end"]-s["start"])<=1e-5:
-            out[-1]["end"]=s["end"]
-        else:
-            out.append(dict(s))
-    return out
-
-
-def root_of(label):
-    if label in ("N","U","OTHER"):
-        return label
-    return label[:-1] if label.endswith("m") else label
-
-
-def bin_duration(d):
-    return "lt_0.30" if d<.30 else "0.30-0.60" if d<.60 else "0.60-1.20" if d<1.20 else "1.20-2.40" if d<2.40 else "ge_2.40"
-
-
-def interval_labels(ng,ref,stream,duration):
-    cuts=ng.m1_boundaries(duration,ref,stream)
-    mids=[(a+z)/2 for a,z in zip(cuts,cuts[1:])]
-    return zip(cuts,cuts[1:],ng.label_values(ref,mids,"U"),ng.label_values(stream,mids,"N"))
-
-
-def overlap_labels(stream,a,z):
-    counts=Counter()
-    for s in stream:
-        if s["start"]>=z: break
-        w=min(z,s["end"])-max(a,s["start"])
-        if w>0: counts[s["chord"]]+=w
-    return counts
-
-
-def acoustic_scores(ng,data):
-    import numpy as np
-    names=tuple(ng.M1_CHORDS)
-    templates=np.zeros((len(names),12))
-    for i,n in enumerate(names):
-        r=ng.M1_NOTES.index(root_of(n))
-        templates[i,(r+np.array([0,3 if n.endswith("m") else 4,7]))%12]=1/np.sqrt(3)
-    def unit(x): return x/np.maximum(np.linalg.norm(x,axis=0,keepdims=True),1e-12)
-    dc,pc=data["dc"],data["pc"]
-    active=np.linalg.norm(pc,axis=0)>1e-12
-    low=.75*data["bass"]+.25*data["pb"]
-    low=low/np.maximum(low.sum(axis=0,keepdims=True),1e-12)
-    bass=np.stack([low[ng.M1_NOTES.index(root_of(n))] for n in names])
-    score=(1-.30*active)*(templates@unit(dc))+.30*active*(templates@unit(pc))+.10*bass
-    t=data["times"]
-    step=float(np.median(np.diff(t))) if len(t)>1 else max(data["duration"],.01)
-    edges=np.r_[t,max(float(t[-1])+step,data["duration"])]
-    prefix=np.column_stack((np.zeros(len(names)),np.cumsum(score*np.diff(edges),axis=1)))
-    def ranked(a,z):
-        values=np.array([np.interp(z,edges,x)-np.interp(a,edges,x) for x in prefix])
-        if not np.any(values>1e-12): return []
-        return [names[i] for i in np.argsort(-values,kind="stable")]
-    return ranked
-
-
-def oracle_diagnostics(ng,ref,pred,data,duration):
-    names=set(ng.M1_CHORDS)
-    ref=merge_segments(ref)
-    pred=merge_segments(pred)
-    ranked=acoustic_scores(ng,data)
-    c=Counter({k:0. for k in ("label_oracle_fixed_segmentation_seconds","oracle_boundaries_qe_vote_seconds","oracle_boundaries_acoustic_seconds","oracle_boundaries_acoustic_top3_seconds")})
-    c["eligible_seconds"]=sum(z-a for a,z,r,p in interval_labels(ng,ref,pred,duration) if r in names)
-    c["baseline_correct_seconds"]=sum(z-a for a,z,r,p in interval_labels(ng,ref,pred,duration) if r in names and r==p)
-    fixed=[]
-    for s in pred:
-        a,z=max(0.,s["start"]),min(duration,s["end"])
-        if z<=a: continue
-        overlaps=overlap_labels(ref,a,z)
-        c["label_oracle_fixed_segmentation_seconds"]+=max((v for k,v in overlaps.items() if k in names),default=0.)
-        candidates=ranked(a,z)
-        fixed.append({**s,"chord":candidates[0] if candidates else "N"})
-    c["acoustic_fixed_segmentation_seconds"]=sum(z-a for a,z,r,p in interval_labels(ng,ref,fixed,duration) if r in names and r==p)
-    for s in ref:
-        chord=s["chord"]
-        if chord not in names: continue
-        a,z=max(0.,s["start"]),min(duration,s["end"])
-        if z<=a: continue
-        w=z-a
-        overlaps=overlap_labels(pred,a,z)
-        best=max(overlaps,key=overlaps.get) if overlaps else "N"
-        candidates=ranked(a,z)
-        c["oracle_boundaries_qe_vote_seconds"]+=w*(best==chord)
-        c["oracle_boundaries_acoustic_seconds"]+=w*(bool(candidates) and candidates[0]==chord)
-        c["oracle_boundaries_acoustic_top3_seconds"]+=w*(chord in candidates[:3])
-        # Ref segments grouped by duration; errors weighted by segment seconds.
-        k="duration:"+bin_duration(w)+":"
-        correct=overlaps.get(chord,0.)
-        c[k+"segments"]+=1; c[k+"seconds"]+=w
-        c[k+"correct_seconds"]+=correct
-        c[k+"mostly_missed"]+=correct<.5*w
-        c[k+"completely_missed"]+=correct<=1e-5
-    return dict(c)
-
-
-def evidence_at(data,t):
-    import numpy as np
-    times=data["times"]
-    left=(times>=t-.20)&(times<t)
-    right=(times>=t)&(times<t+.20)
-    if not left.any() or not right.any(): return {}
-    out={}
-    def averages(x):
-        a,b=x[:,left].mean(axis=1),x[:,right].mean(axis=1)
-        if np.linalg.norm(a)<1e-12 or np.linalg.norm(b)<1e-12: return None
-        return a,b
-    for key in ("dc","pc","bass","pb"):
-        pair=averages(data[key])
-        if pair is not None:
-            a,b=pair
-            out[key+"_cosine_change"]=float(np.clip(1-np.dot(a,b)/(np.linalg.norm(a)*np.linalg.norm(b)),0,2))
-    pair=averages(data["dc"])
-    if pair is not None:
-        # Harte-inspired tonal centroid change, exploratory feature at fixed windows.
-        k=np.arange(12)
-        phi=np.vstack([np.sin(7*np.pi*k/6),np.cos(7*np.pi*k/6),
-                       np.sin(3*np.pi*k/2),np.cos(3*np.pi*k/2),
-                       .5*np.sin(2*np.pi*k/3),.5*np.cos(2*np.pi*k/3)])
-        a,b=pair
-        out["dc_tonal_change"]=float(np.linalg.norm(phi@(b/b.sum()-a/a.sum())))
-    events=data["events"]
-    out["bp_onsets_150ms"]=sum(abs(float(e[0])-t)<=.075 and e[3]>=.3 and e[1]-e[0]>=.08 for e in events)
-    return out
-
-
-def transition_diagnostics(er,ref,pred,experts,data,counts):
-    c=Counter()
-    tol,eps=er.TRANSITION_TOLERANCE,er.EPSILON
-    left,right=eligible_events(er,ref,ref),eligible_events(er,ref,pred)
-    temporal=match_pairs(left,right,tol,eps)
-    harmonic=match_pairs(left,right,tol,eps,True)
-    official=(counts["transition_expected"],counts["transition_predicted"],counts["transition_matched"],counts["temporal_matched"])
-    if (len(left),len(right),len(harmonic),len(temporal))!=official:
-        raise ValueError("Diagnostic transition mask/match differs from official evaluator")
-    c.update(expected=len(left),detected=len(right),matched_harmonic=len(harmonic),matched_temporal=len(temporal))
-    for threshold in (.05,.10,.25,.50):
-        # Same official eligible events, only matching distance changes.
-        k="sweep:"+str(threshold)+":"
-        c[k+"temporal"]=len(match_pairs(left,right,threshold,eps))
-        c[k+"harmonic"]=len(match_pairs(left,right,threshold,eps,True))
-    time_left={i for i,j in temporal}; time_right={j for i,j in temporal}
-    harm_left={i for i,j in harmonic}
-    for i,j in temporal:
-        a,b=left[i],right[j]
-        drift=b["time"]-a["time"]
-        c["timing_abs_seconds"]+=abs(drift)
-        c["timing_signed_seconds"]+=drift
-        c["timing_early"]+=drift<-.05
-        c["timing_late"]+=drift>.05
-        c["timing_within_50ms"]+=abs(drift)<=.05
-        before=a["from"]==b["from"]; after=a["to"]==b["to"]
-        c["pair:"+("both_correct" if before and after else "before_wrong" if not before and after else "after_wrong" if before and not after else "both_wrong")]+=1
-        if not (before and after):
-            if "N" in (a["from"],a["to"],b["from"],b["to"]):
-                c["pair_error:involves_N"]+=1
-            elif root_of(a["from"])==root_of(b["from"]) and root_of(a["to"])==root_of(b["to"]):
-                c["pair_error:quality_only"]+=1
-            else:
-                c["pair_error:root_involved"]+=1
-    def feature(category,t):
-        c["feature:"+category+":events"]+=1
-        for k,v in evidence_at(data,t).items():
-            c["feature:"+category+":"+k+":n"]+=1
-            c["feature:"+category+":"+k+":sum"]+=v
-    for i,e in enumerate(left):
-        feature("reference_matched_time" if i in time_left else "reference_missed_time",e["time"])
-    for j,e in enumerate(right):
-        if j not in time_right: feature("predicted_extra_time",e["time"])
-    # Exact and time-only support from each expert, using one-to-one matching.
-    # Union is an optimistic coverage diagnostic, not a realizable selector.
-    union_h=set(); union_t=set()
-    for name,p in experts.items():
-        events=eligible_events(er,ref,p)
-        h={i for i,j in match_pairs(left,events,tol,eps,True)}
-        t={i for i,j in match_pairs(left,events,tol,eps)}
-        union_h|=h; union_t|=t
-        c["expert:"+name+":harmonic_found"]+=len(h)
-        c["expert:"+name+":temporal_found"]+=len(t)
-        c["expert:"+name+":harmonic_misses_recoverable"]+=len(h-harm_left)
-        c["expert:"+name+":temporal_misses_recoverable"]+=len(t-time_left)
-    c["union_harmonic_misses_recoverable"]=len(union_h-harm_left)
-    c["union_temporal_misses_recoverable"]=len(union_t-time_left)
-    c["missed_temporal"]=len(left)-len(temporal)
-    c["extra_temporal"]=len(right)-len(temporal)
-    c["missed_harmonic"]=len(left)-len(harmonic)
-    c["extra_harmonic"]=len(right)-len(harmonic)
-    return dict(c)
-
-
-def summarize(dataset,ng,idmt,rows):
-    counts=sum_counts(r["counts"] for r in rows)
-    d=sum_counts(r["transitions"] for r in rows)
-    o=sum_counts(r["oracle"] for r in rows)
-    total=d["expected"]+d["detected"]
-    duration={}
-    for k in ("lt_0.30","0.30-0.60","0.60-1.20","1.20-2.40","ge_2.40"):
-        p="duration:"+k+":"
-        duration[k]={x:o.get(p+x,0) for x in ("segments","seconds","correct_seconds","mostly_missed","completely_missed")}
-        duration[k]["accuracy"]=pct(duration[k]["correct_seconds"],duration[k]["seconds"])
-    features={}
-    for key,v in d.items():
-        if key.startswith("feature:") and key.endswith(":sum"):
-            _,category,feature,_=key.split(":")
-            n=d[key[:-3]+"n"]
-            features.setdefault(category,{})[feature]={"mean":v/n if n else None,"observations":n}
-    experts={}
-    for key,v in d.items():
-        if key.startswith("expert:"):
-            _,name,metric=key.split(":")
-            experts.setdefault(name,{})[metric]=v
-    n=o["eligible_seconds"]
-    oracle={k:pct(v,n) for k,v in o.items() if k.endswith("_seconds") and not k.startswith("duration:") and k!="eligible_seconds"}
-    events={k:d[k] for k in ("expected","detected","matched_harmonic","matched_temporal","missed_temporal","extra_temporal","missed_harmonic","extra_harmonic")}
-    events.update(harmonic_precision=pct(d["matched_harmonic"],d["detected"]),
-                  harmonic_recall=pct(d["matched_harmonic"],d["expected"]),
-                  mean_abs_timing_ms=1000*d.get("timing_abs_seconds",0)/d["matched_temporal"] if d["matched_temporal"] else None,
-                  mean_signed_timing_ms=1000*d.get("timing_signed_seconds",0)/d["matched_temporal"] if d["matched_temporal"] else None,
-                  early=d.get("timing_early",0),late=d.get("timing_late",0),within_50ms=d.get("timing_within_50ms",0))
-    return {"recordings":len(rows),"metrics":control_metrics(dataset,ng,idmt,counts),
-            "counts":counts,"RA01":{"events":events,
-                 "fixed_event_mask_tolerance_sweep":{str(t):{k+"_f1":pct(2*d["sweep:"+str(t)+":"+k],total) for k in ("temporal","harmonic")} for t in (.05,.10,.25,.50)},
-                 "temporal_pair_labels":{k[5:]:v for k,v in d.items() if k.startswith("pair:")},
-                 "temporal_pair_error_types":{k[11:]:v for k,v in d.items() if k.startswith("pair_error:")},
-                 "fixed_event_label_upper_bound_f1":pct(2*d["matched_temporal"],total)},
-            "RA02":{"eligible_seconds":n,"accuracy_percent":oracle,
-                    "acoustic_same_scorer_boundary_gain_pp":(oracle["oracle_boundaries_acoustic_seconds"]-oracle["acoustic_fixed_segmentation_seconds"]) if n else None},
-            "RA03":{"reference_segment_duration_bins_seconds":duration},
-            "RA04":{"experts":experts,"union_harmonic_misses_recoverable":d["union_harmonic_misses_recoverable"],
-                    "union_temporal_misses_recoverable":d["union_temporal_misses_recoverable"],
-                    "window_evidence":features}}
-
-
 def load_ra_entries(args,ng,idmt,dataset):
     from evaluate_guitarset import get_reference_path
     if dataset=="guitarset":
@@ -1368,7 +1346,19 @@ def load_ra_entries(args,ng,idmt,dataset):
         expected=100
     if len(entries)!=expected: raise ValueError("Frozen dataset count changed: "+dataset)
     if args.smoke:
-        entries=[entries[0],entries[12]] if dataset=="idmt" else entries[:1]
+        if args.battery=="R-C" and dataset!="rwc":
+            if dataset=="guitarset":
+                groups=defaultdict(list)
+                for e in entries: groups[(e["player"],e["id"].split("_")[1].split("-")[0])].append(e)
+                entries=[v[0] for (player,prog),v in sorted(groups.items())
+                         if prog in ("BN1","Funk2","Jazz3")]
+            else:
+                groups=defaultdict(list)
+                for e in entries: groups[rc_piece(e)].append(e)
+                names=sorted(groups)
+                entries=[groups[names[i*len(names)//9]][0] for i in range(9)]
+        else:
+            entries=[entries[0],entries[12]] if dataset=="idmt" else entries[:1]
     inputs=[]
     for e in entries:
         sha=digest(e["audio_path"])
@@ -1379,18 +1369,88 @@ def load_ra_entries(args,ng,idmt,dataset):
     return entries,root,inputs
 
 
-def run_ra(args,ng,idmt,er,workers,chordino,env,dataset):
+def measure_events(er,ref,pred,counts):
+    left,right=eligible_events(er,ref,ref),eligible_events(er,ref,pred)
+    tol,eps=er.TRANSITION_TOLERANCE,er.EPSILON
+    pairs={k:match_pairs(left,right,tol,eps,k=="harmonic") for k in ("harmonic","temporal")}
+    n,m,h,t=len(left),len(right),len(pairs["harmonic"]),len(pairs["temporal"])
+    if (n,m,h,t)!=(counts["transition_expected"],counts["transition_predicted"],counts["transition_matched"],counts["temporal_matched"]):
+        raise ValueError("Event matching disagrees with frozen evaluator")
+    out={"expected":n,"detected":m,"matched_harmonic":h,"matched_temporal":t,
+         "missed_harmonic":n-h,"extra_harmonic":m-h,"missed_temporal":n-t,"extra_temporal":m-t}
+    return out,left,{k:{i for i,j in v} for k,v in pairs.items()}
+
+
+def paired_duration(ng,ref,base,pred,duration,bc,vc):
+    cuts=ng.m1_boundaries(duration,ref,base,pred)
+    mid=[(a+z)/2 for a,z in zip(cuts,cuts[1:])]
+    truth=ng.label_values(ref,mid,"U")
+    b=ng.label_values(base,mid,"N")
+    p=ng.label_values(pred,mid,"N")
+    allowed=set(ng.M1_CHORDS)
+    eligible=old=new=fix=loss=0.
+    for a,z,r,x,y in zip(cuts,cuts[1:],truth,b,p):
+        if r not in allowed: continue
+        d=z-a; eligible+=d
+        old+=d*(r==x); new+=d*(r==y)
+        fix+=d*(r!=x and r==y); loss+=d*(r==x and r!=y)
+    if max(abs(eligible-bc["harmonic"]),abs(eligible-vc["harmonic"]),abs(old-bc["chord_correct"]),abs(new-vc["chord_correct"]))>.05:
+        raise ValueError("Paired family eligibility differs from official evaluator")
+    return {"corrected_seconds":fix,"regressed_seconds":loss}
+
+
+def candidate_diagnostic(er,ref,left,baseline,profiles):
+    regions=er.annotated_regions(ref)
+    tol,eps=er.TRANSITION_TOLERANCE,er.EPSILON
+    out={}
+    for name,profile in profiles.items():
+        peaks=[{"time":float(t)} for t in profile["peaks"] if any(a+tol<=t<=z-tol for a,z in regions)]
+        found={i for i,j in match_pairs(left,peaks,tol,eps)}
+        out[name]={"expected":len(left),"peaks":len(peaks),"matched":len(found),
+                   "baseline_temporal_misses_covered":len(found-baseline)}
+    return out
+
+
+def summarize_rb(dataset,ng,idmt,rows,battery="R-B.1"):
+    summary={}
+    for name in (PRIMARY,*BATTERIES[battery][0]):
+        v=[r["variants"][name] for r in rows]
+        counts=sum_counts(x["counts"] for x in v)
+        ev=sum_counts(x["events"] for x in v)
+        for mode in ("harmonic","temporal"):
+            ev[mode+"_precision"]=pct(ev["matched_"+mode],ev["detected"])
+            ev[mode+"_recall"]=pct(ev["matched_"+mode],ev["expected"])
+        metrics=control_metrics(dataset,ng,idmt,counts)
+        summary[name]={"metrics":metrics,"events":ev,"paired":sum_counts(x["paired"] for x in v)}
+        if battery in ("R-B.2","R-C"):
+            nc=sum_counts(x["no_chord"] for x in v)
+            summary[name]["no_chord"]={"counts":nc,"metrics":no_chord_metrics(nc)}
+        baseline=summary[PRIMARY]["metrics"]
+        summary[name]["delta_pp"]={k:metrics[k]-baseline[k] if metrics[k] is not None and baseline[k] is not None else None for k in metrics}
+    candidates={}
+    for name in ("cosine","tonal","multiscale") if battery=="R-B.1" else ():
+        c=sum_counts(r["candidates"][name] for r in rows)
+        c.update(precision=pct(c["matched"],c["peaks"]),recall=pct(c["matched"],c["expected"]),
+                 temporal_f1=pct(2*c["matched"],c["expected"]+c["peaks"]))
+        candidates[name]=c
+    return {"recordings":len(rows),"variants":summary,"candidate_diagnostics":candidates}
+
+
+def run_rb(args,ng,idmt,er,workers,chordino,env,dataset):
     entries,root,inputs=load_ra_entries(args,ng,idmt,dataset)
-    seal={"version":VERSION,"dataset":dataset,"smoke":args.smoke,"environment":env,"inputs_sha":signature(inputs)}
+    battery=args.battery
+    modes,config=BATTERIES[battery]
+    seal={"version":VERSION,"battery":battery,"dataset":dataset,"smoke":args.smoke,"environment":env,"inputs_sha":signature(inputs),"config":config}
     sig=signature(seal)
-    folder=root/sig/("smoke" if args.smoke else "full")/"R-A"
+    folder=root/sig/("smoke" if args.smoke else "full")/battery
     cp=folder/"checkpoints"
     cp.mkdir(parents=True,exist_ok=True)
     cache_sig=hashlib.sha256(("raw-cqt-v1"+env["aria.py"]+inspect.getsource(ng.raw_features)+"".join(env["core_versions"])).encode()).hexdigest()[:16]
     cache=ng.DATASET_DIR/"ablation"/"raw_features"/cache_sig if dataset=="guitarset" else folder/"temporary_features"
     engine_cache=None if args.no_engine_cache else root/"ra_engine_cache"
+    compact_cache=None if dataset=="guitarset" else root/"r_compact_features"
     if dataset=="guitarset": print("Feature cache:",cache)
-    print(f"{VERSION} | {dataset} | {len(entries)} recordings | frozen {PRIMARY}")
+    print(f"{VERSION} | {dataset} | {len(entries)} recordings | {1+len(modes)} configurations | {battery}")
     print("Reports:",folder,flush=True)
     rows=[]
     start=time.monotonic()
@@ -1399,110 +1459,590 @@ def run_ra(args,ng,idmt,er,workers,chordino,env,dataset):
         path=cp/(signature(e["id"])+".json")
         if path.exists():
             row=json.loads(path.read_text(encoding="utf-8"))
-            if row.get("signature")!=sig or row["id"]!=e["id"]:
-                raise ValueError("Checkpoint mismatch")
+            if row.get("signature")!=sig or row["id"]!=e["id"]: raise ValueError("Checkpoint mismatch")
             status="resumed"
         else:
             try:
-                if digest(e["audio_path"])!=e["sha"] or digest(e["ref_path"])!=inputs[i-1][2]:
+                if digest(e["audio_path"])!=e["sha"] or digest(e["ref_path"])!=inputs[i-1][2] or ("jams_path" in e and digest(e["jams_path"])!=inputs[i-1][3]):
                     raise ValueError("Input changed during run: "+e["id"])
-                pred,full,experts,data,hit=frozen_ra_audio(ng,idmt,workers,chordino,e,env,cache,engine_cache)
+                outputs,profiles,duration,hit=frozen_rb_audio(ng,idmt,workers,chordino,e,env,cache,engine_cache,compact_cache,args.keep_compact_features,battery)
                 hits+=int(hit)
-                counts,ref,official_pred,duration=frozen_counts(dataset,ng,idmt,er,e,pred,full,data["duration"])
-                transitions=transition_diagnostics(er,ref,official_pred,experts,data,counts)
-                oracle=oracle_diagnostics(ng,ref,official_pred,data,duration)
-                if abs(oracle["eligible_seconds"]-counts["harmonic"])>.05 or abs(oracle["baseline_correct_seconds"]-counts["chord_correct"])>.05:
-                    raise ValueError("Diagnostic family eligibility disagrees with official metric: "+e["id"])
+                variants={}
+                for name,(pred,full) in outputs.items():
+                    counts,ref,official_pred,d=frozen_counts(dataset,ng,idmt,er,e,pred,full,duration)
+                    events,left,matched=measure_events(er,ref,official_pred,counts)
+                    if name==PRIMARY:
+                        bc,br,bp,bl,bm=counts,ref,official_pred,left,matched
+                        candidates=candidate_diagnostic(er,ref,left,matched["temporal"],profiles) if profiles is not None else {}
+                    elif left!=bl or ref!=br:
+                        raise ValueError("Reference changed between configurations")
+                    paired=paired_duration(ng,ref,bp,official_pred,d,bc,counts)
+                    for mode in ("harmonic","temporal"):
+                        paired["recovered_"+mode]=len(matched[mode]-bm[mode])
+                        paired["regressed_"+mode]=len(bm[mode]-matched[mode])
+                    variants[name]={"counts":counts,"events":events,"paired":paired}
+                    if battery=="R-B.2":
+                        nc=no_chord_diagnostic(ng,ref,official_pred,bp,d)
+                        if abs(nc["reference_chord_seconds"]-counts["harmonic"])>.05: raise ValueError("N diagnostic family eligibility mismatch")
+                        variants[name]["no_chord"]=nc
                 row={"signature":sig,"id":e["id"],"group":e["group"],"style":e["style_group"],
-                     "capture":e.get("capture",""),"counts":counts,"transitions":transitions,"oracle":oracle}
+                     "capture":e.get("capture",""),"variants":variants,"candidates":candidates}
                 write_json(path,row)
                 status="cached engines" if hit else "evaluated"
             finally:
-                if dataset!="guitarset" and cache.exists():
-                    shutil.rmtree(cache)
+                if dataset!="guitarset" and cache.exists(): shutil.rmtree(cache)
         rows.append(row)
         print(f"[{i}/{len(entries)}] {e['id']} | {status}",flush=True)
-    overall=summarize(dataset,ng,idmt,rows)
-    groups={}
-    # Full diagnostic summaries by split; concise style/capture statistics avoid large reports.
-    for group in sorted({r["group"] for r in rows}):
-        groups[group]=summarize(dataset,ng,idmt,[r for r in rows if r["group"]==group])
-    detail={}
-    for field in ("style","capture"):
-        detail[field]={}
-        for value in sorted({r[field] for r in rows if r[field]}):
-            s=summarize(dataset,ng,idmt,[r for r in rows if r[field]==value])
-            detail[field][value]={"recordings":s["recordings"],"metrics":s["metrics"],"events":s["RA01"]["events"],
-                                  "RA02":s["RA02"],"RA03":s["RA03"]}
+    overall=summarize_rb(dataset,ng,idmt,rows,battery)
+    groups={g:summarize_rb(dataset,ng,idmt,[r for r in rows if r["group"]==g],battery) for g in sorted({r["group"] for r in rows})}
+    detail={field:{v:summarize_rb(dataset,ng,idmt,[r for r in rows if r[field]==v],battery)
+                   for v in sorted({r[field] for r in rows if r[field]})} for field in ("style","capture")}
     reproduction={}
     if not args.smoke:
         for g,h in HISTORY[dataset].items():
-            s=overall if g=="all" else groups[g]
-            reproduction[g]={"metrics":{k:abs(s["metrics"][k]-v)<.01 if s["metrics"][k] is not None else False for k,v in h["metrics"].items()},
-                             "events":{k:s["RA01"]["events"][k]==v for k,v in h["events"].items()}}
+            s=(overall if g=="all" else groups[g])["variants"][PRIMARY]
+            reproduction[g]={"metrics":{k:s["metrics"][k] is not None and abs(s["metrics"][k]-v)<.01 for k,v in h["metrics"].items()},
+                             "events":{k:s["events"][k]==v for k,v in h["events"].items()}}
     verified=bool(reproduction) and all(all(x.values()) for v in reproduction.values() for x in v.values())
-    protocol={
-        "RA01":"Official 250 ms one-to-one matching unchanged. Tolerance sweep holds the official eligibility mask fixed. Label-attribution uses same temporally matched pairs; independently matched harmonic set can differ.",
-        "RA02":"Annotation-assisted diagnostic only. Fixed-segmentation label oracle uses true labels to bound duration accuracy. Oracle boundaries supply times, not chord labels, to majority vote and a fixed acoustic triad scorer. Acoustic scorer selects one of 24 major/minor labels (or N if no evidence) on both segmentations; neither is the frozen QE decoder. No oracle is a deployable result.",
-        "RA03":"Contiguous equal projected family segments are merged; supported major/minor only. Mostly missed = less than half duration correctly labeled; completely missed = at most 10 microseconds correct.",
-        "RA04":"One-to-one per-expert matching, union is an optimistic diagnostic, not performance. Windowed cosine and tonal-centroid novelty are measured around official reference events and excess predicted events; no causal interpretation or thresholds fitted. Basic Pitch onset counts are not proof of strums.",
-        "independence":"All datasets previously evaluated; training overlap possible. No new independent validation or training.",
-        "metrics":"Same frozen evaluators, labels and denominators. Exact accuracy ignores inversions. No music or per-event predictions are written to reports.",
-        "cache":"Optional reusable local compressed engine evidence, keyed by audio and engine signatures, not reference labels. Not a report; exclude from Git."
-    }
-    report={"version":VERSION,"signature":sig,"dataset":dataset,"smoke":args.smoke,"primary":PRIMARY,
-            "environment":env,"input_signature":seal["inputs_sha"],"overall":overall,"groups":groups,"breakdowns":detail,
-            "control_reproduction":reproduction,"control_verified":verified,"protocol":protocol,
+    report={"version":VERSION,"battery":battery,"signature":sig,"dataset":dataset,"smoke":args.smoke,"primary":PRIMARY,
+            "environment":env,"input_signature":seal["inputs_sha"],"config":config,"overall":overall,"groups":groups,"breakdowns":detail,
+            "control_reproduction":reproduction,"control_verified":verified,
+            "protocol":{"input":"Frozen QE-02 upstream. Audio-only, no learned parameters or annotation-derived boundary candidates. Same official 250ms tolerance.",
+                        "intervention":"All variants alter only the transition cost in the QE joint decoder. PEAKS additionally makes multiscale maxima available as cuts. QD harmonic/N mask is fixed; chord labels may change indirectly when segmentation changes.",
+                        "profiles":"Left/right normalized chroma at 200ms for cosine and tonal distance; local median/90th percentile scaling with fixed floors; multiscale tonal novelty combines max/median at 120/240/480ms. Heuristic adaptation, not a reproduction of a published method. 50ms interpolated grid does not imply 50ms native model resolution.",
+                        "candidates":"Standalone peak matching is time-only, includes N transitions, not harmonic F1 and not a deployed decoder. Miss coverage is paired on reference event indices.",
+                        "metrics":"Same frozen evaluation. Exact chord accuracy ignores inversion. Paired recovery and regression use independently optimized one-to-one matches to reference events; they describe changes in matches, not causal attribution.",
+                        "independence":"Every dataset has already been evaluated. No new independent validation.",
+                        "storage":"No per-event predictions saved in reports. Optional reusable local compressed features; exclude caches from Git."},
             "elapsed_seconds":round(time.monotonic()-start,2),"engine_cache_hits_this_run":hits}
+    if battery=="R-B.2":
+        report["protocol"].update(
+            intervention="Each variant starts from unmodified QE-02. Recover-N changes only N regions; Reject-N changes only predicted chords to N; BIDIR combines those two disjoint edits; PERSISTENT changes only supported harmonic labels, keeping N fixed. No R-B.1 result is used.",
+            profiles="Audio-derived sustained evidence from Deep Chroma, Basic Pitch, Chordino and ARIA energy, with fixed exploratory thresholds and no fit to the reference. N is a no-chord label, not necessarily physical silence.",
+            candidates="No standalone novelty/peak experiment in R-B.2. N diagnostics use only projected supported family and N reference regions; unknown/unsupported intervals are excluded.",
+            limits="Different recording conditions may change energy and note-estimation reliability. No claim that a quiet frame is sufficient evidence of no chord.")
     write_json(folder/"ablation.json",report)
-    # One compact row per recording: aggregate metrics only, not event lists or frame arrays.
-    fields=["id","group","style","capture",*METRICS,"exact_chord_accuracy","expected","detected",
-            "matched_harmonic","matched_temporal","missed_temporal","extra_temporal",
-            "oracle_boundary_acoustic_accuracy","acoustic_fixed_accuracy","label_oracle_fixed_accuracy",
-            "expert_union_harmonic_recoverable"]
+    event_fields=("expected","detected","matched_harmonic","matched_temporal","missed_harmonic","extra_harmonic","missed_temporal","extra_temporal")
+    pair_fields=("recovered_harmonic","regressed_harmonic","recovered_temporal","regressed_temporal","corrected_seconds","regressed_seconds")
+    fields=["id","group","style","capture","configuration",*METRICS,"exact_chord_accuracy",*event_fields,*pair_fields]
+    if battery=="R-B.2":
+        nc_fields=("N_recall","N_precision","N_f1","false_N_rate","false_chord_rate")
+        fields+=list(nc_fields)
     with (folder/"per_recording.csv").open("w",encoding="utf-8",newline="") as f:
         w=csv.DictWriter(f,fieldnames=fields)
         w.writeheader()
         for r in rows:
-            ev=r["transitions"]; o=r["oracle"]; n=o["eligible_seconds"]
-            w.writerow({**{k:r[k] for k in ("id","group","style","capture")},
-                        **control_metrics(dataset,ng,idmt,r["counts"]),
-                        **{k:ev[k] for k in ("expected","detected","matched_harmonic","matched_temporal","missed_temporal","extra_temporal")},
-                        "oracle_boundary_acoustic_accuracy":pct(o["oracle_boundaries_acoustic_seconds"],n),
-                        "acoustic_fixed_accuracy":pct(o["acoustic_fixed_segmentation_seconds"],n),
-                        "label_oracle_fixed_accuracy":pct(o["label_oracle_fixed_segmentation_seconds"],n),
-                        "expert_union_harmonic_recoverable":ev["union_harmonic_misses_recoverable"]})
+            for name,v in r["variants"].items():
+                w.writerow({**{k:r[k] for k in ("id","group","style","capture")},"configuration":name,
+                            **control_metrics(dataset,ng,idmt,v["counts"]),**v["events"],**v["paired"],**(no_chord_metrics(v["no_chord"]) if battery=="R-B.2" else {})})
     def show(v): return "N/A" if v is None else f"{v:.4f}"
     for g,s in [*groups.items(),("all",overall)] if len(groups)>1 else [("all",overall)]:
         print("\n"+dataset+" | "+g+" | "+str(s["recordings"])+" recordings")
-        print(PRIMARY," | ".join(k+": "+show(v) for k,v in s["metrics"].items()))
-        print("RA01 events:",json.dumps(s["RA01"]["events"],separators=(",",":")))
-        print("RA01 pair labels:",json.dumps(s["RA01"]["temporal_pair_labels"],separators=(",",":")))
-        print("RA02 oracle (DIAGNOSTIC ONLY):"," | ".join(k+": "+show(v) for k,v in s["RA02"]["accuracy_percent"].items()))
-        print("RA03 duration:"," | ".join(k+": "+show(v["accuracy"])+"% ("+str(v["mostly_missed"])+"/"+str(v["segments"])+" mostly missed)" for k,v in s["RA03"]["reference_segment_duration_bins_seconds"].items()))
-        print("RA04 union expert misses recoverable: harmonic",s["RA04"]["union_harmonic_misses_recoverable"],
-               "| temporal",s["RA04"]["union_temporal_misses_recoverable"])
+        for name,v in s["variants"].items():
+            print(name," | ".join(k+": "+show(m) for k,m in v["metrics"].items()))
+            if name!=PRIMARY:
+                print("  delta chord:",show(v["delta_pp"]["chord_accuracy"]),"pp | delta harmonic F1:",show(v["delta_pp"]["transition_f1"]),
+                      "pp | delta temporal F1:",show(v["delta_pp"]["temporal_f1"]),"pp | paired:",json.dumps(v["paired"],separators=(",",":")))
+            if battery=="R-B.2":
+                print("  N diagnostics:",json.dumps(v["no_chord"],separators=(",",":")))
+        if battery=="R-B.1":
+            print("Candidate diagnostics:",json.dumps(s["candidate_diagnostics"],separators=(",",":")))
     print("Control reproduction:",json.dumps(reproduction,separators=(",",":")) if reproduction else "smoke only; not aggregate verification")
     print("Elapsed seconds:",report["elapsed_seconds"])
     print("Report bytes:",(folder/"ablation.json").stat().st_size)
     print("Reports:",folder,flush=True)
     if not args.smoke and not verified:
-        raise RuntimeError("Frozen QE-02 reproduction failed; do not interpret diagnostics. Checkpoints retained.")
-    if not args.keep_checkpoints:
-        shutil.rmtree(cp)
+        raise RuntimeError("Frozen QE-02 reproduction failed; do not interpret results. Checkpoints retained.")
+    if not args.keep_checkpoints: shutil.rmtree(cp)
+
+
+def rc_piece(e):
+    import re
+    return re.sub(r"_\d+BPM$", "", Path(e["audio_path"]).stem, flags=re.I).casefold()
+
+
+def rc_fold_group(dataset,e):
+    if dataset=="guitarset":
+        return e["id"].split("_")[1].split("-")[0]
+    return rc_piece(e) if dataset=="idmt" else e["id"]
+
+
+def rc_groups(entries):
+    maps={}
+    for dataset,items in entries.items():
+        names=sorted({rc_fold_group(dataset,e) for e in items})
+        maps[dataset]={g:i%RC_CONFIG["folds"] for i,g in enumerate(names)}
+    return maps
+
+
+def rc_fold(dataset,e,maps):
+    if dataset=="rwc": return ("rwc",)
+    progress=maps[dataset][rc_fold_group(dataset,e)]
+    if dataset=="idmt": return ("idmt",progress)
+    return ("guitarset",int(e["player"])//2,progress)
+
+
+def rc_train_ids(fold,entries,maps):
+    allowed=[]
+    for dataset in ("guitarset","idmt"):
+        for e in entries[dataset]:
+            if dataset=="guitarset" and e["player"] not in ("00","01","02","03"): continue
+            f=rc_fold(dataset,e,maps)
+            if fold[0]==dataset:
+                if dataset=="idmt" and f[1]==fold[1]: continue
+                if dataset=="guitarset" and (f[1]==fold[1] or f[2]==fold[2]): continue
+            allowed.append((dataset,e["id"]))
+    return allowed
+
+
+class RCSegments:
+    names=("is_N","log_duration","N_log_duration","dc_mass","bp_mass","dc_cosine",
+           "bp_cosine","dc_relative","bp_relative","bass_root","bp_lowest_root",
+           "dc_variability","bp_activity","quietness","N_quietness","N_bp_activity",
+           "vote_QE","vote_DC","vote_BP","vote_CH","dc_boundary_contrast","bp_boundary_contrast")
+
+    def __init__(self,ng,data,duration):
+        import numpy as np
+        self.labels=(*ng.M1_CHORDS,"N")
+        self.duration=float(duration)
+        self.streams=data["streams"]
+        self.base_cuts=np.array(ng.m1_boundaries(duration,self.streams[0]),dtype=float)
+        times=np.asarray(data["times"],dtype=float)
+        if len(times)<2 or duration<=0 or not np.all(np.diff(times)>0):
+            raise ValueError("Invalid R-C audio time grid")
+        self.cuts=np.array(sorted(set(ng.m1_boundaries(duration,*self.streams))|
+                                  set(np.arange(0,duration,RC_CONFIG["grid_seconds"]).tolist())),dtype=float)
+        # Collapse near-duplicate cuts; retain exact QE endpoints for the fixed experiment separately.
+        self.cuts=self.cuts[np.r_[True,np.diff(self.cuts)>1e-6]]
+        if self.cuts[-1]<duration: self.cuts[-1]=duration
+        self.L=len(self.labels)
+        self.template=np.zeros((self.L,12))
+        self.root=np.zeros_like(self.template)
+        for i,label in enumerate(self.labels[:-1]):
+            root=ng.M1_NOTES.index(label[:-1] if label.endswith("m") else label)
+            self.template[i,[(root+x)%12 for x in (0,3 if label.endswith("m") else 4,7)]]=1.
+            self.root[i,root]=1.
+        def chroma(x):
+            x=np.maximum(np.asarray(x,dtype=float),0.)
+            if x.shape!=(12,len(times)) or not np.isfinite(x).all():
+                raise ValueError("R-C chroma shape or finite-value error")
+            return x
+        dc,pc,b,pb=map(chroma,(data["dc"],data["pc"],data["bass"],data["pb"]))
+        def unit(x,p):
+            return x/np.maximum(np.linalg.norm(x,ord=p,axis=0),1e-12)
+        dm=self.template@unit(dc,1); pm=self.template@unit(pc,1)
+        ds=self.template@unit(dc,2)/np.sqrt(3); ps=self.template@unit(pc,2)/np.sqrt(3)
+        dr=ds-np.max(ds[:-1],axis=0); pr=ps-np.max(ps[:-1],axis=0)
+        dr[-1]=0; pr[-1]=0
+        en=np.asarray(data["energy"],dtype=float).reshape(-1)
+        if not len(en) or not np.isfinite(en).all(): raise ValueError("R-C invalid energy")
+        quiet=np.clip((float(data["silence_db"])-en[np.minimum(np.arange(len(times)),len(en)-1)])/30,-1,1)
+        active=(pc.max(axis=0)>1e-12).astype(float)
+        # Integrate piecewise-constant frame evidence over time, including exact audio end.
+        ends=np.minimum(np.r_[times[1:],duration],duration)
+        keep=times<duration
+        self.edges=np.r_[times[keep],duration]
+        weights=ends[keep]-times[keep]
+        self.prefix=[]
+        N=np.zeros((self.L,1)); N[-1]=1
+        repeat=lambda x: np.broadcast_to(x,(self.L,len(times)))
+        values=[dm,pm,ds,ps,dr,pr,self.root@unit(b,1),self.root@unit(pb,1),
+                ds**2,repeat(active),repeat(quiet),N*quiet,N*active]
+        for v in values:
+            self.prefix.append(np.c_[np.zeros(self.L),np.cumsum(v[:,keep]*weights,axis=1)].T)
+        self.dc=dc[:,keep]; self.pc=pc[:,keep]
+        self.label_index={v:i for i,v in enumerate(self.labels)}
+        # Independent stream votes use exact boundaries, not interpolation of labels.
+        self.votes=[]
+        for stream in self.streams:
+            cuts=np.array(ng.m1_boundaries(duration,stream))
+            seq=ng.label_values(stream,(cuts[:-1]+cuts[1:])/2,"N")
+            one=np.zeros((len(cuts)-1,self.L))
+            for i,v in enumerate(seq):
+                if v in self.label_index: one[i,self.label_index[v]]=1
+            self.votes.append((cuts,np.vstack((np.zeros(self.L),np.cumsum(one*np.diff(cuts)[:,None],axis=0)))))
+        self.lattice_prefix=self.integrals(self.cuts)
+
+    def integrals(self,t):
+        import numpy as np
+        def interpolate(edges,v):
+            t1=np.clip(t,0,self.duration)
+            i=np.clip(np.searchsorted(edges,t1,side="right")-1,0,len(edges)-2)
+            a=((t1-edges[i])/np.maximum(edges[i+1]-edges[i],1e-12))[:,None]
+            return v[i]+a*(v[i+1]-v[i])
+        return np.stack([interpolate(self.edges,v) for v in self.prefix]+
+                        [interpolate(edges,v) for edges,v in self.votes],axis=-1)
+
+    def make(self,a,z,pa,pz):
+        import numpy as np
+        d=np.maximum(z-a,1e-8)
+        m=(pz-pa)/d[:,None,None]
+        N=np.broadcast_to((np.arange(self.L)==self.L-1)[None,:],m.shape[:2]).astype(float)
+        log=np.broadcast_to(np.log1p(d)[:,None],N.shape)
+        stability=np.sqrt(np.maximum(m[:,:,8]-m[:,:,2]**2,0))
+        # Local acoustic evidence before and after the proposed boundary.
+        def flank(x):
+            i=np.clip(np.searchsorted(self.edges,x,side="right")-1,0,self.dc.shape[1]-1)
+            return self.dc[:,i].T,self.pc[:,i].T
+        dl,pl=flank(a-.12); dr,pr=flank(z+.12)
+        d0,p0=flank(a+.06); d1,p1=flank(z-.06)
+        def contrast(outside_left,inside_left,outside_right,inside_right):
+            def normalize(v): return v/np.maximum(np.linalg.norm(v,axis=1,keepdims=True),1e-12)
+            return (normalize(inside_left)-normalize(outside_left)+
+                    normalize(inside_right)-normalize(outside_right))@self.template.T/(2*np.sqrt(3))
+        dc_edge=contrast(dl,d0,dr,d1)
+        bp_edge=contrast(pl,p0,pr,p1)
+        return np.stack([N,log,N*log,m[:,:,0],m[:,:,1],m[:,:,2],m[:,:,3],
+                         m[:,:,4],m[:,:,5],m[:,:,6],m[:,:,7],stability,m[:,:,9],m[:,:,10],
+                         m[:,:,11],m[:,:,12],m[:,:,13],m[:,:,14],m[:,:,15],m[:,:,16],
+                         dc_edge,bp_edge],axis=-1)
+
+    def features(self,a,z):
+        import numpy as np
+        a,z=np.asarray(a,dtype=float),np.asarray(z,dtype=float)
+        return self.make(a,z,self.integrals(a),self.integrals(z))
+
+    def lattice(self,starts,j):
+        import numpy as np
+        return self.make(self.cuts[starts],np.full(len(starts),self.cuts[j]),
+                         self.lattice_prefix[starts],np.broadcast_to(self.lattice_prefix[j],self.lattice_prefix[starts].shape))
+
+
+def rc_training(ng,model,ref,seed):
+    import numpy as np
+    rng=np.random.default_rng(seed)
+    L=model.L
+    cuts=model.cuts
+    pairs=set()
+    def snap(t):
+        i=int(np.searchsorted(cuts,t))
+        i=max(0,min(len(cuts)-1,i))
+        return i-1 if i and abs(cuts[i-1]-t)<abs(cuts[i]-t) else i
+    for stream in [*model.streams,ref]:
+        for s in stream:
+            a,z=snap(s["start"]),snap(s["end"])
+            if z>a and cuts[z]-cuts[a]>=.14:
+                if cuts[z]-cuts[a]>6:
+                    for j in range(a,z,max(1,(z-a)//int(np.ceil((cuts[z]-cuts[a])/4)))):
+                        k=min(z,int(np.searchsorted(cuts,cuts[j]+4,side="right")-1))
+                        if k>j: pairs.add((j,k))
+                else: pairs.add((a,z))
+    lengths=np.array([.18,.36,.72,1.4,2.8,5.])
+    for _ in range(120):
+        a=int(rng.integers(0,len(cuts)-1))
+        z=snap(cuts[a]+rng.choice(lengths))
+        if z>a and cuts[z]-cuts[a]>=.14: pairs.add((a,z))
+    pairs=sorted(pairs)
+    if not pairs: return np.empty((0,len(model.names)),np.float32),np.empty(0),np.empty(0)
+    # Reserve up to half of sampled spans for no-chord-containing regions when available.
+    bounds=np.array(ng.m1_boundaries(model.duration,ref))
+    labels=ng.label_values(ref,(bounds[:-1]+bounds[1:])/2,"U")
+    one=np.zeros((len(labels),L))
+    for i,v in enumerate(labels):
+        if v in model.label_index: one[i,model.label_index[v]]=1
+    pref=np.vstack((np.zeros(L),np.cumsum(one*np.diff(bounds)[:,None],axis=0)))
+    def integ(t):
+        i=np.clip(np.searchsorted(bounds,t,side="right")-1,0,len(bounds)-2)
+        return pref[i]+one[i]*(t-bounds[i])[:,None]
+    a,z=cuts[np.array(pairs).T]
+    truth=(integ(z)-integ(a))/(z-a)[:,None]
+    valid=np.flatnonzero(truth.sum(axis=1)>=.98)
+    nvalid=valid[truth[valid,-1]>=.5]
+    rest=valid[truth[valid,-1]<.5]
+    cap=RC_CONFIG["training_spans_per_track"]
+    nsel=rng.choice(nvalid,min(len(nvalid),cap//2),replace=False)
+    rsel=rng.choice(rest,min(len(rest),cap-len(nsel)),replace=False)
+    sel=np.r_[nsel,rsel].astype(int)
+    if not len(sel): return np.empty((0,len(model.names)),np.float32),np.empty(0),np.empty(0)
+    F=model.features(a[sel],z[sel]); Y=truth[sel]
+    xs=[]; ys=[]; ws=[]
+    for f,y in zip(F,Y):
+        best=int(np.argmax(y)); negatives=np.argsort(f[:,5]+f[:,6]+f[:,16]+f[:,17]+f[:,19])[-5:]
+        ids=sorted(set([best,L-1,int(rng.integers(L)),*map(int,negatives),*np.flatnonzero(y>.05)]))
+        # Balanced candidate loss; positive mass and negative mass each receive half the weight.
+        q=np.clip(y[ids],0,1)
+        w=.5*q/max(q.sum(),1e-9)+.5*(1-q)/max((1-q).sum(),1e-9)
+        xs.append(f[ids]); ys.append(q); ws.append(w)
+    x=np.concatenate(xs).astype(np.float32)
+    y=np.concatenate(ys); w=np.concatenate(ws); w/=w.sum()
+    return x,y,w
+
+
+def rc_fit(samples):
+    import numpy as np
+    from scipy.optimize import minimize
+    from scipy.special import expit
+    x=np.concatenate([v[0] for v in samples]); y=np.concatenate([v[1] for v in samples])
+    w=np.concatenate([v[2] for v in samples]); w/=w.sum()
+    if len(y)<50 or not np.isfinite(x).all() or not np.isfinite(y).all():
+        raise ValueError("Insufficient or invalid segment training data")
+    if not ((x[:,0]==1)&(y>.5)).any():
+        raise ValueError("No positive N training examples")
+    mean=np.average(x,axis=0,weights=w)
+    std=np.sqrt(np.average((x-mean)**2,axis=0,weights=w)).clip(.05,None)
+    X=np.c_[np.ones(len(x)),(x-mean)/std]
+    ridge=RC_CONFIG["ridge"]
+    def objective(beta):
+        z=X@beta
+        obj=float(w@(np.logaddexp(0,z)-y*z)+.5*ridge*(beta[1:]@beta[1:]))
+        grad=X.T@(w*(expit(z)-y)); grad[1:]+=ridge*beta[1:]
+        return obj,grad
+    fit=minimize(objective,np.zeros(X.shape[1]),jac=True,method="L-BFGS-B",
+                 options={"maxiter":RC_CONFIG["max_iterations"],"ftol":1e-9,"gtol":1e-6})
+    if not fit.success or not np.isfinite(fit.x).all(): raise RuntimeError("R-C fit failed: "+str(fit.message))
+    coef=fit.x[1:]/std
+    return {"coef":coef.tolist(),"intercept":float(fit.x[0]-mean@coef),
+            "training_rows":int(len(y)),"iterations":int(fit.nit),"objective":float(fit.fun),
+            "positive_N_rows":int(((x[:,0]==1)&(y>.5)).sum())}
+
+
+def rc_decode(model,fit,mode):
+    import numpy as np
+    from scipy.special import expit
+    coef=np.array(fit["coef"]); intercept=fit["intercept"]
+    def scores(f): return expit(f@coef+intercept)
+    def merge(parts):
+        result=[]
+        for a,z,l in parts:
+            if z<=a: continue
+            name=model.labels[l]
+            if result and result[-1]["chord"]==name:
+                result[-1]["end"]=float(z)
+            else: result.append({"start":float(a),"end":float(z),"chord":name})
+        return result
+    if mode==RC_MODES[0]:
+        a,z=model.base_cuts[:-1],model.base_cuts[1:]
+        return merge(zip(a,z,np.argmax(scores(model.features(a,z)),axis=1)))
+    cuts=model.cuts; L=model.L; K=len(cuts)
+    anchored=mode==RC_MODES[2]
+    switch=RC_CONFIG["anchored_switch_cost" if anchored else "switch_cost"]
+    value=np.full((K,L),-np.inf); incoming=value.copy(); incoming[0]=0.
+    prev=np.zeros((K,L),dtype=np.int16); origin=np.zeros((K,L),dtype=np.int32)
+    dest=np.arange(L); transition=-switch*(dest[:,None]!=dest[None,:])
+    for j in range(1,K):
+        lo=int(np.searchsorted(cuts,cuts[j]-RC_CONFIG["max_span"],side="left"))
+        hi=int(np.searchsorted(cuts,cuts[j]-RC_CONFIG["min_span"],side="right"))
+        starts=np.arange(lo,min(j,hi))
+        if not len(starts) or j==K-1:
+            starts=np.unique(np.r_[starts,j-1]).astype(int)
+        f=model.lattice(starts,j)
+        s=scores(f)
+        if anchored: s+=RC_CONFIG["anchor"]*f[:,:,16]
+        v=incoming[starts]+(cuts[j]-cuts[starts])[:,None]*s
+        best=np.argmax(v,axis=0)
+        value[j]=v[best,dest]; origin[j]=starts[best]
+        x=value[j,:,None]+transition
+        prev[j]=np.argmax(x,axis=0); incoming[j]=x[prev[j],dest]
+    l=int(np.argmax(value[-1])); j=K-1; parts=[]
+    if not np.isfinite(value[j,l]): raise ValueError("No legal R-C decoding path")
+    while j:
+        i=int(origin[j,l]); parts.append((cuts[i],cuts[j],l))
+        if i>=j: raise ValueError("Invalid R-C backtracking")
+        l=int(prev[i,l]); j=i
+    return merge(reversed(parts))
+
+
+def rc_save_npz(path,**data):
+    import numpy as np
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(".tmp.npz")
+    np.savez_compressed(tmp,**data); tmp.replace(path)
+
+
+def rc_evaluate(ng,idmt,er,dataset,e,base,outputs,duration,sig):
+    variants={}
+    for name,(pred,full) in outputs.items():
+        counts,ref,official_pred,d=frozen_counts(dataset,ng,idmt,er,e,pred,full,duration)
+        events,left,matched=measure_events(er,ref,official_pred,counts)
+        if name==PRIMARY: bc,br,bp,bl,bm=counts,ref,official_pred,left,matched
+        elif left!=bl or br!=ref: raise ValueError("R-C reference changed")
+        paired=paired_duration(ng,ref,bp,official_pred,d,bc,counts)
+        for m in ("harmonic","temporal"):
+            paired["recovered_"+m]=len(matched[m]-bm[m])
+            paired["regressed_"+m]=len(bm[m]-matched[m])
+        nc=no_chord_diagnostic(ng,ref,official_pred,bp,d)
+        if abs(nc["reference_chord_seconds"]-counts["harmonic"])>.05: raise ValueError("R-C N eligibility mismatch")
+        variants[name]={"counts":counts,"events":events,"paired":paired,"no_chord":nc}
+    return {"signature":sig,"id":e["id"],"group":e["group"],"style":e["style_group"],
+            "capture":e.get("capture",""),"variants":variants,"candidates":{}}
+
+
+def run_rc(args,ng,idmt,er,workers,chordino,env,datasets):
+    import numpy as np
+    start=time.monotonic()
+    entries={}; roots={}; inputs={}
+    for ds in dict.fromkeys(("guitarset","idmt",*datasets)):
+        entries[ds],roots[ds],inputs[ds]=load_ra_entries(args,ng,idmt,ds)
+    maps=rc_groups(entries)
+    seal={"version":VERSION,"config":RC_CONFIG,"environment":env,"smoke":args.smoke,
+          "inputs":{ds:signature(v) for ds,v in inputs.items()},"datasets":datasets,"groups":maps}
+    sig=signature(seal)
+    work=roots["guitarset"]/sig/("smoke" if args.smoke else "full")/"R-C-work"
+    work.mkdir(parents=True,exist_ok=True)
+    print(f"{VERSION} | R-C | 4 configurations | training/evaluation by excluded groups")
+    print("Temporary work:",work,flush=True)
+    records={(ds,e["id"]):e for ds,items in entries.items() for e in items}
+    input_records={(ds,v[0]):v for ds,items in inputs.items() for v in items}
+    def verify_inputs(key,check_audio=False):
+        e=records[key]; _,sha,ref,jams=input_records[key]
+        if (check_audio and digest(e["audio_path"])!=sha) or digest(e["ref_path"])!=ref or ("jams_path" in e and digest(e["jams_path"])!=jams):
+            raise ValueError("R-C input changed: "+str(key))
+    cache_sig=hashlib.sha256(("raw-cqt-v1"+env["aria.py"]+inspect.getsource(ng.raw_features)+"".join(env["core_versions"])).encode()).hexdigest()[:16]
+    def staged(key): return work/"evidence"/(signature(key)+".npz")
+    folds={rc_fold(ds,e,maps) for ds in datasets for e in entries[ds]}
+    train={f:rc_train_ids(f,entries,maps) for f in sorted(folds)}
+    evalkeys={(ds,e["id"]) for ds in datasets for e in entries[ds]}
+    trainkeys={k for v in train.values() for k in v}
+    needed=evalkeys|trainkeys
+    for i,key in enumerate(sorted(needed),1):
+        ds,rid=key; e=records[key]; path=staged(key)
+        verify_inputs(key,not path.exists())
+        if path.exists():
+            with np.load(path,allow_pickle=False) as z:
+                if str(z["seal"])!=sig or str(z["key"])!=signature(key): raise ValueError("R-C checkpoint mismatch")
+            status="resumed"
+        else:
+            cache=roots[ds]/"raw_features"/cache_sig if ds=="guitarset" else work/"temporary_features"
+            compact=None if ds=="guitarset" else roots[ds]/"r_compact_features"
+            try:
+                outs,data,duration,hit=frozen_rb_audio(ng,idmt,workers,chordino,e,env,cache,
+                    None if args.no_engine_cache else roots[ds]/"ra_engine_cache",compact,args.keep_compact_features,"R-C")
+                base,full=outs[PRIMARY]
+                if key in trainkeys:
+                    _,ref,_,_=frozen_counts(ds,ng,idmt,er,e,base,full,duration)
+                    features=RCSegments(ng,data,duration)
+                    x,y,w=rc_training(ng,features,ref,(int(signature(key),16)+RC_CONFIG["random_seed"])%2**32)
+                else: x,y,w=np.empty((0,len(RCSegments.names)),np.float32),np.empty(0),np.empty(0)
+                arrays={k:np.asarray(data[k]) for k in ("dc","pc","bass","pb","energy","times","notes","silence_db")}
+                rc_save_npz(path,seal=sig,key=signature(key),duration=duration,
+                            streams=json.dumps(data["streams"],separators=(",",":")),full=json.dumps(full,separators=(",",":")),
+                            x=x,y=y,w=w,**arrays)
+                status="cached engines" if hit else "prepared"
+            finally:
+                if ds!="guitarset" and cache.exists(): shutil.rmtree(cache)
+        if i==1 or i%10==0 or i==len(needed): print(f"[prepare {i}/{len(needed)}] {ds}/{rid} | {status}",flush=True)
+    models={}
+    for fold,keys in train.items():
+        path=work/"models"/(signature(fold)+".json")
+        ids={ds:[k for k in keys if k[0]==ds] for ds in ("guitarset","idmt")}
+        if not all(ids.values()): raise ValueError("R-C fold lacks a training domain: "+str(fold))
+        if path.exists():
+            model=json.loads(path.read_text(encoding="utf-8"))
+            if model["seal"]!=sig or model["train_signature"]!=signature(keys): raise ValueError("R-C model cache mismatch")
+        else:
+            sample=[]
+            for ds,domain in ids.items():
+                values=[]
+                for k in domain:
+                    with np.load(staged(k),allow_pickle=False) as z:
+                        if len(z["y"]): values.append((z["x"],z["y"],z["w"]))
+                if not values: raise ValueError("R-C training domain has no eligible examples")
+                sample.extend((x,y,w/(2*len(values))) for x,y,w in values)
+            model=rc_fit(sample)
+            model.update(seal=sig,train_signature=signature(keys),fold=list(fold),
+                         training_tracks={ds:len(v) for ds,v in ids.items()},
+                         train_groups={ds:sorted({rc_fold_group(ds,records[k]) for k in v}) for ds,v in ids.items()},
+                         train_players=sorted({records[k]["player"] for k in ids["guitarset"]}))
+            write_json(path,model)
+        models[fold]=model
+        print("Model",fold,"| training tracks",model["training_tracks"],"| rows",model["training_rows"],flush=True)
+    verified_all=True
+    for ds in datasets:
+        rows=[]
+        folder=roots[ds]/sig/("smoke" if args.smoke else "full")/"R-C"
+        for i,e in enumerate(entries[ds],1):
+            key=(ds,e["id"]); fold=rc_fold(ds,e,maps)
+            verify_inputs(key)
+            if key in train[fold]: raise ValueError("R-C training/evaluation leakage")
+            path=work/"evaluated"/(signature(key)+".json")
+            if path.exists():
+                row=json.loads(path.read_text(encoding="utf-8"))
+                if row["signature"]!=sig or row["id"]!=e["id"]: raise ValueError("R-C result cache mismatch")
+            else:
+                with np.load(staged(key),allow_pickle=False) as z:
+                    duration=float(z["duration"])
+                    data={k:z[k] for k in ("dc","pc","bass","pb","energy","times","notes","silence_db")}
+                    data["streams"]=json.loads(str(z["streams"]))
+                    full=json.loads(str(z["full"]))
+                base=data["streams"][0]
+                outputs={PRIMARY:(base,full)}
+                acoustic=RCSegments(ng,data,duration)
+                roll=event_roll(data["notes"],data["times"])
+                for mode in RC_MODES:
+                    pred=rc_decode(acoustic,models[fold],mode)
+                    if abs(pred[0]["start"])>1e-6 or abs(pred[-1]["end"]-duration)>1e-6:
+                        raise ValueError("R-C prediction does not cover audio")
+                    pred=ng.validate_segments(pred,duration)
+                    extended=annotate_extensions(ng,pred,data["dc"],roll,data["times"])
+                    if len(extended)!=len(pred) or any(ng.project_chord(x["chord"])!=y["chord"] for x,y in zip(extended,pred)):
+                        raise ValueError("R-C extension projection changed family")
+                    outputs[mode]=(pred,extended)
+                row=rc_evaluate(ng,idmt,er,ds,e,base,outputs,duration,sig)
+                row["fold"]=list(fold)
+                write_json(path,row)
+            rows.append(row)
+            if i==1 or i%10==0 or i==len(entries[ds]): print(f"[evaluate {i}/{len(entries[ds])}] {ds}/{e['id']}",flush=True)
+        overall=summarize_rb(ds,ng,idmt,rows,"R-C")
+        groups={g:summarize_rb(ds,ng,idmt,[r for r in rows if r["group"]==g],"R-C") for g in sorted({r["group"] for r in rows})}
+        reproduction={}
+        if not args.smoke:
+            for g,h in HISTORY[ds].items():
+                s=(overall if g=="all" else groups[g])["variants"][PRIMARY]
+                reproduction[g]={"metrics":{k:s["metrics"][k] is not None and abs(s["metrics"][k]-v)<.01 for k,v in h["metrics"].items()},
+                                 "events":{k:s["events"][k]==v for k,v in h["events"].items()}}
+        verified=bool(reproduction) and all(all(x.values()) for v in reproduction.values() for x in v.values())
+        verified_all &= verified or args.smoke
+        report={"version":VERSION,"battery":"R-C","signature":sig,"dataset":ds,"smoke":args.smoke,
+                "primary":PRIMARY,"environment":env,"input_signatures":seal["inputs"],"config":RC_CONFIG,
+                "overall":overall,"groups":groups,
+                "breakdowns":{field:{v:summarize_rb(ds,ng,idmt,[r for r in rows if r[field]==v],"R-C") for v in sorted({r[field] for r in rows})} for field in ("style","capture")},
+                "control_reproduction":reproduction,"control_verified":verified,
+                "protocol":{"method":"Segment-level ridge logistic scoring, semi-Markov decoding; inspired by segmental chord recognition, not a jointly trained semi-CRF.",
+                            "training":"Equal domain weight, per-recording normalized sample weights. GS excludes both evaluated player pair and progression fold; IDMT excludes piece stem fold across conditions; GS 04-05 and all RWC never used for training.",
+                            "inference":"Audio-only candidates: fixed grid and QE/DC/BP/Chordino boundaries. No test-reference boundaries or labels passed to decoder. No-chord is a learned candidate, not a silence threshold.",
+                            "limitations":"Prior batteries used these datasets, and pretrained Basic Pitch may overlap GuitarSet; out-of-fold results do not constitute independent validation. Exact extension decoding is unchanged.",
+                            "storage":"Compact reports; resumable local evidence and metrics removed after successful completion unless --keep-checkpoints."},
+                "feature_names":list(RCSegments.names),"folds":[v for f,v in models.items() if f[0]==ds],
+                "elapsed_seconds":round(time.monotonic()-start,2)}
+        write_json(folder/"ablation.json",report)
+        fields=["id","group","style","capture","fold","configuration",*METRICS,"exact_chord_accuracy",
+                "N_recall","N_precision","N_f1","false_N_rate","false_chord_rate",
+                "corrected_seconds","regressed_seconds","recovered_harmonic","regressed_harmonic"]
+        with (folder/"per_recording.csv").open("w",encoding="utf-8",newline="") as f:
+            w=csv.DictWriter(f,fieldnames=fields); w.writeheader()
+            for r in rows:
+                for name,v in r["variants"].items():
+                    w.writerow({**{k:r[k] for k in ("id","group","style","capture","fold")},"configuration":name,
+                        **control_metrics(ds,ng,idmt,v["counts"]),**no_chord_metrics(v["no_chord"]),
+                        **{k:v["paired"][k] for k in fields[-4:]}})
+        def show(v): return "N/A" if v is None else f"{v:.4f}"
+        for g,s in [*groups.items(),("all",overall)] if len(groups)>1 else [("all",overall)]:
+            print("\n"+ds+" | "+g+" | "+str(s["recordings"])+" recordings")
+            for name,v in s["variants"].items():
+                print(name," | ".join(k+": "+show(m) for k,m in v["metrics"].items()))
+                print("  N:", " | ".join(k+": "+show(m) for k,m in v["no_chord"]["metrics"].items()),
+                      "| delta harmonic F1:",show(v["delta_pp"]["transition_f1"]),"pp")
+        print("Control reproduction:",json.dumps(reproduction,separators=(",",":")) if reproduction else "smoke only")
+        print("Report bytes:",(folder/"ablation.json").stat().st_size,"| Reports:",folder,flush=True)
+    if not verified_all: raise RuntimeError("Frozen QE-02 reproduction failed. Do not interpret results; checkpoints retained.")
+    if not args.keep_checkpoints: shutil.rmtree(work)
+    print("R-C elapsed seconds:",round(time.monotonic()-start,2),flush=True)
+
 
 
 def main():
-    parser=argparse.ArgumentParser(description="R-A: frozen QE-02 harmonic transition diagnosis")
+    parser=argparse.ArgumentParser(description="R-B.1 harmonic novelty | R-B.2 complementary evidence | R-C learned segment decoder")
     parser.add_argument("--worker",choices=ENGINES,help=argparse.SUPPRESS)
     mode=parser.add_mutually_exclusive_group()
     for flag in ("full","smoke","doctor"):
         mode.add_argument("--"+flag,action="store_true")
+    parser.add_argument("--battery",choices=tuple(BATTERIES),default="R-C")
     parser.add_argument("--dataset",choices=("both","guitarset","idmt","rwc","all"),default="both")
     parser.add_argument("--allow-missing",action="store_true")
     parser.add_argument("--confirm-rwc-alignment",action="store_true")
     parser.add_argument("--keep-checkpoints",action="store_true")
     parser.add_argument("--no-engine-cache",action="store_true")
+    parser.add_argument("--keep-compact-features",action="store_true")
     parser.add_argument("--bp-python",default=str(BASE/".venv_aria_bp"/"Scripts"/"python.exe") if os.name=="nt" else sys.executable)
     parser.add_argument("--dc-python",default=str(BASE/".venv_aria_dc"/"Scripts"/"python.exe") if os.name=="nt" else sys.executable)
     parser.add_argument("--sonic-annotator",default=r"C:\Tools\SonicAnnotator\sonic-annotator.exe" if os.name=="nt" else "sonic-annotator")
@@ -1514,7 +2054,7 @@ def main():
     if not (args.full or args.smoke or args.doctor):
         parser.error("Choose --smoke, --full or --doctor")
     datasets=("guitarset","idmt") if args.dataset=="both" else ("guitarset","idmt","rwc") if args.dataset=="all" else (args.dataset,)
-    if not args.doctor and "idmt" in datasets and not args.allow_missing:
+    if not args.doctor and ("idmt" in datasets or args.battery=="R-C") and not args.allow_missing:
         parser.error("Use --allow-missing for the two previously reviewed IDMT exclusions")
     if not args.doctor and "rwc" in datasets and not args.confirm_rwc_alignment:
         parser.error("Use --confirm-rwc-alignment only with the reviewed Q-G.2 alignment report")
@@ -1545,9 +2085,12 @@ def main():
         if info!=FROZEN_ENGINES: raise RuntimeError("Frozen engine mismatch")
         if abs(er.TRANSITION_TOLERANCE-.25)>1e-9: raise RuntimeError("Official transition tolerance changed")
         if args.doctor:
-            print(json.dumps(env,indent=2)); print("R-A preflight OK"); return
-        for dataset in datasets:
-            run_ra(args,ng,idmt,er,workers,chordino,env,dataset)
+            print(json.dumps(env,indent=2)); print(args.battery+" preflight OK"); return
+        if args.battery=="R-C":
+            run_rc(args,ng,idmt,er,workers,chordino,env,datasets)
+        else:
+            for dataset in datasets:
+                run_rb(args,ng,idmt,er,workers,chordino,env,dataset)
     finally:
         for w in workers.values(): w.close()
 
